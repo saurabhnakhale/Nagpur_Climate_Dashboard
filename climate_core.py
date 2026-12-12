@@ -1,7 +1,9 @@
+import json
 import math
 import os
 import time
 from datetime import date, datetime, timedelta
+from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import pandas as pd
@@ -677,3 +679,215 @@ def render_live_status_strip():
                 st.caption(f":material/autorenew: Next refresh in **{remaining // 60:02d}:{remaining % 60:02d}**")
             else:
                 st.caption(":material/pause_circle: Auto-refresh paused")
+
+
+# ══════════════════════════════════════════════════════════════════════════════
+# NMC 38-PRABHAG GIS BOUNDARIES & ZONE-WARD MAPPING
+# ══════════════════════════════════════════════════════════════════════════════
+_NMC_DATA_DIR = Path(__file__).resolve().parent / "data" / "nmc"
+
+ZONE_NO_TO_KEY = {
+    1: "Zone 1 - Laxmi Nagar",
+    2: "Zone 2 - Dharampeth",
+    3: "Zone 3 - Hanuman Nagar",
+    4: "Zone 4 - Dhantoli",
+    5: "Zone 5 - Nehru Nagar",
+    6: "Zone 6 - Gandhi Bagh",
+    7: "Zone 7 - Satranjipura",
+    8: "Zone 8 - Lakadganj",
+    9: "Zone 9 - Ashi Nagar",
+    10: "Zone 10 - Mangalwari",
+}
+
+
+@st.cache_data(ttl=3600, show_spinner=False)
+def load_nmc_geojson(simplified: bool = True) -> dict | None:
+    """Load NMC 38-Prabhag GeoJSON polygon boundaries from data/nmc/."""
+    filename = "nmc_wards_simplified.geojson" if simplified else "nmc_wards_full.geojson"
+    path = _NMC_DATA_DIR / filename
+    if not path.exists():
+        return None
+    with path.open("r", encoding="utf-8") as f:
+        return json.load(f)
+
+
+@st.cache_data(ttl=3600, show_spinner=False)
+def load_nmc_zones_mapping() -> dict | None:
+    """Load NMC 10-zone and 38-prabhag metadata & centroids."""
+    path = _NMC_DATA_DIR / "nmc_zones_wards_mapping.json"
+    if not path.exists():
+        return None
+    with path.open("r", encoding="utf-8") as f:
+        return json.load(f)
+
+
+@st.cache_data(ttl=3600, show_spinner=False)
+def load_nmc_zone_boundaries() -> dict[int, dict]:
+    """Extract outer boundary polylines and centroids for each of the 10 NMC zones."""
+    from collections import Counter, defaultdict
+
+    geojson = load_nmc_geojson(simplified=True)
+    if not geojson:
+        return {}
+
+    def _norm(pt: list[float]) -> tuple[float, float]:
+        return (round(float(pt[0]), 5), round(float(pt[1]), 5))
+
+    edge_counts: dict[int, Counter] = defaultdict(Counter)
+    zone_meta: dict[int, dict] = {}
+    zone_centroids: dict[int, list[tuple[float, float]]] = defaultdict(list)
+
+    for feat in geojson.get("features", []):
+        props = feat.get("properties", {})
+        z_no = int(props.get("zoneNo", 0))
+        if not z_no:
+            continue
+        zone_meta[z_no] = {
+            "zoneNo": z_no,
+            "zoneName": props.get("zoneName", f"Zone {z_no}"),
+            "zoneFullName": props.get("zoneFullName", f"{z_no}"),
+            "zoneKey": ZONE_NO_TO_KEY.get(z_no, props.get("zoneFullName", f"Zone {z_no}")),
+        }
+        c = props.get("centroid", {})
+        if "lat" in c and "lng" in c:
+            zone_centroids[z_no].append((float(c["lat"]), float(c["lng"])))
+
+        geom = feat.get("geometry", {})
+        polys = [geom["coordinates"]] if geom.get("type") == "Polygon" else geom.get("coordinates", [])
+        for poly in polys:
+            for ring in poly:
+                for i in range(len(ring) - 1):
+                    a, b = _norm(ring[i]), _norm(ring[i + 1])
+                    if a == b:
+                        continue
+                    edge = (a, b) if a < b else (b, a)
+                    edge_counts[z_no][edge] += 1
+
+    # Stitch outer boundary edges (count == 1) into continuous lat/lon lists
+    result: dict[int, dict] = {}
+    for z_no, counts in sorted(edge_counts.items()):
+        outer_edges = [e for e, cnt in counts.items() if cnt == 1]
+        adj: dict[tuple[float, float], list[tuple[float, float]]] = defaultdict(list)
+        for a, b in outer_edges:
+            adj[a].append(b)
+            adj[b].append(a)
+
+        visited_edges: set[tuple[tuple[float, float], tuple[float, float]]] = set()
+        lats: list[float | None] = []
+        lons: list[float | None] = []
+
+        for start_a, start_b in outer_edges:
+            norm_e = (start_a, start_b) if start_a < start_b else (start_b, start_a)
+            if norm_e in visited_edges:
+                continue
+            visited_edges.add(norm_e)
+            chain = [start_a, start_b]
+            curr = start_b
+            while True:
+                nxt = None
+                for cand in adj[curr]:
+                    ce = (curr, cand) if curr < cand else (cand, curr)
+                    if ce not in visited_edges:
+                        visited_edges.add(ce)
+                        nxt = cand
+                        break
+                if nxt is None:
+                    break
+                chain.append(nxt)
+                curr = nxt
+
+            for lon_v, lat_v in chain:
+                lons.append(lon_v)
+                lats.append(lat_v)
+            lons.append(None)
+            lats.append(None)
+
+        pts = zone_centroids.get(z_no, [(21.1458, 79.0882)])
+        c_lat = sum(p[0] for p in pts) / len(pts)
+        c_lon = sum(p[1] for p in pts) / len(pts)
+
+        result[z_no] = {
+            **zone_meta[z_no],
+            "lats": lats,
+            "lons": lons,
+            "centroid_lat": c_lat,
+            "centroid_lon": c_lon,
+        }
+
+    return result
+
+
+def build_prabhag_risk_df(base_temp: float, base_rain: float) -> pd.DataFrame:
+    """Build a 38-Prabhag climate risk DataFrame joined with zone-level climate baselines."""
+    mapping = load_nmc_zones_mapping()
+    if not mapping or not mapping.get("prabhags"):
+        return pd.DataFrame()
+
+    # Precompute zone-level average offsets from NAGPUR_ZONES_WARDS
+    zone_profiles: dict[int, dict] = {}
+    for z_no, z_key in ZONE_NO_TO_KEY.items():
+        wards = list(NAGPUR_ZONES_WARDS.get(z_key, {}).values())
+        if wards:
+            avg_t = sum(w["temp_offset"] for w in wards) / len(wards)
+            avg_r = sum(w["rain_offset"] for w in wards) / len(wards)
+            avg_e = sum(w["elev_m"] for w in wards) / len(wards)
+            risks = [w["drainage_risk"] for w in wards]
+            dominant_risk = max(risks, key=lambda r: {"Low": 1, "Moderate": 2, "High": 3, "Critical": 4}.get(r, 1))
+            zone_profiles[z_no] = {
+                "zone_key": z_key,
+                "temp_offset": avg_t,
+                "rain_offset": avg_r,
+                "elev_m": round(avg_e, 1),
+                "drainage_risk": dominant_risk,
+                "land_use": wards[0]["type"],
+            }
+
+    drainage_score_map = {"Low": 20, "Moderate": 45, "High": 75, "Critical": 95}
+    rows = []
+    for p in mapping["prabhags"]:
+        p_no = int(p["prabhagNo"])
+        z_no = int(p["zoneNo"])
+        prof = zone_profiles.get(z_no, {
+            "zone_key": p.get("zoneFullName", f"Zone {z_no}"),
+            "temp_offset": 0.0, "rain_offset": 0.0, "elev_m": 308.0,
+            "drainage_risk": "Moderate", "land_use": "Urban Mixed",
+        })
+        # Subtle deterministic prabhag-level micro-variance within zone
+        micro_t = ((p_no % 5) - 2) * 0.25
+        micro_r = ((p_no % 4) - 1.5) * 0.2
+        w_temp = round(base_temp + prof["temp_offset"] + micro_t, 1)
+        w_rain = round(max(0.0, base_rain + prof["rain_offset"] + micro_r), 1)
+        drain_risk = prof["drainage_risk"]
+
+        if drain_risk == "Critical" or w_temp >= 43.0:
+            comp_risk = "Critical"
+        elif drain_risk == "High" or w_temp >= 40.0:
+            comp_risk = "High"
+        elif drain_risk == "Moderate":
+            comp_risk = "Moderate"
+        else:
+            comp_risk = "Low"
+
+        heat_norm = min(100.0, max(0.0, (w_temp - 24.0) / 22.0 * 100.0))
+        drain_norm = float(drainage_score_map.get(drain_risk, 45))
+        rain_norm = min(100.0, w_rain * 2.5)
+        risk_score = round(0.45 * heat_norm + 0.35 * drain_norm + 0.20 * rain_norm, 1)
+
+        centroid = p.get("centroid", {})
+        rows.append({
+            "prabhagNo": p_no,
+            "Prabhag": p["prabhagName"],
+            "Zone": prof["zone_key"],
+            "Zone No": z_no,
+            "Land Use": prof["land_use"],
+            "Elevation (m)": prof["elev_m"],
+            "Temperature (°C)": w_temp,
+            "5D Rain (mm)": w_rain,
+            "Drainage Risk": drain_risk,
+            "Composite Risk": comp_risk,
+            "Risk Score": risk_score,
+            "lat": centroid.get("lat", 21.1458),
+            "lon": centroid.get("lng", 79.0882),
+        })
+
+    return pd.DataFrame(rows).sort_values("prabhagNo").reset_index(drop=True)
