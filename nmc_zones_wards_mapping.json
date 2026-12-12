@@ -1,0 +1,541 @@
+{
+  "city": "Nagpur",
+  "corporation": "Nagpur Municipal Corporation (NMC)",
+  "mapCenter": {
+    "lat": 21.1458,
+    "lng": 79.0882
+  },
+  "defaultZoom": 11.7,
+  "totalZones": 10,
+  "totalPrabhags": 38,
+  "zones": [
+    {
+      "zoneNo": 1,
+      "zoneName": "Laxmi Nagar",
+      "zoneFullName": "1 Laxmi Nagar",
+      "prabhags": [
+        16,
+        36,
+        37,
+        38
+      ]
+    },
+    {
+      "zoneNo": 2,
+      "zoneName": "Dharmpeth",
+      "zoneFullName": "2 Dharmpeth",
+      "prabhags": [
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    {
+      "zoneNo": 3,
+      "zoneName": "Hanuman Nagar",
+      "zoneFullName": "3 Hanuman Nagar",
+      "prabhags": [
+        29,
+        31,
+        32,
+        34
+      ]
+    },
+    {
+      "zoneNo": 4,
+      "zoneName": "Dhantoli",
+      "zoneFullName": "4 Dhantoli",
+      "prabhags": [
+        17,
+        33,
+        35
+      ]
+    },
+    {
+      "zoneNo": 5,
+      "zoneName": "Nehru Nagar",
+      "zoneFullName": "5 Nehru Nagar",
+      "prabhags": [
+        26,
+        27,
+        28,
+        30
+      ]
+    },
+    {
+      "zoneNo": 6,
+      "zoneName": "Gandhibag",
+      "zoneFullName": "6 Gandhibag",
+      "prabhags": [
+        8,
+        18,
+        19,
+        22
+      ]
+    },
+    {
+      "zoneNo": 7,
+      "zoneName": "Satranjipura",
+      "zoneFullName": "7 Satranjipura",
+      "prabhags": [
+        5,
+        20,
+        21
+      ]
+    },
+    {
+      "zoneNo": 8,
+      "zoneName": "Lakadganj",
+      "zoneFullName": "8 Lakadganj",
+      "prabhags": [
+        4,
+        23,
+        24,
+        25
+      ]
+    },
+    {
+      "zoneNo": 9,
+      "zoneName": "AashiNagar",
+      "zoneFullName": "9 AashiNagar",
+      "prabhags": [
+        2,
+        3,
+        6,
+        7
+      ]
+    },
+    {
+      "zoneNo": 10,
+      "zoneName": "Mangalwari",
+      "zoneFullName": "10 Mangalwari",
+      "prabhags": [
+        1,
+        9,
+        10,
+        11
+      ]
+    }
+  ],
+  "prabhags": [
+    {
+      "prabhagNo": 1,
+      "prabhagName": "Prabhag No. 01",
+      "zoneNo": 10,
+      "zoneName": "Mangalwari",
+      "zoneFullName": "10 Mangalwari",
+      "centroid": {
+        "lat": 21.204525,
+        "lng": 79.093453
+      }
+    },
+    {
+      "prabhagNo": 2,
+      "prabhagName": "Prabhag No. 02",
+      "zoneNo": 9,
+      "zoneName": "AashiNagar",
+      "zoneFullName": "9 AashiNagar",
+      "centroid": {
+        "lat": 21.19198,
+        "lng": 79.109535
+      }
+    },
+    {
+      "prabhagNo": 3,
+      "prabhagName": "Prabhag No. 03",
+      "zoneNo": 9,
+      "zoneName": "AashiNagar",
+      "zoneFullName": "9 AashiNagar",
+      "centroid": {
+        "lat": 21.181699,
+        "lng": 79.126108
+      }
+    },
+    {
+      "prabhagNo": 4,
+      "prabhagName": "Prabhag No. 04",
+      "zoneNo": 8,
+      "zoneName": "Lakadganj",
+      "zoneFullName": "8 Lakadganj",
+      "centroid": {
+        "lat": 21.171547,
+        "lng": 79.15548
+      }
+    },
+    {
+      "prabhagNo": 5,
+      "prabhagName": "Prabhag No. 05",
+      "zoneNo": 7,
+      "zoneName": "Satranjipura",
+      "zoneFullName": "7 Satranjipura",
+      "centroid": {
+        "lat": 21.165809,
+        "lng": 79.126947
+      }
+    },
+    {
+      "prabhagNo": 6,
+      "prabhagName": "Prabhag No. 06",
+      "zoneNo": 9,
+      "zoneName": "AashiNagar",
+      "zoneFullName": "9 AashiNagar",
+      "centroid": {
+        "lat": 21.172758,
+        "lng": 79.113024
+      }
+    },
+    {
+      "prabhagNo": 7,
+      "prabhagName": "Prabhag No. 07",
+      "zoneNo": 9,
+      "zoneName": "AashiNagar",
+      "zoneFullName": "9 AashiNagar",
+      "centroid": {
+        "lat": 21.17116,
+        "lng": 79.099308
+      }
+    },
+    {
+      "prabhagNo": 8,
+      "prabhagName": "Prabhag No. 08",
+      "zoneNo": 6,
+      "zoneName": "Gandhibag",
+      "zoneFullName": "6 Gandhibag",
+      "centroid": {
+        "lat": 21.156958,
+        "lng": 79.098335
+      }
+    },
+    {
+      "prabhagNo": 9,
+      "prabhagName": "Prabhag No. 09",
+      "zoneNo": 10,
+      "zoneName": "Mangalwari",
+      "zoneFullName": "10 Mangalwari",
+      "centroid": {
+        "lat": 21.163383,
+        "lng": 79.087132
+      }
+    },
+    {
+      "prabhagNo": 10,
+      "prabhagName": "Prabhag No. 10",
+      "zoneNo": 10,
+      "zoneName": "Mangalwari",
+      "zoneFullName": "10 Mangalwari",
+      "centroid": {
+        "lat": 21.178988,
+        "lng": 79.066732
+      }
+    },
+    {
+      "prabhagNo": 11,
+      "prabhagName": "Prabhag No. 11",
+      "zoneNo": 10,
+      "zoneName": "Mangalwari",
+      "zoneFullName": "10 Mangalwari",
+      "centroid": {
+        "lat": 21.19321,
+        "lng": 79.061052
+      }
+    },
+    {
+      "prabhagNo": 12,
+      "prabhagName": "Prabhag No. 12",
+      "zoneNo": 2,
+      "zoneName": "Dharmpeth",
+      "zoneFullName": "2 Dharmpeth",
+      "centroid": {
+        "lat": 21.169631,
+        "lng": 79.029499
+      }
+    },
+    {
+      "prabhagNo": 13,
+      "prabhagName": "Prabhag No. 13",
+      "zoneNo": 2,
+      "zoneName": "Dharmpeth",
+      "zoneFullName": "2 Dharmpeth",
+      "centroid": {
+        "lat": 21.149265,
+        "lng": 79.032893
+      }
+    },
+    {
+      "prabhagNo": 14,
+      "prabhagName": "Prabhag No. 14",
+      "zoneNo": 2,
+      "zoneName": "Dharmpeth",
+      "zoneFullName": "2 Dharmpeth",
+      "centroid": {
+        "lat": 21.159615,
+        "lng": 79.059359
+      }
+    },
+    {
+      "prabhagNo": 15,
+      "prabhagName": "Prabhag No. 15",
+      "zoneNo": 2,
+      "zoneName": "Dharmpeth",
+      "zoneFullName": "2 Dharmpeth",
+      "centroid": {
+        "lat": 21.143325,
+        "lng": 79.072932
+      }
+    },
+    {
+      "prabhagNo": 16,
+      "prabhagName": "Prabhag No. 16",
+      "zoneNo": 1,
+      "zoneName": "Laxmi Nagar",
+      "zoneFullName": "1 Laxmi Nagar",
+      "centroid": {
+        "lat": 21.113059,
+        "lng": 79.069223
+      }
+    },
+    {
+      "prabhagNo": 17,
+      "prabhagName": "Prabhag No. 17",
+      "zoneNo": 4,
+      "zoneName": "Dhantoli",
+      "zoneFullName": "4 Dhantoli",
+      "centroid": {
+        "lat": 21.128064,
+        "lng": 79.097487
+      }
+    },
+    {
+      "prabhagNo": 18,
+      "prabhagName": "Prabhag No. 18",
+      "zoneNo": 6,
+      "zoneName": "Gandhibag",
+      "zoneFullName": "6 Gandhibag",
+      "centroid": {
+        "lat": 21.140887,
+        "lng": 79.108193
+      }
+    },
+    {
+      "prabhagNo": 19,
+      "prabhagName": "Prabhag No. 19",
+      "zoneNo": 6,
+      "zoneName": "Gandhibag",
+      "zoneFullName": "6 Gandhibag",
+      "centroid": {
+        "lat": 21.153044,
+        "lng": 79.103191
+      }
+    },
+    {
+      "prabhagNo": 20,
+      "prabhagName": "Prabhag No. 20",
+      "zoneNo": 7,
+      "zoneName": "Satranjipura",
+      "zoneFullName": "7 Satranjipura",
+      "centroid": {
+        "lat": 21.159788,
+        "lng": 79.108947
+      }
+    },
+    {
+      "prabhagNo": 21,
+      "prabhagName": "Prabhag No. 21",
+      "zoneNo": 7,
+      "zoneName": "Satranjipura",
+      "zoneFullName": "7 Satranjipura",
+      "centroid": {
+        "lat": 21.158974,
+        "lng": 79.11755
+      }
+    },
+    {
+      "prabhagNo": 22,
+      "prabhagName": "Prabhag No. 22",
+      "zoneNo": 6,
+      "zoneName": "Gandhibag",
+      "zoneFullName": "6 Gandhibag",
+      "centroid": {
+        "lat": 21.148199,
+        "lng": 79.114834
+      }
+    },
+    {
+      "prabhagNo": 23,
+      "prabhagName": "Prabhag No. 23",
+      "zoneNo": 8,
+      "zoneName": "Lakadganj",
+      "zoneFullName": "8 Lakadganj",
+      "centroid": {
+        "lat": 21.147231,
+        "lng": 79.133956
+      }
+    },
+    {
+      "prabhagNo": 24,
+      "prabhagName": "Prabhag No. 24",
+      "zoneNo": 8,
+      "zoneName": "Lakadganj",
+      "zoneFullName": "8 Lakadganj",
+      "centroid": {
+        "lat": 21.156488,
+        "lng": 79.146924
+      }
+    },
+    {
+      "prabhagNo": 25,
+      "prabhagName": "Prabhag No. 25",
+      "zoneNo": 8,
+      "zoneName": "Lakadganj",
+      "zoneFullName": "8 Lakadganj",
+      "centroid": {
+        "lat": 21.152953,
+        "lng": 79.162702
+      }
+    },
+    {
+      "prabhagNo": 26,
+      "prabhagName": "Prabhag No. 26",
+      "zoneNo": 5,
+      "zoneName": "Nehru Nagar",
+      "zoneFullName": "5 Nehru Nagar",
+      "centroid": {
+        "lat": 21.135899,
+        "lng": 79.145924
+      }
+    },
+    {
+      "prabhagNo": 27,
+      "prabhagName": "Prabhag No. 27",
+      "zoneNo": 5,
+      "zoneName": "Nehru Nagar",
+      "zoneFullName": "5 Nehru Nagar",
+      "centroid": {
+        "lat": 21.133128,
+        "lng": 79.122152
+      }
+    },
+    {
+      "prabhagNo": 28,
+      "prabhagName": "Prabhag No. 28",
+      "zoneNo": 5,
+      "zoneName": "Nehru Nagar",
+      "zoneFullName": "5 Nehru Nagar",
+      "centroid": {
+        "lat": 21.11496,
+        "lng": 79.134615
+      }
+    },
+    {
+      "prabhagNo": 29,
+      "prabhagName": "Prabhag No. 29",
+      "zoneNo": 3,
+      "zoneName": "Hanuman Nagar",
+      "zoneFullName": "3 Hanuman Nagar",
+      "centroid": {
+        "lat": 21.093436,
+        "lng": 79.131135
+      }
+    },
+    {
+      "prabhagNo": 30,
+      "prabhagName": "Prabhag No. 30",
+      "zoneNo": 5,
+      "zoneName": "Nehru Nagar",
+      "zoneFullName": "5 Nehru Nagar",
+      "centroid": {
+        "lat": 21.114541,
+        "lng": 79.118785
+      }
+    },
+    {
+      "prabhagNo": 31,
+      "prabhagName": "Prabhag No. 31",
+      "zoneNo": 3,
+      "zoneName": "Hanuman Nagar",
+      "zoneFullName": "3 Hanuman Nagar",
+      "centroid": {
+        "lat": 21.132404,
+        "lng": 79.107837
+      }
+    },
+    {
+      "prabhagNo": 32,
+      "prabhagName": "Prabhag No. 32",
+      "zoneNo": 3,
+      "zoneName": "Hanuman Nagar",
+      "zoneFullName": "3 Hanuman Nagar",
+      "centroid": {
+        "lat": 21.115066,
+        "lng": 79.105868
+      }
+    },
+    {
+      "prabhagNo": 33,
+      "prabhagName": "Prabhag No. 33",
+      "zoneNo": 4,
+      "zoneName": "Dhantoli",
+      "zoneFullName": "4 Dhantoli",
+      "centroid": {
+        "lat": 21.114959,
+        "lng": 79.096067
+      }
+    },
+    {
+      "prabhagNo": 34,
+      "prabhagName": "Prabhag No. 34",
+      "zoneNo": 3,
+      "zoneName": "Hanuman Nagar",
+      "zoneFullName": "3 Hanuman Nagar",
+      "centroid": {
+        "lat": 21.094047,
+        "lng": 79.101515
+      }
+    },
+    {
+      "prabhagNo": 35,
+      "prabhagName": "Prabhag No. 35",
+      "zoneNo": 4,
+      "zoneName": "Dhantoli",
+      "zoneFullName": "4 Dhantoli",
+      "centroid": {
+        "lat": 21.086286,
+        "lng": 79.071865
+      }
+    },
+    {
+      "prabhagNo": 36,
+      "prabhagName": "Prabhag No. 36",
+      "zoneNo": 1,
+      "zoneName": "Laxmi Nagar",
+      "zoneFullName": "1 Laxmi Nagar",
+      "centroid": {
+        "lat": 21.099742,
+        "lng": 79.048809
+      }
+    },
+    {
+      "prabhagNo": 37,
+      "prabhagName": "Prabhag No. 37",
+      "zoneNo": 1,
+      "zoneName": "Laxmi Nagar",
+      "zoneFullName": "1 Laxmi Nagar",
+      "centroid": {
+        "lat": 21.11729,
+        "lng": 79.052742
+      }
+    },
+    {
+      "prabhagNo": 38,
+      "prabhagName": "Prabhag No. 38",
+      "zoneNo": 1,
+      "zoneName": "Laxmi Nagar",
+      "zoneFullName": "1 Laxmi Nagar",
+      "centroid": {
+        "lat": 21.101781,
+        "lng": 79.031675
+      }
+    }
+  ]
+}
