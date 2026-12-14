@@ -25,6 +25,13 @@ from gis_engine import (
     export_excel_report,
     fetch_nmc_health_facilities,
     fetch_osm_nagpur_features,
+    fetch_sheet_aqi_stations,
+    fetch_sheet_flood_prone,
+    fetch_sheet_hospitals,
+    fetch_sheet_water_bodies,
+    fetch_sheet_water_logging,
+    fetch_sheet_zone_assets,
+    fetch_vbd_high_risk,
     load_wards_gdf,
     load_zones_gdf,
     validate_uploaded_csv,
@@ -47,6 +54,13 @@ cpcb = compute_indian_cpcb_aqi(air_comp)
 wards_gdf = load_wards_gdf()
 zones_gdf = load_zones_gdf()
 facilities_df, facilities_source = fetch_nmc_health_facilities()
+vbd_df = fetch_vbd_high_risk()
+sheet_hospitals_df = fetch_sheet_hospitals()
+sheet_flood_df = fetch_sheet_flood_prone()
+sheet_waterlog_df = fetch_sheet_water_logging()
+sheet_aqi_df = fetch_sheet_aqi_stations()
+sheet_water_bodies = fetch_sheet_water_bodies()
+sheet_zone_assets = fetch_sheet_zone_assets()
 prabhag_df = build_prabhag_risk_df(base_temp, base_rain)
 
 if wards_gdf is None or prabhag_df.empty:
@@ -57,7 +71,7 @@ if "gis_uploaded_datasets" not in st.session_state:
     st.session_state["gis_uploaded_datasets"] = {}
 uploaded_datasets: dict[str, pd.DataFrame] = st.session_state["gis_uploaded_datasets"]
 
-ward_gis_gdf = build_ward_gis_gdf(wards_gdf, prabhag_df, facilities_df, uploaded_datasets)
+ward_gis_gdf = build_ward_gis_gdf(wards_gdf, prabhag_df, facilities_df, uploaded_datasets, vbd_df=vbd_df)
 
 # ── Layer Catalog & Session State ─────────────────────────────────────────────
 LAYER_GROUPS: dict[str, list[tuple[str, str, float]]] = {
@@ -100,6 +114,10 @@ DEFAULT_ON = {
     "temp_choropleth",
     "uphc_locations",
     "uhwc_locations",
+    "hospitals",
+    "disease_hotspots",
+    "flood_prone",
+    "waterlogging",
     "aqi_stations",
 }
 
@@ -118,14 +136,16 @@ total_wards = int(ward_gis_gdf["prabhagNo"].nunique())
 high_risk_wards = int(ward_gis_gdf["Composite Risk"].isin(["Critical", "High"]).sum())
 
 uploaded_aqi = uploaded_datasets.get("aqi_stations")
-active_stations = 1 + (len(uploaded_aqi) if uploaded_aqi is not None else 0)
+active_stations = 1 + len(sheet_aqi_df) + (len(uploaded_aqi) if uploaded_aqi is not None else 0)
 
 uploaded_hosp = uploaded_datasets.get("hospitals")
-total_health_facilities = len(facilities_df) + (len(uploaded_hosp) if uploaded_hosp is not None else 0)
+total_health_facilities = len(facilities_df) + len(sheet_hospitals_df) + (len(uploaded_hosp) if uploaded_hosp is not None else 0)
 
 dis_df = uploaded_datasets.get("disease_surveillance")
+vbd_high_wards = int((ward_gis_gdf["vbd_hotspot_count"] >= 6).sum()) if not vbd_df.empty else 0
+vbd_total_localities = int(ward_gis_gdf["vbd_hotspot_count"].sum()) if not vbd_df.empty else 0
 disease_hotspot_str = (
-    f"{int(dis_df['ward_no'].nunique())} wards" if dis_df is not None and not dis_df.empty else "Data Not Available"
+    f"{vbd_high_wards} high-risk wards" if not vbd_df.empty else "Data Not Available"
 )
 
 active_alerts = 0
@@ -147,7 +167,7 @@ with st.grid(4, min_column_width=180, gap="small"):
     st.metric("High / critical risk wards", f"{high_risk_wards} / {total_wards}", delta="Documented risk index", delta_color="red" if high_risk_wards > 8 else "orange", icon=":material/warning:", border=True, height="stretch")
     st.metric("Active monitoring stations", f"{active_stations}", delta="OpenWeather/CPCB + uploaded", delta_color="blue", icon=":material/sensors:", border=True, height="stretch")
     st.metric("Verified health facilities", f"{total_health_facilities}", delta=f"{len(facilities_df[facilities_df['facility_type']=='UPHC']) if not facilities_df.empty else 0} UPHC · {len(facilities_df[facilities_df['facility_type']=='UHWC']) if not facilities_df.empty else 0} UHWC", delta_color="green", icon=":material/local_hospital:", border=True, height="stretch")
-    st.metric("Disease hotspots", disease_hotspot_str, delta="Aggregated surveillance" if dis_df is not None else "Upload CSV in Data tab", delta_color="orange" if dis_df is not None else "off", icon=":material/coronavirus:", border=True, height="stretch")
+    st.metric("Disease hotspots", disease_hotspot_str, delta=f"{vbd_total_localities} Dengue/Chikungunya localities" if not vbd_df.empty else "Upload CSV in Data tab", delta_color="red" if vbd_high_wards > 0 else "off", icon=":material/coronavirus:", border=True, height="stretch")
     st.metric("Active climate alerts", f"{active_alerts}", delta="Heat / Rain / AQI thresholds", delta_color="red" if active_alerts > 0 else "green", icon=":material/notifications_active:", border=True, height="stretch")
     st.metric("Spatial CRS", "EPSG:4326", delta="WGS84 standard", delta_color="blue", icon=":material/public:", border=True, height="stretch")
 
@@ -448,48 +468,79 @@ if (layers_on["uphc_locations"] or layers_on["uhwc_locations"]) and not faciliti
             ).add_to(mc_uhwc)
         fg_uhwc.add_to(m)
 
-# 4. AQI Monitoring Stations (Observed Central + Uploaded)
+# 4. AQI Monitoring Stations (Observed Central + Google Sheet + Uploaded)
 if layers_on["aqi_stations"]:
-    fg_aqi = folium.FeatureGroup(name="AQI Monitoring Stations", show=True)
+    fg_aqi = folium.FeatureGroup(name=f"AQI Monitoring Stations ({1 + len(sheet_aqi_df)})", show=True)
     folium.Marker(
         location=[21.1458, 79.0882],
         icon=folium.Icon(color="purple", icon="cloud", prefix="fa"),
         popup=f"<b>Nagpur Central CPCB/OpenWeather Feed</b><br/>CPCB AQI: <b>{cpcb.get('aqi') or 'N/A'}</b> ({cpcb.get('category')})",
         tooltip=f"Nagpur Central AQI: {cpcb.get('aqi') or 'N/A'}",
     ).add_to(fg_aqi)
+    if not sheet_aqi_df.empty:
+        for _, r in sheet_aqi_df.iterrows():
+            folium.Marker(
+                location=[float(r["lat"]), float(r["lon"])],
+                icon=folium.Icon(color="cadetblue", icon="cloud", prefix="fa"),
+                popup=f"<b>{r['station_name']}</b><br/>Address: {r['address']}<br/>Source: Google Sheet AQI Network",
+                tooltip=f"AQI Station: {r['station_name']}",
+            ).add_to(fg_aqi)
     if uploaded_aqi is not None and not uploaded_aqi.empty:
         for _, r in uploaded_aqi.iterrows():
             folium.Marker(
                 location=[float(r["lat"]), float(r["lon"])],
-                icon=folium.Icon(color="cadetblue", icon="cloud", prefix="fa"),
+                icon=folium.Icon(color="blue", icon="cloud", prefix="fa"),
                 popup=f"<b>{r['station_name']}</b><br/>AQI: {r['aqi']} · PM2.5: {r['pm25']} · PM10: {r['pm10']}<br/>Source: {r['source']}",
                 tooltip=f"{r['station_name']} (AQI {r['aqi']})",
             ).add_to(fg_aqi)
     fg_aqi.add_to(m)
 
-# 5. OpenStreetMap Environmental Features (Water Bodies & Green Cover)
-if layers_on["water_bodies"] or layers_on["green_cover"]:
+# 5. Water Bodies & Green Cover (Google Sheet Rivers/Lakes + OSM)
+if layers_on["water_bodies"]:
+    fg_wat = folium.FeatureGroup(name="Rivers, Lakes & Water Bodies", show=True)
+    for rv in sheet_water_bodies.get("rivers", []):
+        folium.PolyLine(
+            locations=[rv["start"], rv["end"]],
+            color="#38bdf8",
+            weight=4,
+            opacity=opacities["water_bodies"],
+            tooltip=f"River: {rv['name']}",
+        ).add_to(fg_wat)
+    for lk in sheet_water_bodies.get("lakes", []):
+        folium.CircleMarker(
+            location=[lk["lat"], lk["lon"]],
+            radius=8, color="#0284c7", weight=2, fill=True, fill_color="#38bdf8",
+            fill_opacity=opacities["water_bodies"],
+            tooltip=f"Lake: {lk['name']}",
+            popup=f"<b>{lk['name']} Lake</b><br/>Source: NMC Google Sheet",
+        ).add_to(fg_wat)
+    fg_wat.add_to(m)
+
+if layers_on["green_cover"]:
     osm_data = fetch_osm_nagpur_features()
-    if layers_on["water_bodies"] and osm_data["water"]:
-        fg_wat = folium.FeatureGroup(name=f"Water Bodies (OSM: {len(osm_data['water'])})", show=True)
-        for item in osm_data["water"]:
-            folium.CircleMarker(
-                location=[item["lat"], item["lon"]],
-                radius=6, color="#0284c7", fill=True, fill_color="#38bdf8",
-                fill_opacity=opacities["water_bodies"],
-                tooltip=f"Water: {item['name']} ({item['kind']})",
-            ).add_to(fg_wat)
-        fg_wat.add_to(m)
-    if layers_on["green_cover"] and osm_data["green"]:
-        fg_grn = folium.FeatureGroup(name=f"Green Cover (OSM: {len(osm_data['green'])})", show=True)
-        for item in osm_data["green"]:
-            folium.CircleMarker(
-                location=[item["lat"], item["lon"]],
-                radius=6, color="#15803d", fill=True, fill_color="#22c55e",
-                fill_opacity=opacities["green_cover"],
-                tooltip=f"Green: {item['name']} ({item['kind']})",
-            ).add_to(fg_grn)
-        fg_grn.add_to(m)
+    fg_grn = folium.FeatureGroup(name="Green Cover & Gardens", show=True)
+    for item in osm_data.get("green", []):
+        folium.CircleMarker(
+            location=[item["lat"], item["lon"]],
+            radius=6, color="#15803d", fill=True, fill_color="#22c55e",
+            fill_opacity=opacities["green_cover"],
+            tooltip=f"Green (OSM): {item['name']}",
+        ).add_to(fg_grn)
+    gardens_df = sheet_zone_assets.get("garden", pd.DataFrame())
+    if not gardens_df.empty and zones_gdf is not None:
+        for z_no, grp in gardens_df.groupby("zone_no"):
+            zm = zones_gdf[zones_gdf["zoneNo"] == int(z_no)]
+            if not zm.empty:
+                pt = zm.geometry.iloc[0].centroid
+                sample_names = ", ".join(grp["place"].astype(str).head(6).tolist())
+                folium.CircleMarker(
+                    location=[pt.y + 0.003, pt.x - 0.003],
+                    radius=9, color="#14532d", weight=2, fill=True, fill_color="#4ade80",
+                    fill_opacity=opacities["green_cover"],
+                    tooltip=f"Zone {int(z_no)} Gardens ({len(grp)})",
+                    popup=f"<b>Zone {int(z_no)} Gardens: {len(grp)}</b><br/>Examples: {sample_names}",
+                ).add_to(fg_grn)
+    fg_grn.add_to(m)
 
 # 6. Optional Uploaded Point Layers (Hospitals, Flood/Waterlogging, Emergency, Disease)
 def _plot_uploaded_points(dataset_key: str, layer_name: str, color: str, filter_col: str | None = None, filter_val: str | None = None, op_key: str = ""):
@@ -511,26 +562,137 @@ def _plot_uploaded_points(dataset_key: str, layer_name: str, color: str, filter_
     fg.add_to(m)
 
 if layers_on["hospitals"]:
-    _plot_uploaded_points("hospitals", "Gov & Private Hospitals", "#ec4899", op_key="hospitals")
+    if not sheet_hospitals_df.empty:
+        fg_sh = folium.FeatureGroup(name=f"NMC & Govt Hospitals ({len(sheet_hospitals_df)})", show=True)
+        for _, r in sheet_hospitals_df.iterrows():
+            folium.Marker(
+                location=[float(r["lat"]), float(r["lon"])],
+                icon=folium.Icon(color="pink", icon="plus-sign", prefix="glyphicon"),
+                popup=f"<b>{r['name']}</b><br/>Type: {r['type']}<br/>Zone: {r['zone']}<br/>Address: {r['address']}",
+                tooltip=f"{r['name']} ({r['type']})",
+            ).add_to(fg_sh)
+        fg_sh.add_to(m)
+    _plot_uploaded_points("hospitals", "Uploaded Hospitals", "#ec4899", op_key="hospitals")
+
 if layers_on["flood_prone"]:
-    _plot_uploaded_points("flood_waterlogging", "Flood-Prone Areas", "#3b82f6", "category", "Flood-Prone", "flood_prone")
+    if not sheet_flood_df.empty:
+        fg_fl = folium.FeatureGroup(name=f"Flood-Prone Areas ({len(sheet_flood_df)})", show=True)
+        for _, r in sheet_flood_df.iterrows():
+            folium.CircleMarker(
+                location=[float(r["lat"]), float(r["lon"])],
+                radius=9, color="#1d4ed8", weight=2, fill=True, fill_color="#3b82f6",
+                fill_opacity=opacities["flood_prone"],
+                popup=f"<b>Flood-Prone Area: {r['name']}</b><br/>Address: {r['address']}<br/>Source: NMC Google Sheet",
+                tooltip=f"Flood-Prone: {r['name']}",
+            ).add_to(fg_fl)
+        fg_fl.add_to(m)
+    _plot_uploaded_points("flood_waterlogging", "Uploaded Flood-Prone Areas", "#3b82f6", "category", "Flood-Prone", "flood_prone")
+
 if layers_on["waterlogging"]:
-    _plot_uploaded_points("flood_waterlogging", "Waterlogging Hotspots", "#f97316", "category", "Waterlogging", "waterlogging")
+    if not sheet_waterlog_df.empty:
+        fg_wl = folium.FeatureGroup(name=f"Waterlogging Hotspots ({len(sheet_waterlog_df)})", show=True)
+        ward_centroids = {
+            int(wr["prabhagNo"]): (wr.geometry.centroid.y, wr.geometry.centroid.x)
+            for _, wr in ward_gis_gdf.iterrows()
+        }
+        seen_w: dict[int, int] = {}
+        for _, r in sheet_waterlog_df.iterrows():
+            pno = int(r["prabhagNo"])
+            if pno in ward_centroids:
+                cy, cx = ward_centroids[pno]
+                k = seen_w.get(pno, 0)
+                seen_w[pno] = k + 1
+                lat_j = cy + ((k % 3) - 1) * 0.0022
+                lon_j = cx + ((k // 3) - 0.5) * 0.0022
+                folium.CircleMarker(
+                    location=[lat_j, lon_j],
+                    radius=7, color="#9a3412", weight=1.5, fill=True, fill_color="#f97316",
+                    fill_opacity=opacities["waterlogging"],
+                    popup=f"<b>Waterlogging Hotspot: {r['name']}</b><br/>Ward (Prabhag): {pno} · Zone: {r['zone_no']}<br/>Address: {r['address']}",
+                    tooltip=f"Waterlogging: {r['name']} (Prabhag {pno})",
+                ).add_to(fg_wl)
+        fg_wl.add_to(m)
+    _plot_uploaded_points("flood_waterlogging", "Uploaded Waterlogging Hotspots", "#f97316", "category", "Waterlogging", "waterlogging")
+
 if layers_on["cooling_centres"]:
-    _plot_uploaded_points("emergency_facilities", "Cooling Centres", "#06b6d4", "category", "Cooling Centre", "cooling_centres")
+    cw_df = sheet_zone_assets.get("cold_ward", pd.DataFrame())
+    if not cw_df.empty and zones_gdf is not None:
+        fg_cw = folium.FeatureGroup(name=f"MNC Cold Wards ({len(cw_df)})", show=True)
+        for z_no, grp in cw_df.groupby("zone_no"):
+            zm = zones_gdf[zones_gdf["zoneNo"] == int(z_no)]
+            if not zm.empty:
+                pt = zm.geometry.iloc[0].centroid
+                places_html = "<br>".join(f"• {x}" for x in grp["place"].astype(str).tolist())
+                folium.Marker(
+                    location=[pt.y - 0.003, pt.x + 0.003],
+                    icon=folium.Icon(color="blue", icon="snowflake", prefix="fa"),
+                    popup=f"<b>Zone {int(z_no)} MNC Cold Wards ({len(grp)})</b><br/>{places_html}",
+                    tooltip=f"Cold Wards (Zone {int(z_no)}): {len(grp)}",
+                ).add_to(fg_cw)
+        fg_cw.add_to(m)
+    _plot_uploaded_points("emergency_facilities", "Uploaded Cooling Centres", "#06b6d4", "category", "Cooling Centre", "cooling_centres")
+
 if layers_on["emergency_shelters"]:
-    _plot_uploaded_points("emergency_facilities", "Emergency Shelters", "#10b981", "category", "Emergency Shelter", "emergency_shelters")
+    rp_df = sheet_zone_assets.get("rest_place", pd.DataFrame())
+    if not rp_df.empty and zones_gdf is not None:
+        fg_rp = folium.FeatureGroup(name=f"Emergency Rest Places ({len(rp_df)})", show=True)
+        for z_no, grp in rp_df.groupby("zone_no"):
+            zm = zones_gdf[zones_gdf["zoneNo"] == int(z_no)]
+            if not zm.empty:
+                pt = zm.geometry.iloc[0].centroid
+                folium.CircleMarker(
+                    location=[pt.y + 0.004, pt.x + 0.004],
+                    radius=9, color="#065f46", weight=2, fill=True, fill_color="#10b981",
+                    fill_opacity=opacities["emergency_shelters"],
+                    popup=f"<b>Zone {int(z_no)} Rest Places / Shelters: {len(grp)}</b><br/>Examples: {', '.join(grp['place'].astype(str).head(5))}",
+                    tooltip=f"Rest Places (Zone {int(z_no)}): {len(grp)}",
+                ).add_to(fg_rp)
+        fg_rp.add_to(m)
+    _plot_uploaded_points("emergency_facilities", "Uploaded Emergency Shelters", "#10b981", "category", "Emergency Shelter", "emergency_shelters")
+
 if layers_on["emergency_response"]:
     _plot_uploaded_points("emergency_facilities", "Emergency Response", "#ef4444", "category", "Emergency Response", "emergency_response")
 
-if layers_on["disease_hotspots"] and dis_df is not None and not dis_df.empty:
-    dis_wards = ward_gis_gdf[ward_gis_gdf["Disease Cases"].fillna(0) > 0]
-    if not dis_wards.empty:
-        _add_ward_choropleth(
-            "Disease Cases", "Vector-Borne Disease Cases",
-            ["#fef08a", "#f97316", "#b91c1c"],
-            0, float(dis_wards["Disease Cases"].max()), opacities["disease_hotspots"],
-        )
+# 6. Vector-Borne Disease High-Risk Areas (Verified Google Sheet + Uploaded)
+if layers_on["disease_hotspots"]:
+    if not vbd_df.empty:
+        vbd_op = opacities["disease_hotspots"]
+        fg_vbd = folium.FeatureGroup(name="VBD High-Risk Areas (Dengue & Chikungunya)", show=True)
+        vbd_colors = {"Critical": "#ef4444", "High": "#f97316", "Moderate": "#f59e0b", "Low": "#22c55e"}
+        for _, wr in ward_gis_gdf.iterrows():
+            cnt = int(wr.get("vbd_hotspot_count", 0))
+            if cnt <= 0:
+                continue
+            lvl = str(wr.get("vbd_risk_level", "Moderate"))
+            col = vbd_colors.get(lvl, "#f97316")
+            pt = wr.geometry.centroid
+            popup_html = (
+                f"<b>{wr['Prabhag']} ({wr['Zone']})</b><br/>"
+                f"<b>VBD Risk Level:</b> <span style='color:{col}'><b>{lvl}</b></span> ({cnt} localities)<br/>"
+                f"<b>High Risk for Dengue ({wr['dengue_count']}):</b> {wr['dengue_areas']}<br/>"
+                f"<b>High Risk for Chikungunya ({wr['chikungunya_count']}):</b> {wr['chikungunya_areas']}"
+            )
+            folium.CircleMarker(
+                location=[pt.y, pt.x],
+                radius=max(6, min(16, 4 + cnt)),
+                color="#ffffff",
+                weight=1.5,
+                fill=True,
+                fill_color=col,
+                fill_opacity=vbd_op,
+                popup=folium.Popup(popup_html, max_width=340),
+                tooltip=f"VBD {lvl}: {wr['Prabhag']} ({cnt} Dengue/Chikungunya areas)",
+            ).add_to(fg_vbd)
+        fg_vbd.add_to(m)
+
+    if dis_df is not None and not dis_df.empty:
+        dis_wards = ward_gis_gdf[ward_gis_gdf["Disease Cases"].fillna(0) > 0]
+        if not dis_wards.empty:
+            _add_ward_choropleth(
+                "Disease Cases", "Uploaded Disease Cases",
+                ["#fef08a", "#f97316", "#b91c1c"],
+                0, float(dis_wards["Disease Cases"].max()), opacities["disease_hotspots"],
+            )
 
 if highlight_facility:
     folium.Marker(
@@ -546,18 +708,12 @@ folium.LayerControl(collapsed=True).add_to(m)
 with st.container(border=True):
     st_folium(m, width=None, use_container_width=True, height=650, returned_objects=[])
 
-# Show missing dataset notices clearly for active layers that need authorized upload
+# Show missing dataset notices clearly only for layers still needing upload
 missing_layer_msgs = []
-if (layers_on["flood_prone"] or layers_on["waterlogging"]) and "flood_waterlogging" not in uploaded_datasets:
-    missing_layer_msgs.append("Flood-Prone / Waterlogging layers: **Data Not Available** — upload `flood_waterlogging.csv` in **Data Management**.")
-if layers_on["hospitals"] and "hospitals" not in uploaded_datasets:
-    missing_layer_msgs.append("Gov & Private Hospitals layer: **Data Not Available** — upload `hospitals.csv` in **Data Management**.")
-if layers_on["disease_hotspots"] and "disease_surveillance" not in uploaded_datasets:
-    missing_layer_msgs.append("Vector-Borne Disease Hotspots: **Data Not Available** — upload `disease_surveillance.csv` in **Data Management**.")
 if (layers_on["pop_density"] or layers_on["vuln_pop"]) and "population_vulnerability" not in uploaded_datasets:
-    missing_layer_msgs.append("Population / Vulnerability layers: **Data Not Available** — upload `population_vulnerability.csv` in **Data Management**.")
-if (layers_on["cooling_centres"] or layers_on["emergency_shelters"] or layers_on["emergency_response"]) and "emergency_facilities" not in uploaded_datasets:
-    missing_layer_msgs.append("Emergency Management layers: **Data Not Available** — upload `emergency_facilities.csv` in **Data Management**.")
+    missing_layer_msgs.append("Ward-level Population / Vulnerability layers: **Data Not Available** — upload `population_vulnerability.csv` in **Data Management**.")
+if layers_on["emergency_response"] and "emergency_facilities" not in uploaded_datasets:
+    missing_layer_msgs.append("Emergency Response layer: **Data Not Available** — upload `emergency_facilities.csv` in **Data Management**.")
 
 if missing_layer_msgs:
     st.info(" · ".join(missing_layer_msgs), icon=":material/info:")
@@ -617,6 +773,25 @@ with tab_zone:
     st.dataframe(zone_summary, hide_index=True, width="stretch", alt="Zone-wise comparative summary table")
 
 with tab_corr:
+    if not vbd_df.empty:
+        fig_vbd = px.scatter(
+            ward_gis_gdf,
+            x="Temperature (°C)",
+            y="vbd_hotspot_count",
+            size="5D Rain (mm)",
+            color="vbd_risk_level",
+            color_discrete_map={"Critical": "#ef4444", "High": "#f97316", "Moderate": "#f59e0b", "Low": "#22c55e"},
+            hover_name="Prabhag",
+            hover_data=["Zone", "dengue_count", "chikungunya_count"],
+            title="Ward Climate vs Verified VBD High-Risk Localities (Dengue & Chikungunya)",
+        )
+        st.plotly_chart(fig_vbd, width="stretch", alt="Climate vs VBD high-risk localities scatter plot")
+        st.dataframe(
+            ward_gis_gdf[["Prabhag", "Zone", "vbd_risk_level", "dengue_count", "chikungunya_count", "dengue_areas", "chikungunya_areas"]],
+            hide_index=True,
+            width="stretch",
+            alt="Ward-wise VBD High Risk Areas for Dengue and Chikungunya",
+        )
     if dis_df is not None and not dis_df.empty:
         corr_df = ward_gis_gdf[ward_gis_gdf["Disease Cases"].notna()].copy()
         y_col = "Incidence (/10k)" if corr_df["Incidence (/10k)"].notna().any() else "Disease Cases"
@@ -627,12 +802,12 @@ with tab_corr:
             size="5D Rain (mm)",
             color="Zone",
             hover_name="Prabhag",
-            title=f"Ward Climate vs {y_col} (Aggregated Surveillance)",
+            title=f"Ward Climate vs {y_col} (Uploaded Surveillance)",
         )
         st.plotly_chart(fig_c, width="stretch", alt="Climate and disease correlation scatter plot")
-    else:
+    elif vbd_df.empty:
         st.warning(
-            "Vector-borne disease surveillance data is **Not Available**. Upload authorized, aggregated, de-identified `disease_surveillance.csv` (and optionally `population_vulnerability.csv` for per-10k incidence) in the **Data Management** tab.",
+            "Vector-borne disease surveillance data is **Not Available**. Upload authorized, aggregated, de-identified `disease_surveillance.csv` in the **Data Management** tab.",
             icon=":material/coronavirus:",
         )
 

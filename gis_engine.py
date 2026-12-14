@@ -9,11 +9,27 @@ import requests
 import streamlit as st
 
 GIS_DIR = Path(__file__).resolve().parent / "data" / "gis"
-SHEET_CSV_URL = (
+SHEET_BASE_URL = (
     "https://docs.google.com/spreadsheets/d/e/"
     "2PACX-1vQpVXPVI41hq4wpPAcPHLyA-wSkYLQYkTcdal_5KzAXd5lmMjSa7k_zD8sQtyI8l02163wWEiiadQI0"
     "/pub?output=csv"
 )
+SHEET_CSV_URL = SHEET_BASE_URL
+
+SHEET_GIDS = {
+    "nmc_hospital": "717962544",
+    "govt_hospital": "989811045",
+    "water_logging": "617957731",
+    "flood_prone": "1233267811",
+    "aqi_stations": "1938807603",
+    "cold_ward": "381518790",
+    "garden": "1751447171",
+    "rest_place": "187718781",
+    "water_point": "1840956827",
+    "vbd_high_risk": "1337317138",
+    "water_bodies": "487587844",
+    "nagpur_population": "208097602",
+}
 
 # Nagpur WGS84 EPSG:4326 validation bounding box
 NAGPUR_LAT_MIN, NAGPUR_LAT_MAX = 20.85, 21.45
@@ -159,6 +175,178 @@ def fetch_nmc_health_facilities() -> tuple[pd.DataFrame, str]:
     return pd.DataFrame(), "Data Not Available"
 
 
+def _fetch_sheet_tab(tab_key: str, header: int | None = 0) -> pd.DataFrame:
+    """Fetch a Google Sheet tab by gid with local data/gis/sheet_<tab_key>.csv fallback."""
+    gid = SHEET_GIDS[tab_key]
+    try:
+        resp = requests.get(f"{SHEET_BASE_URL}&gid={gid}", timeout=12)
+        resp.raise_for_status()
+        df = pd.read_csv(io.BytesIO(resp.content), header=header)
+        if not df.empty:
+            return df
+    except Exception:
+        pass
+    local = GIS_DIR / f"sheet_{tab_key}.csv"
+    if local.exists():
+        return pd.read_csv(local, header=header)
+    return pd.DataFrame()
+
+
+@st.cache_data(ttl=3600, show_spinner=False)
+def fetch_vbd_high_risk() -> pd.DataFrame:
+    """Fetch High Risk Areas for Dengue & Chikungunya across all 38 NMC Prabhags."""
+    df = _fetch_sheet_tab("vbd_high_risk", header=0)
+    if df.empty:
+        return pd.DataFrame()
+    df = df.dropna(subset=["PRABHAG"]).copy()
+    df["prabhagNo"] = df["PRABHAG"].apply(_extract_ward_no)
+    df = df.dropna(subset=["prabhagNo"]).copy()
+    df["prabhagNo"] = df["prabhagNo"].astype(int)
+    df["dengue_areas"] = df["HIGH RISK AREA For Dengue"].fillna("None reported").astype(str).str.replace("\n", ", ").str.strip()
+    df["chikungunya_areas"] = df["HIGH RISK AREA For Chikungunya"].fillna("None reported").astype(str).str.replace("\n", ", ").str.strip()
+
+    def _count_areas(txt: str) -> int:
+        if not txt or txt.lower() in ("none", "none reported", "nil", "na", "nan"):
+            return 0
+        return len([p for p in re.split(r"[,;]+", txt) if p.strip()])
+
+    df["dengue_count"] = df["dengue_areas"].apply(_count_areas)
+    df["chikungunya_count"] = df["chikungunya_areas"].apply(_count_areas)
+    df["vbd_hotspot_count"] = df["dengue_count"] + df["chikungunya_count"]
+    df["vbd_risk_level"] = df["vbd_hotspot_count"].apply(
+        lambda c: "Critical" if c >= 10 else ("High" if c >= 6 else ("Moderate" if c >= 3 else "Low"))
+    )
+    return df[["prabhagNo", "NAME OF ZONE", "PRABHAG", "dengue_areas", "chikungunya_areas", "dengue_count", "chikungunya_count", "vbd_hotspot_count", "vbd_risk_level"]].reset_index(drop=True)
+
+
+@st.cache_data(ttl=3600, show_spinner=False)
+def fetch_sheet_hospitals() -> pd.DataFrame:
+    """Fetch NMC & State Government Hospitals from Google Sheet."""
+    rows = []
+    nmc = _fetch_sheet_tab("nmc_hospital", header=None)
+    if not nmc.empty and nmc.shape[1] >= 6:
+        for _, r in nmc.iloc[2:].iterrows():
+            rows.append({"name": r[1], "address": r[2], "zone": r[3], "lat": r[4], "lon": r[5], "type": "NMC Hospital"})
+    govt = _fetch_sheet_tab("govt_hospital", header=None)
+    if not govt.empty and govt.shape[1] >= 5:
+        for _, r in govt.iloc[2:].iterrows():
+            rows.append({"name": r[1], "address": r[2], "zone": "State Govt", "lat": r[3], "lon": r[4], "type": "Govt Hospital"})
+    df = pd.DataFrame(rows)
+    if df.empty:
+        return df
+    df["lat"] = pd.to_numeric(df["lat"], errors="coerce")
+    df["lon"] = pd.to_numeric(df["lon"], errors="coerce")
+    return df.dropna(subset=["name", "lat", "lon"]).reset_index(drop=True)
+
+
+@st.cache_data(ttl=3600, show_spinner=False)
+def fetch_sheet_flood_prone() -> pd.DataFrame:
+    """Fetch Flood-Prone Areas in Nagpur from Google Sheet."""
+    raw = _fetch_sheet_tab("flood_prone", header=None)
+    if raw.empty or raw.shape[1] < 5:
+        return pd.DataFrame()
+    df = raw.iloc[2:, 1:5].copy()
+    df.columns = ["name", "address", "lat", "lon"]
+    df["lat"] = pd.to_numeric(df["lat"], errors="coerce")
+    df["lon"] = pd.to_numeric(df["lon"], errors="coerce")
+    return df.dropna(subset=["name", "lat", "lon"]).reset_index(drop=True)
+
+
+@st.cache_data(ttl=3600, show_spinner=False)
+def fetch_sheet_water_logging() -> pd.DataFrame:
+    """Fetch Waterlogging Hotspots by Zone & Prabhag from Google Sheet."""
+    raw = _fetch_sheet_tab("water_logging", header=None)
+    if raw.empty or raw.shape[1] < 4:
+        return pd.DataFrame()
+    df = raw.iloc[2:, 0:4].copy()
+    df.columns = ["zone_no", "prabhag_raw", "name", "address"]
+    df["prabhagNo"] = df["prabhag_raw"].apply(_extract_ward_no)
+    return df.dropna(subset=["name", "prabhagNo"]).reset_index(drop=True)
+
+
+@st.cache_data(ttl=3600, show_spinner=False)
+def fetch_sheet_aqi_stations() -> pd.DataFrame:
+    """Fetch Nagpur AQI Monitoring Stations from Google Sheet."""
+    raw = _fetch_sheet_tab("aqi_stations", header=None)
+    if raw.empty or raw.shape[1] < 5:
+        return pd.DataFrame()
+    df = raw.iloc[2:, 1:5].copy()
+    df.columns = ["station_name", "address", "lat", "lon"]
+    df["lat"] = pd.to_numeric(df["lat"], errors="coerce")
+    df["lon"] = pd.to_numeric(df["lon"], errors="coerce")
+    return df.dropna(subset=["station_name", "lat", "lon"]).reset_index(drop=True)
+
+
+def _dms_pair_to_decimal(txt: Any) -> tuple[float, float] | None:
+    if pd.isna(txt):
+        return None
+    s = str(txt).replace("’", "'").replace("”", '"').replace("″", '"').replace("′", "'").replace("˚", "°")
+    matches = re.findall(r"(\d+)\s*°\s*(\d+)\s*'\s*([\d.]+)\s*\"?\s*([NSEW])", s, re.IGNORECASE)
+    if len(matches) < 2:
+        return None
+    coords = []
+    for d, m, sec, hemi in matches[:2]:
+        val = float(d) + float(m) / 60.0 + float(sec) / 3600.0
+        if hemi.upper() in ("S", "W"):
+            val = -val
+        coords.append(val)
+    lat, lon = coords[0], coords[1]
+    if NAGPUR_LAT_MIN <= lat <= NAGPUR_LAT_MAX and NAGPUR_LON_MIN <= lon <= NAGPUR_LON_MAX:
+        return lat, lon
+    return None
+
+
+@st.cache_data(ttl=3600, show_spinner=False)
+def fetch_sheet_water_bodies() -> dict[str, list[dict[str, Any]]]:
+    """Fetch Rivers (start/end) and Lakes from Google Sheet DMS coordinates."""
+    raw = _fetch_sheet_tab("water_bodies", header=None)
+    rivers, lakes = [], []
+    if raw.empty:
+        return {"rivers": rivers, "lakes": lakes}
+    mode = "river"
+    for _, r in raw.iterrows():
+        c0 = str(r[0]).strip() if pd.notna(r[0]) else ""
+        if c0.lower() == "lakes":
+            mode = "lake"
+            continue
+        if c0.lower() in ("river", "sr no", ""):
+            continue
+        name = str(r[1]).strip() if pd.notna(r[1]) else ""
+        if not name:
+            continue
+        if mode == "river":
+            p1 = _dms_pair_to_decimal(r[2])
+            p2 = _dms_pair_to_decimal(r[3])
+            if p1 and p2:
+                rivers.append({"name": name, "start": p1, "end": p2})
+        else:
+            p1 = _dms_pair_to_decimal(r[2])
+            if p1:
+                lakes.append({"name": name, "lat": p1[0], "lon": p1[1]})
+    return {"rivers": rivers, "lakes": lakes}
+
+
+@st.cache_data(ttl=3600, show_spinner=False)
+def fetch_sheet_zone_assets() -> dict[str, pd.DataFrame]:
+    """Fetch Cold Wards, Gardens, Rest Places, and Drinking Water Points from Google Sheet."""
+    out: dict[str, pd.DataFrame] = {}
+    for key, cols in [
+        ("cold_ward", ["sr", "zone_name", "zone_no", "place", "address"]),
+        ("garden", ["sr", "zone_name", "zone_no", "place", "address"]),
+        ("rest_place", ["sr", "zone_name", "zone_no", "place", "address", "type", "facility"]),
+        ("water_point", ["sr", "zone_name", "zone_no", "place", "address"]),
+    ]:
+        raw = _fetch_sheet_tab(key, header=None)
+        if not raw.empty and raw.shape[1] >= len(cols):
+            df = raw.iloc[2:, :len(cols)].copy()
+            df.columns = cols
+            df["zone_no"] = pd.to_numeric(df["zone_no"], errors="coerce")
+            out[key] = df.dropna(subset=["place", "zone_no"]).reset_index(drop=True)
+        else:
+            out[key] = pd.DataFrame()
+    return out
+
+
 @st.cache_data(ttl=3600, show_spinner=False)
 def load_wards_gdf() -> gpd.GeoDataFrame | None:
     """Load 38 NMC Prabhag polygons in WGS84 (EPSG:4326)."""
@@ -280,13 +468,35 @@ def build_ward_gis_gdf(
     prabhag_df: pd.DataFrame,
     facilities_df: pd.DataFrame,
     uploaded: dict[str, pd.DataFrame],
+    vbd_df: pd.DataFrame | None = None,
 ) -> gpd.GeoDataFrame:
-    """Join 38 Prabhag polygons with climate estimates, verified health facility counts, and uploaded data."""
+    """Join 38 Prabhag polygons with climate estimates, verified health facility counts, VBD high-risk areas, and uploaded data."""
     merged = wards_gdf.merge(
         prabhag_df.drop(columns=["lat", "lon"], errors="ignore"),
         on="prabhagNo",
         how="left",
     )
+
+    # Join verified NMC VBD High-Risk Areas (Dengue & Chikungunya)
+    if vbd_df is not None and not vbd_df.empty:
+        merged = merged.merge(
+            vbd_df[["prabhagNo", "dengue_areas", "chikungunya_areas", "dengue_count", "chikungunya_count", "vbd_hotspot_count", "vbd_risk_level"]],
+            on="prabhagNo",
+            how="left",
+        )
+        merged["dengue_areas"] = merged["dengue_areas"].fillna("None reported")
+        merged["chikungunya_areas"] = merged["chikungunya_areas"].fillna("None reported")
+        merged["dengue_count"] = merged["dengue_count"].fillna(0).astype(int)
+        merged["chikungunya_count"] = merged["chikungunya_count"].fillna(0).astype(int)
+        merged["vbd_hotspot_count"] = merged["vbd_hotspot_count"].fillna(0).astype(int)
+        merged["vbd_risk_level"] = merged["vbd_risk_level"].fillna("Low")
+    else:
+        merged["dengue_areas"] = "Data Not Available"
+        merged["chikungunya_areas"] = "Data Not Available"
+        merged["dengue_count"] = 0
+        merged["chikungunya_count"] = 0
+        merged["vbd_hotspot_count"] = 0
+        merged["vbd_risk_level"] = "Data Not Available"
 
     # Verified NMC UPHC & UHWC counts per ward
     if not facilities_df.empty and "prabhagNo" in facilities_df.columns:
