@@ -156,88 +156,86 @@ if base_rain >= 30.0:
 if (cpcb.get("aqi") or 0) > 200:
     active_alerts += 1
 
-st.caption(
-    f"WGS84 (EPSG:4326) GIS Intelligence · Health Feed: **{facilities_source}** · "
-    f"Central Telemetry: **{base_temp:.1f} °C**, **{base_hum}% RH**, **CPCB AQI {cpcb.get('aqi') or 'N/A'}**"
-)
+with st.grid(7, min_column_width=125, gap="small"):
+    st.metric("NMC Zones", f"{total_zones}", delta="EPSG:4326", delta_color="blue", icon=":material/account_balance:", border=True, height="stretch")
+    st.metric("Prabhags", f"{total_wards}", delta="Verified GIS", delta_color="green", icon=":material/map:", border=True, height="stretch")
+    st.metric("High-risk wards", f"{high_risk_wards}/{total_wards}", delta="Risk index", delta_color="red" if high_risk_wards > 8 else "orange", icon=":material/warning:", border=True, height="stretch")
+    st.metric("AQI stations", f"{active_stations}", delta=f"AQI {cpcb.get('aqi') or 'N/A'}", delta_color="blue", icon=":material/sensors:", border=True, height="stretch")
+    st.metric("Health facilities", f"{total_health_facilities}", delta="UPHC/UHWC/Hosp", delta_color="green", icon=":material/local_hospital:", border=True, height="stretch")
+    st.metric("VBD hotspots", f"{vbd_high_wards} wards" if not vbd_df.empty else "N/A", delta=f"{vbd_total_localities} areas" if not vbd_df.empty else "No CSV", delta_color="red" if vbd_high_wards > 0 else "off", icon=":material/coronavirus:", border=True, height="stretch")
+    st.metric("Alerts", f"{active_alerts}", delta=f"{base_temp:.1f}°C · {base_hum}%", delta_color="red" if active_alerts > 0 else "green", icon=":material/notifications_active:", border=True, height="stretch")
 
-with st.grid(4, min_column_width=180, gap="small"):
-    st.metric("NMC Zones", f"{total_zones}", delta="Administrative zones", delta_color="blue", icon=":material/account_balance:", border=True, height="stretch")
-    st.metric("NMC Wards (Prabhags)", f"{total_wards}", delta="Verified GeoJSON", delta_color="green", icon=":material/map:", border=True, height="stretch")
-    st.metric("High / critical risk wards", f"{high_risk_wards} / {total_wards}", delta="Documented risk index", delta_color="red" if high_risk_wards > 8 else "orange", icon=":material/warning:", border=True, height="stretch")
-    st.metric("Active monitoring stations", f"{active_stations}", delta="OpenWeather/CPCB + uploaded", delta_color="blue", icon=":material/sensors:", border=True, height="stretch")
-    st.metric("Verified health facilities", f"{total_health_facilities}", delta=f"{len(facilities_df[facilities_df['facility_type']=='UPHC']) if not facilities_df.empty else 0} UPHC · {len(facilities_df[facilities_df['facility_type']=='UHWC']) if not facilities_df.empty else 0} UHWC", delta_color="green", icon=":material/local_hospital:", border=True, height="stretch")
-    st.metric("Disease hotspots", disease_hotspot_str, delta=f"{vbd_total_localities} Dengue/Chikungunya localities" if not vbd_df.empty else "Upload CSV in Data tab", delta_color="red" if vbd_high_wards > 0 else "off", icon=":material/coronavirus:", border=True, height="stretch")
-    st.metric("Active climate alerts", f"{active_alerts}", delta="Heat / Rain / AQI thresholds", delta_color="red" if active_alerts > 0 else "green", icon=":material/notifications_active:", border=True, height="stretch")
-    st.metric("Spatial CRS", "EPSG:4326", delta="WGS84 standard", delta_color="blue", icon=":material/public:", border=True, height="stretch")
+# ── 16:9 Widescreen Split Command View (Left: Map & Controls | Right: All Visuals) ──
+col_left, col_right = st.columns([1.45, 1], gap="small")
 
-# ── Top Search, Basemap & Layer Control Panel ─────────────────────────────────
-with st.container(border=True):
-    search_items = ["All Nagpur (38 Prabhags · 10 Zones)"]
-    if zones_gdf is not None:
-        for _, zr in zones_gdf.sort_values("zoneNo").iterrows():
-            search_items.append(f"Zone: {zr['zoneFullName']}")
-    for _, wr in ward_gis_gdf.sort_values("prabhagNo").iterrows():
-        search_items.append(f"Ward: {wr['Prabhag']} ({wr['zoneFullName']})")
-    if not facilities_df.empty:
-        for _, fr in facilities_df.sort_values("name").iterrows():
-            search_items.append(f"Facility: {fr['name']} [{fr['facility_type']}]")
+with col_left:
+    with st.container(border=True):
+        search_items = ["All Nagpur (38 Prabhags · 10 Zones)"]
+        if zones_gdf is not None:
+            for _, zr in zones_gdf.sort_values("zoneNo").iterrows():
+                search_items.append(f"Zone: {zr['zoneFullName']}")
+        for _, wr in ward_gis_gdf.sort_values("prabhagNo").iterrows():
+            search_items.append(f"Ward: {wr['Prabhag']} ({wr['zoneFullName']})")
+        if not facilities_df.empty:
+            for _, fr in facilities_df.sort_values("name").iterrows():
+                search_items.append(f"Facility: {fr['name']} [{fr['facility_type']}]")
 
-    c_srch, c_base = st.columns([1.6, 1.2], gap="small", vertical_alignment="bottom")
-    with c_srch:
-        search_target = st.selectbox(
-            "Search by Zone, Ward (Prabhag), or Health Facility",
-            options=search_items,
-            index=0,
-            key="gis_search_box",
-        )
-    with c_base:
-        basemap_choice = st.segmented_control(
-            "Basemap",
-            ["Dark", "Light", "Street", "Satellite"],
-            default="Dark",
-            label_visibility="collapsed",
-        ) or "Dark"
+        c_srch, c_base = st.columns([1.4, 1], gap="small", vertical_alignment="bottom")
+        with c_srch:
+            search_target = st.selectbox(
+                "Search Zone, Ward, or Facility",
+                options=search_items,
+                index=0,
+                label_visibility="collapsed",
+                key="gis_search_box",
+            )
+        with c_base:
+            basemap_choice = st.segmented_control(
+                "Basemap",
+                ["Dark", "Light", "Street", "Satellite"],
+                default="Dark",
+                label_visibility="collapsed",
+            ) or "Dark"
 
-    with st.expander("GIS Layer Control Panel (Grouped Categories & Opacity)", expanded=False):
-        b1, b2, b3, _ = st.columns([1, 1, 1, 3], gap="small")
-        if b1.button("Enable All", width="stretch", key="btn_enable_all"):
-            for k in st.session_state["gis_layer_state"]:
-                st.session_state["gis_layer_state"][k] = True
-            st.rerun()
-        if b2.button("Disable All", width="stretch", key="btn_disable_all"):
-            for k in st.session_state["gis_layer_state"]:
-                st.session_state["gis_layer_state"][k] = False
-            st.rerun()
-        if b3.button("Reset Defaults", width="stretch", key="btn_reset_layers"):
-            for grp in LAYER_GROUPS.values():
-                for k, _, op in grp:
-                    st.session_state["gis_layer_state"][k] = k in DEFAULT_ON
-                    st.session_state["gis_layer_opacity"][k] = op
-            st.rerun()
+        with st.expander("GIS Layer Control Panel (Categories & Opacity)", expanded=False):
+            b1, b2, b3, _ = st.columns([1, 1, 1, 2], gap="small")
+            if b1.button("Enable All", width="stretch", key="btn_enable_all"):
+                for k in st.session_state["gis_layer_state"]:
+                    st.session_state["gis_layer_state"][k] = True
+                st.rerun()
+            if b2.button("Disable All", width="stretch", key="btn_disable_all"):
+                for k in st.session_state["gis_layer_state"]:
+                    st.session_state["gis_layer_state"][k] = False
+                st.rerun()
+            if b3.button("Reset", width="stretch", key="btn_reset_layers"):
+                for grp in LAYER_GROUPS.values():
+                    for k, _, op in grp:
+                        st.session_state["gis_layer_state"][k] = k in DEFAULT_ON
+                        st.session_state["gis_layer_opacity"][k] = op
+                st.rerun()
 
-        grp_cols = st.columns(3, gap="medium")
-        for idx, (grp_name, items) in enumerate(LAYER_GROUPS.items()):
-            with grp_cols[idx % 3]:
-                st.markdown(f"**{grp_name}**")
-                for key_id, label_txt, _ in items:
-                    chk_col, op_col = st.columns([1.4, 1], gap="small", vertical_alignment="center")
-                    val = chk_col.checkbox(
-                        label_txt,
-                        value=st.session_state["gis_layer_state"][key_id],
-                        key=f"chk_{key_id}",
-                    )
-                    st.session_state["gis_layer_state"][key_id] = val
-                    if val:
-                        st.session_state["gis_layer_opacity"][key_id] = op_col.slider(
-                            f"Opacity {key_id}",
-                            min_value=0.1,
-                            max_value=1.0,
-                            value=float(st.session_state["gis_layer_opacity"][key_id]),
-                            step=0.05,
-                            label_visibility="collapsed",
-                            key=f"op_{key_id}",
+            grp_cols = st.columns(3, gap="small")
+            for idx, (grp_name, items) in enumerate(LAYER_GROUPS.items()):
+                with grp_cols[idx % 3]:
+                    st.markdown(f"**{grp_name}**")
+                    for key_id, label_txt, _ in items:
+                        chk_col, op_col = st.columns([1.4, 1], gap="small", vertical_alignment="center")
+                        val = chk_col.checkbox(
+                            label_txt,
+                            value=st.session_state["gis_layer_state"][key_id],
+                            key=f"chk_{key_id}",
                         )
+                        st.session_state["gis_layer_state"][key_id] = val
+                        if val:
+                            st.session_state["gis_layer_opacity"][key_id] = op_col.slider(
+                                f"Opacity {key_id}",
+                                min_value=0.1,
+                                max_value=1.0,
+                                value=float(st.session_state["gis_layer_opacity"][key_id]),
+                                step=0.05,
+                                label_visibility="collapsed",
+                                key=f"op_{key_id}",
+                            )
 
 # ── Determine Auto-Zoom Center & Highlight Target ─────────────────────────────
 map_center = [21.1458, 79.0882]
@@ -704,235 +702,160 @@ if highlight_facility:
 
 folium.LayerControl(collapsed=True).add_to(m)
 
-# Render Full-Width Folium Map
-with st.container(border=True):
-    st_folium(m, width=None, use_container_width=True, height=650, returned_objects=[])
+# Render Folium Map in Left Column (sized for 16:9 single-screen view)
+with col_left:
+    with st.container(border=True):
+        st_folium(m, width=None, use_container_width=True, height=505, returned_objects=[])
 
-# Show missing dataset notices clearly only for layers still needing upload
-missing_layer_msgs = []
-if (layers_on["pop_density"] or layers_on["vuln_pop"]) and "population_vulnerability" not in uploaded_datasets:
-    missing_layer_msgs.append("Ward-level Population / Vulnerability layers: **Data Not Available** — upload `population_vulnerability.csv` in **Data Management**.")
-if layers_on["emergency_response"] and "emergency_facilities" not in uploaded_datasets:
-    missing_layer_msgs.append("Emergency Response layer: **Data Not Available** — upload `emergency_facilities.csv` in **Data Management**.")
+# ── Right Column: Compact 16:9 Visuals, Correlation, History & Exports ────────
+with col_right:
+    with st.container(border=True):
+        tab_ov, tab_zone, tab_hist, tab_data = st.tabs([
+            "Risk & VBD",
+            "Zones & Table",
+            "History & Timelapse",
+            "Data & Reports",
+        ])
 
-if missing_layer_msgs:
-    st.info(" · ".join(missing_layer_msgs), icon=":material/info:")
+        with tab_ov:
+            ranked = ward_gis_gdf.sort_values("Risk Score", ascending=False)
+            fig_rank = px.bar(
+                ranked.head(10),
+                x="Risk Score",
+                y="Prabhag",
+                color="Composite Risk",
+                orientation="h",
+                color_discrete_map={"Critical": "#ef4444", "High": "#f97316", "Moderate": "#f59e0b", "Low": "#22c55e"},
+                title="Top 10 Prabhags · Climate Risk Score",
+                hover_data=["Zone", "Temperature (°C)", "5D Rain (mm)"],
+            )
+            fig_rank.update_layout(yaxis=dict(autorange="reversed"), height=240, margin=dict(l=8, r=8, t=34, b=8), showlegend=False)
+            st.plotly_chart(fig_rank, width="stretch", alt="Top 10 ward risk ranking")
 
-# ── Advanced Analytics, Data Management & Reporting Tabs ──────────────────────
-st.divider()
-tab_rank, tab_zone, tab_corr, tab_hist, tab_data, tab_rep = st.tabs([
-    "Ward Risk Ranking",
-    "Zone Comparison",
-    "Climate & Disease Correlation",
-    "Historical & Time-Lapse",
-    "Data Management (Uploads)",
-    "Reports & Exports",
-])
+            if not vbd_df.empty:
+                fig_vbd = px.scatter(
+                    ward_gis_gdf,
+                    x="Temperature (°C)",
+                    y="vbd_hotspot_count",
+                    size="5D Rain (mm)",
+                    color="vbd_risk_level",
+                    color_discrete_map={"Critical": "#ef4444", "High": "#f97316", "Moderate": "#f59e0b", "Low": "#22c55e"},
+                    hover_name="Prabhag",
+                    hover_data=["Zone", "dengue_count", "chikungunya_count"],
+                    title="Est. Temp vs VBD High-Risk Localities",
+                )
+                fig_vbd.update_layout(height=245, margin=dict(l=8, r=8, t=34, b=8), legend=dict(orientation="h", y=1.15, x=0))
+                st.plotly_chart(fig_vbd, width="stretch", alt="Temperature vs VBD localities scatter plot")
 
-with tab_rank:
-    st.markdown("**Documented Risk Methodology:** `Risk Score = 0.45 × Normalized Est. Temp + 0.35 × Drainage Risk + 0.20 × Forecast 5D Rain`. Central weather & UPHC/UHWC locations are **Observed**; ward thermal/rain values are **Estimated / Forecast**.")
-    ranked = ward_gis_gdf.sort_values("Risk Score", ascending=False)
-    fig_rank = px.bar(
-        ranked.head(20),
-        x="Risk Score",
-        y="Prabhag",
-        color="Composite Risk",
-        orientation="h",
-        color_discrete_map={"Critical": "#ef4444", "High": "#f97316", "Moderate": "#f59e0b", "Low": "#22c55e"},
-        title="Top 20 Nagpur Prabhags by Composite Climate Risk Score",
-        hover_data=["Zone", "Temperature (°C)", "5D Rain (mm)", "Total NMC Facilities"],
-    )
-    fig_rank.update_layout(yaxis=dict(autorange="reversed"), height=480, margin=dict(l=10, r=10, t=40, b=10))
-    st.plotly_chart(fig_rank, width="stretch", alt="Ward-wise composite climate risk ranking bar chart")
-
-with tab_zone:
-    zone_summary = (
-        ward_gis_gdf.groupby("Zone", as_index=False)
-        .agg(
-            Prabhags=("prabhagNo", "count"),
-            Avg_Temp_C=("Temperature (°C)", "mean"),
-            Max_Rain_mm=("5D Rain (mm)", "max"),
-            Avg_Risk_Score=("Risk Score", "mean"),
-            High_Risk_Wards=("Composite Risk", lambda s: int(s.isin(["Critical", "High"]).sum())),
-            UPHCs=("UPHC Count", "sum"),
-            UHWCs=("UHWC Count", "sum"),
-            Total_NMC_Facilities=("Total NMC Facilities", "sum"),
-        )
-        .round(2)
-        .sort_values("Avg_Risk_Score", ascending=False)
-    )
-    fig_z = px.bar(
-        zone_summary,
-        x="Zone",
-        y=["Avg_Risk_Score", "Total_NMC_Facilities"],
-        barmode="group",
-        title="10-Zone Comparative Risk Score vs Verified NMC Health Facilities",
-    )
-    fig_z.update_layout(height=380, margin=dict(l=10, r=10, t=40, b=10))
-    st.plotly_chart(fig_z, width="stretch", alt="Zone-wise comparative risk and health facility coverage")
-    st.dataframe(zone_summary, hide_index=True, width="stretch", alt="Zone-wise comparative summary table")
-
-with tab_corr:
-    if not vbd_df.empty:
-        fig_vbd = px.scatter(
-            ward_gis_gdf,
-            x="Temperature (°C)",
-            y="vbd_hotspot_count",
-            size="5D Rain (mm)",
-            color="vbd_risk_level",
-            color_discrete_map={"Critical": "#ef4444", "High": "#f97316", "Moderate": "#f59e0b", "Low": "#22c55e"},
-            hover_name="Prabhag",
-            hover_data=["Zone", "dengue_count", "chikungunya_count"],
-            title="Ward Climate vs Verified VBD High-Risk Localities (Dengue & Chikungunya)",
-        )
-        st.plotly_chart(fig_vbd, width="stretch", alt="Climate vs VBD high-risk localities scatter plot")
-        st.dataframe(
-            ward_gis_gdf[["Prabhag", "Zone", "vbd_risk_level", "dengue_count", "chikungunya_count", "dengue_areas", "chikungunya_areas"]],
-            hide_index=True,
-            width="stretch",
-            alt="Ward-wise VBD High Risk Areas for Dengue and Chikungunya",
-        )
-    if dis_df is not None and not dis_df.empty:
-        corr_df = ward_gis_gdf[ward_gis_gdf["Disease Cases"].notna()].copy()
-        y_col = "Incidence (/10k)" if corr_df["Incidence (/10k)"].notna().any() else "Disease Cases"
-        fig_c = px.scatter(
-            corr_df,
-            x="Temperature (°C)",
-            y=y_col,
-            size="5D Rain (mm)",
-            color="Zone",
-            hover_name="Prabhag",
-            title=f"Ward Climate vs {y_col} (Uploaded Surveillance)",
-        )
-        st.plotly_chart(fig_c, width="stretch", alt="Climate and disease correlation scatter plot")
-    elif vbd_df.empty:
-        st.warning(
-            "Vector-borne disease surveillance data is **Not Available**. Upload authorized, aggregated, de-identified `disease_surveillance.csv` in the **Data Management** tab.",
-            icon=":material/coronavirus:",
-        )
-
-with tab_hist:
-    today_ist = datetime.now(IST).date()
-    hist_df = fetch_openmeteo_history(21.1458, 79.0882, today_ist - timedelta(days=30), today_ist - timedelta(days=1))
-    if not hist_df.empty:
-        fig_h = px.line(
-            hist_df,
-            x="DateLabel",
-            y=["Mean Temp (°C)", "Normal Mean (°C)"],
-            markers=True,
-            title="Observed 30-Day Mean Temperature vs 30-Year IMD Climatological Normal",
-        )
-        st.plotly_chart(fig_h, width="stretch", alt="Historical temperature vs IMD normal comparison")
-    if not h_df.empty:
-        tl_rows = []
-        for _, hr in h_df.head(24).iterrows():
-            for _, wr in ward_gis_gdf.iloc[::3].iterrows():
-                tl_rows.append({
-                    "Time": hr["TimeLabel"],
-                    "Prabhag": wr["Prabhag"],
-                    "lat": wr.geometry.centroid.y,
-                    "lon": wr.geometry.centroid.x,
-                    "Est. Temp (°C)": round(float(hr["Temperature (°C)"]) + (float(wr["Temperature (°C)"]) - base_temp), 1),
-                })
-        tl_df = pd.DataFrame(tl_rows)
-        fig_tl = px.scatter_map(
-            tl_df,
-            lat="lat",
-            lon="lon",
-            color="Est. Temp (°C)",
-            animation_frame="Time",
-            hover_name="Prabhag",
-            color_continuous_scale="Turbo",
-            zoom=10.8,
-            center={"lat": 21.1458, "lon": 79.0882},
-            title="24-Hour Spatial Thermal Time-Lapse (Forecast)",
-        )
-        fig_tl.update_layout(height=420, margin=dict(l=0, r=0, t=40, b=0), map_style="carto-darkmatter")
-        st.plotly_chart(fig_tl, width="stretch", alt="24-hour spatial thermal time-lapse animation")
-
-with tab_data:
-    st.markdown("Upload authorized, aggregated, de-identified datasets (WGS84 `EPSG:4326`). All uploads are validated for required columns, Nagpur coordinate bounds, dates, missing values, and duplicates.")
-    schema_key = st.selectbox(
-        "Select dataset type to upload or download template",
-        options=list(UPLOAD_SCHEMAS.keys()),
-        format_func=lambda k: UPLOAD_SCHEMAS[k]["label"],
-    )
-    spec = UPLOAD_SCHEMAS[schema_key]
-    st.caption(f"Required columns: `{', '.join(spec['required'])}`")
-    st.download_button(
-        f"Download {spec['label']} sample CSV",
-        data=pd.DataFrame(spec["sample"]).to_csv(index=False),
-        file_name=f"sample_{schema_key}.csv",
-        mime="text/csv",
-        icon=":material/download:",
-    )
-    up_file = st.file_uploader(f"Upload {spec['label']} CSV", type=["csv"], key=f"up_{schema_key}")
-    if up_file is not None:
-        raw_up = pd.read_csv(up_file)
-        clean_df, report = validate_uploaded_csv(raw_up, schema_key)
-        if not report["ok"]:
-            st.error(report["error"], icon=":material/error:")
-        else:
-            st.session_state["gis_uploaded_datasets"][schema_key] = clean_df
-            st.success(
-                f"Validated **{report['valid_rows']}** rows "
-                f"(dropped {report['invalid_dropped']} invalid/out-of-bounds, {report['duplicates_removed']} duplicates).",
-                icon=":material/check_circle:",
+        with tab_zone:
+            zone_summary = (
+                ward_gis_gdf.groupby("Zone", as_index=False)
+                .agg(
+                    Prabhags=("prabhagNo", "count"),
+                    Avg_Temp=("Temperature (°C)", "mean"),
+                    Risk=("Risk Score", "mean"),
+                    Facilities=("Total NMC Facilities", "sum"),
+                )
+                .round(1)
+                .sort_values("Risk", ascending=False)
+            )
+            fig_z = px.bar(
+                zone_summary,
+                x="Zone",
+                y=["Risk", "Facilities"],
+                barmode="group",
+                title="10-Zone Risk Score vs NMC Facilities",
+            )
+            fig_z.update_layout(height=235, margin=dict(l=8, r=8, t=34, b=8), legend=dict(orientation="h", y=1.15, x=0))
+            st.plotly_chart(fig_z, width="stretch", alt="Zone-wise risk and facility coverage")
+            st.dataframe(
+                ward_gis_gdf[["Prabhag", "Zone", "vbd_risk_level", "dengue_areas", "chikungunya_areas"]],
+                hide_index=True,
+                height=240,
+                width="stretch",
+                alt="Ward-wise VBD High Risk Areas",
             )
 
-with tab_rep:
-    export_wards = pd.DataFrame(ward_gis_gdf.drop(columns=["geometry"]))
-    zone_summary_rep = (
-        ward_gis_gdf.groupby("Zone", as_index=False)
-        .agg(
-            Prabhags=("prabhagNo", "count"),
-            Avg_Temp_C=("Temperature (°C)", "mean"),
-            Max_Rain_mm=("5D Rain (mm)", "max"),
-            Avg_Risk_Score=("Risk Score", "mean"),
-            Total_NMC_Facilities=("Total NMC Facilities", "sum"),
-        )
-        .round(2)
-    )
-    provenance_rows = [
-        {"Dataset": "NMC 38 Prabhag Boundaries", "Type": "Observed / Official GIS", "CRS": "EPSG:4326"},
-        {"Dataset": "NMC UPHC & UHWC Facilities (149)", "Type": f"Observed ({facilities_source})", "CRS": "EPSG:4326"},
-        {"Dataset": "Central Weather & CPCB AQI", "Type": "Observed Live Feed", "CRS": "EPSG:4326"},
-        {"Dataset": "Ward Temp & 5D Rain", "Type": "Estimated / Forecast Spatial Model", "CRS": "EPSG:4326"},
-    ]
-    c_e1, c_e2, c_e3, c_e4 = st.columns(4, gap="small")
-    c_e1.download_button(
-        "Download Ward Risk CSV",
-        data=export_wards.to_csv(index=False),
-        file_name="nagpur_ward_gis_risk.csv",
-        mime="text/csv",
-        icon=":material/download:",
-        width="stretch",
-    )
-    c_e2.download_button(
-        "Download Excel Report (.xlsx)",
-        data=export_excel_report(export_wards, zone_summary_rep, facilities_df, provenance_rows),
-        file_name="nagpur_climate_health_gis_report.xlsx",
-        mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-        icon=":material/table_view:",
-        width="stretch",
-    )
-    c_e3.download_button(
-        "Download Enriched GeoJSON",
-        data=ward_gis_gdf.to_json(),
-        file_name="nagpur_wards_enriched.geojson",
-        mime="application/geo+json",
-        icon=":material/layers:",
-        width="stretch",
-    )
-    c_e4.download_button(
-        "Download Printable GIS Report",
-        data=build_printable_html_report(
-            {"scope": sel_zone, "zones": total_zones, "wards": total_wards, "high_risk": high_risk_wards, "facilities": total_health_facilities},
-            zone_summary_rep,
-            export_wards,
-        ),
-        file_name="nagpur_gis_report.html",
-        mime="text/html",
-        icon=":material/print:",
-        width="stretch",
-    )
+        with tab_hist:
+            today_ist = datetime.now(IST).date()
+            hist_df = fetch_openmeteo_history(21.1458, 79.0882, today_ist - timedelta(days=30), today_ist - timedelta(days=1))
+            if not hist_df.empty:
+                fig_h = px.line(
+                    hist_df,
+                    x="DateLabel",
+                    y=["Mean Temp (°C)", "Normal Mean (°C)"],
+                    markers=True,
+                    title="30-Day Observed vs IMD Normal (°C)",
+                )
+                fig_h.update_layout(height=225, margin=dict(l=8, r=8, t=34, b=8), legend=dict(orientation="h", y=1.15, x=0))
+                st.plotly_chart(fig_h, width="stretch", alt="Historical temperature vs IMD normal")
+            if not h_df.empty:
+                tl_rows = []
+                for _, hr in h_df.head(12).iterrows():
+                    for _, wr in ward_gis_gdf.iloc[::4].iterrows():
+                        tl_rows.append({
+                            "Time": hr["TimeLabel"],
+                            "Prabhag": wr["Prabhag"],
+                            "lat": wr.geometry.centroid.y,
+                            "lon": wr.geometry.centroid.x,
+                            "Temp (°C)": round(float(hr["Temperature (°C)"]) + (float(wr["Temperature (°C)"]) - base_temp), 1),
+                        })
+                fig_tl = px.scatter_map(
+                    pd.DataFrame(tl_rows),
+                    lat="lat",
+                    lon="lon",
+                    color="Temp (°C)",
+                    animation_frame="Time",
+                    hover_name="Prabhag",
+                    color_continuous_scale="Turbo",
+                    zoom=10.5,
+                    center={"lat": 21.1458, "lon": 79.0882},
+                    title="12-Hour Spatial Thermal Time-Lapse",
+                )
+                fig_tl.update_layout(height=265, margin=dict(l=0, r=0, t=34, b=0), map_style="carto-darkmatter")
+                st.plotly_chart(fig_tl, width="stretch", alt="Spatial thermal time-lapse")
+
+        with tab_data:
+            schema_key = st.selectbox(
+                "Authorized Upload Dataset",
+                options=list(UPLOAD_SCHEMAS.keys()),
+                format_func=lambda k: UPLOAD_SCHEMAS[k]["label"],
+            )
+            spec = UPLOAD_SCHEMAS[schema_key]
+            c_up1, c_up2 = st.columns([1, 1], gap="small")
+            c_up1.download_button(
+                "Sample CSV",
+                data=pd.DataFrame(spec["sample"]).to_csv(index=False),
+                file_name=f"sample_{schema_key}.csv",
+                mime="text/csv",
+                icon=":material/download:",
+                width="stretch",
+            )
+            up_file = st.file_uploader(f"Upload {spec['label']}", type=["csv"], key=f"up_{schema_key}")
+            if up_file is not None:
+                clean_df, report = validate_uploaded_csv(pd.read_csv(up_file), schema_key)
+                if not report["ok"]:
+                    st.error(report["error"], icon=":material/error:")
+                else:
+                    st.session_state["gis_uploaded_datasets"][schema_key] = clean_df
+                    st.success(f"Validated {report['valid_rows']} rows.", icon=":material/check_circle:")
+
+            st.divider()
+            export_wards = pd.DataFrame(ward_gis_gdf.drop(columns=["geometry"]))
+            zone_summary_rep = (
+                ward_gis_gdf.groupby("Zone", as_index=False)
+                .agg(Prabhags=("prabhagNo", "count"), Avg_Temp_C=("Temperature (°C)", "mean"), Max_Rain_mm=("5D Rain (mm)", "max"), Avg_Risk_Score=("Risk Score", "mean"), Total_NMC_Facilities=("Total NMC Facilities", "sum"))
+                .round(2)
+            )
+            provenance_rows = [
+                {"Dataset": "NMC 38 Prabhag Boundaries", "Type": "Observed / Official GIS", "CRS": "EPSG:4326"},
+                {"Dataset": "NMC UPHC & UHWC Facilities (149)", "Type": f"Observed ({facilities_source})", "CRS": "EPSG:4326"},
+                {"Dataset": "VBD High Risk Areas (38 Prabhags)", "Type": "Observed (NMC Google Sheet)", "CRS": "EPSG:4326"},
+                {"Dataset": "Ward Temp & 5D Rain", "Type": "Estimated / Forecast", "CRS": "EPSG:4326"},
+            ]
+            e1, e2 = st.columns(2, gap="small")
+            e1.download_button("Ward CSV", data=export_wards.to_csv(index=False), file_name="nagpur_ward_gis_risk.csv", mime="text/csv", icon=":material/download:", width="stretch")
+            e2.download_button("Excel (.xlsx)", data=export_excel_report(export_wards, zone_summary_rep, facilities_df, provenance_rows), file_name="nagpur_climate_health_gis_report.xlsx", mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", icon=":material/table_view:", width="stretch")
+            e3, e4 = st.columns(2, gap="small")
+            e3.download_button("GeoJSON", data=ward_gis_gdf.to_json(), file_name="nagpur_wards_enriched.geojson", mime="application/geo+json", icon=":material/layers:", width="stretch")
+            e4.download_button("Print Report", data=build_printable_html_report({"scope": sel_zone, "zones": total_zones, "wards": total_wards, "high_risk": high_risk_wards, "facilities": total_health_facilities}, zone_summary_rep, export_wards), file_name="nagpur_gis_report.html", mime="text/html", icon=":material/print:", width="stretch")
