@@ -1,546 +1,763 @@
+from datetime import datetime, timedelta
+import json
+
+import branca.colormap as cm
+import folium
+from folium.plugins import Fullscreen, MarkerCluster, MeasureControl, MiniMap, MousePosition
 import pandas as pd
 import plotly.express as px
-import plotly.graph_objects as go
 import streamlit as st
+from streamlit_folium import st_folium
 
 from climate_core import (
-    NAGPUR_ZONES_WARDS,
+    IST,
+    NAGPUR_CLIMATE_NORMALS,
     build_prabhag_risk_df,
+    compute_indian_cpcb_aqi,
+    fetch_openmeteo_history,
     load_active_location_feeds,
-    load_nmc_geojson,
-    load_nmc_zone_boundaries,
     parse_hourly_df,
 )
+from gis_engine import (
+    UPLOAD_SCHEMAS,
+    build_printable_html_report,
+    build_ward_gis_gdf,
+    export_excel_report,
+    fetch_nmc_health_facilities,
+    fetch_osm_nagpur_features,
+    load_wards_gdf,
+    load_zones_gdf,
+    validate_uploaded_csv,
+)
 
-sel_zone, sel_ward, sel_loc, current_w, forecast_w, _, om_w, _ = load_active_location_feeds()
+# ── Load Live Climate Telemetry & Verified GIS Datasets ───────────────────────
+sel_zone, sel_ward, sel_loc, current_w, forecast_w, air_w, om_w, _ = load_active_location_feeds()
 
 if not current_w:
-    st.error("Unable to retrieve baseline telemetry for risk mapping.", icon=":material/cloud_off:")
+    st.error("Unable to retrieve baseline telemetry for GIS risk mapping.", icon=":material/cloud_off:")
     st.stop()
 
 base_temp = float(current_w.get("main", {}).get("temp", 0))
+base_hum = int(current_w.get("main", {}).get("humidity", 0))
 h_df = parse_hourly_df(om_w, forecast_w)
 base_rain = float(h_df.head(120)["Rainfall (mm)"].sum()) if not h_df.empty else 0.0
+air_comp = air_w.get("list", [{}])[0].get("components", {}) if air_w else {}
+cpcb = compute_indian_cpcb_aqi(air_comp)
 
-# ── Load 38-Prabhag GIS boundaries & risk dataset ─────────────────────────────
-geojson_data = load_nmc_geojson(simplified=True)
-zone_boundaries = load_nmc_zone_boundaries()
+wards_gdf = load_wards_gdf()
+zones_gdf = load_zones_gdf()
+facilities_df, facilities_source = fetch_nmc_health_facilities()
 prabhag_df = build_prabhag_risk_df(base_temp, base_rain)
 
-# ── Landmark ward points (for Ward Point Map / fallback) ──────────────────────
-rows = []
-for z_name, wards_dict in NAGPUR_ZONES_WARDS.items():
-    if z_name == "All Nagpur (City Core)":
-        continue
-    for w_name, meta in wards_dict.items():
-        w_temp = round(base_temp + meta["temp_offset"], 1)
-        w_rain = round(max(0.0, base_rain + meta["rain_offset"]), 1)
-        if meta["drainage_risk"] == "Critical" or w_temp >= 43.0:
-            comp_risk = "Critical"
-        elif meta["drainage_risk"] == "High" or w_temp >= 40.0:
-            comp_risk = "High"
-        elif meta["drainage_risk"] == "Moderate":
-            comp_risk = "Moderate"
-        else:
-            comp_risk = "Low"
-        rows.append({
-            "Zone": z_name,
-            "Ward": w_name,
-            "Land Use": meta["type"],
-            "Elevation (m)": meta["elev_m"],
-            "Temperature (°C)": w_temp,
-            "5D Rain (mm)": w_rain,
-            "Drainage Risk": meta["drainage_risk"],
-            "Composite Risk": comp_risk,
-            "Marker Size": max(8.0, w_rain + 10.0),
-            "lat": meta["lat"],
-            "lon": meta["lon"],
-        })
+if wards_gdf is None or prabhag_df.empty:
+    st.error("NMC 38-Prabhag GIS boundaries could not be loaded from data/gis/.", icon=":material/map:")
+    st.stop()
 
-z_df = pd.DataFrame(rows)
-view_wards_df = z_df if sel_zone == "All Nagpur (City Core)" else z_df[z_df["Zone"] == sel_zone]
+if "gis_uploaded_datasets" not in st.session_state:
+    st.session_state["gis_uploaded_datasets"] = {}
+uploaded_datasets: dict[str, pd.DataFrame] = st.session_state["gis_uploaded_datasets"]
 
-if not prabhag_df.empty:
-    view_p_df = (
-        prabhag_df
-        if sel_zone == "All Nagpur (City Core)"
-        else prabhag_df[prabhag_df["Zone"] == sel_zone]
-    )
-    if view_p_df.empty:
-        view_p_df = prabhag_df
+ward_gis_gdf = build_ward_gis_gdf(wards_gdf, prabhag_df, facilities_df, uploaded_datasets)
+
+# ── Layer Catalog & Session State ─────────────────────────────────────────────
+LAYER_GROUPS: dict[str, list[tuple[str, str, float]]] = {
+    "Administrative Boundaries": [
+        ("ward_boundaries", "NMC 38 Prabhag Boundaries", 0.85),
+        ("zone_boundaries", "NMC 10 Zone Boundaries", 0.90),
+    ],
+    "Climate & Environmental Monitoring": [
+        ("temp_choropleth", "Live Temperature Distribution (Est.)", 0.65),
+        ("uhi_mapping", "Urban Heat Island (UHI) Mapping", 0.60),
+        ("heatwave_vuln", "Heatwave Vulnerability", 0.60),
+        ("rainfall_dist", "Rainfall Distribution (5D Forecast)", 0.60),
+        ("flood_prone", "Flood-Prone Areas", 0.75),
+        ("waterlogging", "Waterlogging Hotspots", 0.80),
+        ("aqi_stations", "AQI Monitoring Stations", 0.90),
+        ("green_cover", "Green Cover & Vegetation (OSM)", 0.75),
+        ("water_bodies", "Rivers, Lakes & Water Bodies (OSM)", 0.80),
+    ],
+    "Public Health Surveillance": [
+        ("uphc_locations", "UPHC Locations (Verified NMC)", 0.95),
+        ("uhwc_locations", "UHWC Locations (Verified NMC)", 0.95),
+        ("hospitals", "Gov & Private Hospitals", 0.95),
+        ("disease_hotspots", "Vector-Borne Disease Hotspots", 0.75),
+    ],
+    "Population & Vulnerability": [
+        ("pop_density", "Population Density", 0.65),
+        ("vuln_pop", "Vulnerable Population Distribution", 0.65),
+        ("ward_vuln", "Ward-Wise Climate Vulnerability", 0.65),
+    ],
+    "Emergency Management": [
+        ("cooling_centres", "Cooling Centres", 0.95),
+        ("emergency_shelters", "Emergency Shelters", 0.95),
+        ("emergency_response", "Emergency Response Facilities", 0.95),
+    ],
+}
+
+DEFAULT_ON = {
+    "ward_boundaries",
+    "zone_boundaries",
+    "temp_choropleth",
+    "uphc_locations",
+    "uhwc_locations",
+    "aqi_stations",
+}
+
+if "gis_layer_state" not in st.session_state:
+    st.session_state["gis_layer_state"] = {
+        k: (k in DEFAULT_ON) for grp in LAYER_GROUPS.values() for k, _, _ in grp
+    }
+if "gis_layer_opacity" not in st.session_state:
+    st.session_state["gis_layer_opacity"] = {
+        k: op for grp in LAYER_GROUPS.values() for k, _, op in grp
+    }
+
+# ── Verified KPI Cards ────────────────────────────────────────────────────────
+total_zones = int(zones_gdf["zoneNo"].nunique()) if zones_gdf is not None else 10
+total_wards = int(ward_gis_gdf["prabhagNo"].nunique())
+high_risk_wards = int(ward_gis_gdf["Composite Risk"].isin(["Critical", "High"]).sum())
+
+uploaded_aqi = uploaded_datasets.get("aqi_stations")
+active_stations = 1 + (len(uploaded_aqi) if uploaded_aqi is not None else 0)
+
+uploaded_hosp = uploaded_datasets.get("hospitals")
+total_health_facilities = len(facilities_df) + (len(uploaded_hosp) if uploaded_hosp is not None else 0)
+
+dis_df = uploaded_datasets.get("disease_surveillance")
+disease_hotspot_str = (
+    f"{int(dis_df['ward_no'].nunique())} wards" if dis_df is not None and not dis_df.empty else "Data Not Available"
+)
+
+active_alerts = 0
+if base_temp >= 40.0:
+    active_alerts += 1
+if base_rain >= 30.0:
+    active_alerts += 1
+if (cpcb.get("aqi") or 0) > 200:
+    active_alerts += 1
+
+st.caption(
+    f"WGS84 (EPSG:4326) GIS Intelligence · Health Feed: **{facilities_source}** · "
+    f"Central Telemetry: **{base_temp:.1f} °C**, **{base_hum}% RH**, **CPCB AQI {cpcb.get('aqi') or 'N/A'}**"
+)
+
+with st.grid(4, min_column_width=180, gap="small"):
+    st.metric("NMC Zones", f"{total_zones}", delta="Administrative zones", delta_color="blue", icon=":material/account_balance:", border=True, height="stretch")
+    st.metric("NMC Wards (Prabhags)", f"{total_wards}", delta="Verified GeoJSON", delta_color="green", icon=":material/map:", border=True, height="stretch")
+    st.metric("High / critical risk wards", f"{high_risk_wards} / {total_wards}", delta="Documented risk index", delta_color="red" if high_risk_wards > 8 else "orange", icon=":material/warning:", border=True, height="stretch")
+    st.metric("Active monitoring stations", f"{active_stations}", delta="OpenWeather/CPCB + uploaded", delta_color="blue", icon=":material/sensors:", border=True, height="stretch")
+    st.metric("Verified health facilities", f"{total_health_facilities}", delta=f"{len(facilities_df[facilities_df['facility_type']=='UPHC']) if not facilities_df.empty else 0} UPHC · {len(facilities_df[facilities_df['facility_type']=='UHWC']) if not facilities_df.empty else 0} UHWC", delta_color="green", icon=":material/local_hospital:", border=True, height="stretch")
+    st.metric("Disease hotspots", disease_hotspot_str, delta="Aggregated surveillance" if dis_df is not None else "Upload CSV in Data tab", delta_color="orange" if dis_df is not None else "off", icon=":material/coronavirus:", border=True, height="stretch")
+    st.metric("Active climate alerts", f"{active_alerts}", delta="Heat / Rain / AQI thresholds", delta_color="red" if active_alerts > 0 else "green", icon=":material/notifications_active:", border=True, height="stretch")
+    st.metric("Spatial CRS", "EPSG:4326", delta="WGS84 standard", delta_color="blue", icon=":material/public:", border=True, height="stretch")
+
+# ── Top Search, Basemap & Layer Control Panel ─────────────────────────────────
+with st.container(border=True):
+    search_items = ["All Nagpur (38 Prabhags · 10 Zones)"]
+    if zones_gdf is not None:
+        for _, zr in zones_gdf.sort_values("zoneNo").iterrows():
+            search_items.append(f"Zone: {zr['zoneFullName']}")
+    for _, wr in ward_gis_gdf.sort_values("prabhagNo").iterrows():
+        search_items.append(f"Ward: {wr['Prabhag']} ({wr['zoneFullName']})")
+    if not facilities_df.empty:
+        for _, fr in facilities_df.sort_values("name").iterrows():
+            search_items.append(f"Facility: {fr['name']} [{fr['facility_type']}]")
+
+    c_srch, c_base = st.columns([1.6, 1.2], gap="small", vertical_alignment="bottom")
+    with c_srch:
+        search_target = st.selectbox(
+            "Search by Zone, Ward (Prabhag), or Health Facility",
+            options=search_items,
+            index=0,
+            key="gis_search_box",
+        )
+    with c_base:
+        basemap_choice = st.segmented_control(
+            "Basemap",
+            ["Dark", "Light", "Street", "Satellite"],
+            default="Dark",
+            label_visibility="collapsed",
+        ) or "Dark"
+
+    with st.expander("GIS Layer Control Panel (Grouped Categories & Opacity)", expanded=False):
+        b1, b2, b3, _ = st.columns([1, 1, 1, 3], gap="small")
+        if b1.button("Enable All", width="stretch", key="btn_enable_all"):
+            for k in st.session_state["gis_layer_state"]:
+                st.session_state["gis_layer_state"][k] = True
+            st.rerun()
+        if b2.button("Disable All", width="stretch", key="btn_disable_all"):
+            for k in st.session_state["gis_layer_state"]:
+                st.session_state["gis_layer_state"][k] = False
+            st.rerun()
+        if b3.button("Reset Defaults", width="stretch", key="btn_reset_layers"):
+            for grp in LAYER_GROUPS.values():
+                for k, _, op in grp:
+                    st.session_state["gis_layer_state"][k] = k in DEFAULT_ON
+                    st.session_state["gis_layer_opacity"][k] = op
+            st.rerun()
+
+        grp_cols = st.columns(3, gap="medium")
+        for idx, (grp_name, items) in enumerate(LAYER_GROUPS.items()):
+            with grp_cols[idx % 3]:
+                st.markdown(f"**{grp_name}**")
+                for key_id, label_txt, _ in items:
+                    chk_col, op_col = st.columns([1.4, 1], gap="small", vertical_alignment="center")
+                    val = chk_col.checkbox(
+                        label_txt,
+                        value=st.session_state["gis_layer_state"][key_id],
+                        key=f"chk_{key_id}",
+                    )
+                    st.session_state["gis_layer_state"][key_id] = val
+                    if val:
+                        st.session_state["gis_layer_opacity"][key_id] = op_col.slider(
+                            f"Opacity {key_id}",
+                            min_value=0.1,
+                            max_value=1.0,
+                            value=float(st.session_state["gis_layer_opacity"][key_id]),
+                            step=0.05,
+                            label_visibility="collapsed",
+                            key=f"op_{key_id}",
+                        )
+
+# ── Determine Auto-Zoom Center & Highlight Target ─────────────────────────────
+map_center = [21.1458, 79.0882]
+map_zoom = 12
+highlight_prabhag: int | None = None
+highlight_zone_no: int | None = None
+highlight_facility: dict | None = None
+
+if search_target.startswith("Zone: ") and zones_gdf is not None:
+    z_full = search_target.replace("Zone: ", "", 1)
+    z_match = zones_gdf[zones_gdf["zoneFullName"] == z_full]
+    if not z_match.empty:
+        pt = z_match.geometry.iloc[0].centroid
+        map_center = [pt.y, pt.x]
+        map_zoom = 13
+        highlight_zone_no = int(z_match["zoneNo"].iloc[0])
+elif search_target.startswith("Ward: "):
+    p_name = search_target.replace("Ward: ", "", 1).split(" (")[0]
+    w_match = ward_gis_gdf[ward_gis_gdf["Prabhag"] == p_name]
+    if not w_match.empty:
+        pt = w_match.geometry.iloc[0].centroid
+        map_center = [pt.y, pt.x]
+        map_zoom = 14
+        highlight_prabhag = int(w_match["prabhagNo"].iloc[0])
+elif search_target.startswith("Facility: ") and not facilities_df.empty:
+    f_name = search_target.replace("Facility: ", "", 1).rsplit(" [", 1)[0]
+    f_match = facilities_df[facilities_df["name"] == f_name]
+    if not f_match.empty:
+        r0 = f_match.iloc[0]
+        map_center = [float(r0["lat"]), float(r0["lon"])]
+        map_zoom = 16
+        highlight_facility = r0.to_dict()
+
+# ── Build Interactive Folium GIS Map ──────────────────────────────────────────
+tile_map = {
+    "Dark": ("CartoDB dark_matter", "CartoDB Dark Matter"),
+    "Light": ("CartoDB positron", "CartoDB Positron"),
+    "Street": ("OpenStreetMap", "OpenStreetMap"),
+    "Satellite": (
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+        "Esri World Imagery",
+    ),
+}
+active_tile, active_tile_name = tile_map[basemap_choice]
+
+m = folium.Map(
+    location=map_center,
+    zoom_start=map_zoom,
+    tiles=None,
+    control_scale=True,
+)
+if basemap_choice == "Satellite":
+    folium.TileLayer(tiles=active_tile, attr="Esri World Imagery", name=active_tile_name).add_to(m)
 else:
-    view_p_df = pd.DataFrame()
+    folium.TileLayer(tiles=active_tile, name=active_tile_name).add_to(m)
 
-active_df = view_p_df if not view_p_df.empty else view_wards_df
-entity_col = "Prabhag" if not view_p_df.empty else "Ward"
+# Map Interactive Plugins
+Fullscreen(position="topleft").add_to(m)
+MiniMap(toggle_display=True, position="bottomleft").add_to(m)
+MeasureControl(position="topleft", primary_length_unit="kilometers", primary_area_unit="sqkilometers").add_to(m)
+MousePosition(
+    position="bottomright",
+    separator=" | Lon: ",
+    prefix="Lat: ",
+    num_digits=5,
+).add_to(m)
 
-hottest_row = active_df.sort_values(by="Temperature (°C)", ascending=False).iloc[0]
-coolest_row = active_df.sort_values(by="Temperature (°C)", ascending=True).iloc[0]
-crit_count = int((active_df["Composite Risk"].isin(["Critical", "High"])).sum())
-uhi_delta = round(float(active_df["Temperature (°C)"].max() - active_df["Temperature (°C)"].min()), 1)
+layers_on = st.session_state["gis_layer_state"]
+opacities = st.session_state["gis_layer_opacity"]
 
-with st.grid(4, min_column_width=200, gap="small"):
-    st.metric(
-        "Peak thermal ward",
-        str(hottest_row[entity_col]),
-        delta=f"{hottest_row['Temperature (°C)']:.1f} °C",
-        delta_color="red" if hottest_row["Temperature (°C)"] >= 40 else "orange",
-        icon=":material/local_fire_department:",
-        border=True,
-        height="stretch",
+# Helper to add Choropleth Polygon Layer
+def _add_ward_choropleth(col_name: str, layer_label: str, colors: list[str], vmin: float, vmax: float, opacity: float):
+    cmap = cm.LinearColormap(colors=colors, vmin=vmin, vmax=vmax, caption=layer_label)
+    fg = folium.FeatureGroup(name=layer_label, show=True)
+    folium.GeoJson(
+        ward_gis_gdf.__geo_interface__,
+        style_function=lambda feat: {
+            "fillColor": cmap(feat["properties"].get(col_name) or vmin),
+            "color": "#e2e8f0",
+            "weight": 1.2,
+            "fillOpacity": opacity,
+        },
+        highlight_function=lambda feat: {
+            "weight": 3.0,
+            "color": "#2dd4bf",
+            "fillOpacity": min(0.95, opacity + 0.2),
+        },
+        tooltip=folium.GeoJsonTooltip(
+            fields=["Prabhag", "Zone", "Temperature (°C)", "5D Rain (mm)", "Drainage Risk", "Composite Risk", "Risk Score", "Total NMC Facilities"],
+            aliases=["Ward:", "Zone:", "Est. Temp (°C):", "5D Forecast Rain (mm):", "Drainage Risk:", "Composite Risk:", "Risk Score:", "NMC Health Facilities:"],
+            sticky=True,
+        ),
+    ).add_to(fg)
+    fg.add_to(m)
+    cmap.add_to(m)
+
+
+# 1. Climate Choropleth Layers
+if layers_on["temp_choropleth"]:
+    _add_ward_choropleth(
+        "Temperature (°C)", "Est. Temperature (°C)",
+        ["#38bdf8", "#2dd4bf", "#facc15", "#f97316", "#ef4444"],
+        float(ward_gis_gdf["Temperature (°C)"].min()),
+        float(ward_gis_gdf["Temperature (°C)"].max()) + 0.1,
+        opacities["temp_choropleth"],
     )
-    st.metric(
-        "Coolest ward",
-        str(coolest_row[entity_col]),
-        delta=f"{coolest_row['Temperature (°C)']:.1f} °C",
-        delta_color="green",
-        icon=":material/park:",
-        border=True,
-        height="stretch",
-    )
-    st.metric(
-        "High / critical risk wards",
-        f"{crit_count} / {len(active_df)}",
-        delta="Flood & heat exposure",
-        delta_color="red" if crit_count > 5 else "yellow",
-        icon=":material/warning:",
-        border=True,
-        height="stretch",
-    )
-    st.metric(
-        "Urban heat island delta",
-        f"{uhi_delta:.1f} °C",
-        delta="Spatial variance",
-        delta_color="orange" if uhi_delta >= 3.5 else "blue",
-        icon=":material/thermostat:",
-        border=True,
-        height="stretch",
+
+if layers_on["uhi_mapping"]:
+    ward_gis_gdf["UHI Anomaly (°C)"] = (ward_gis_gdf["Temperature (°C)"] - base_temp).round(2)
+    _add_ward_choropleth(
+        "UHI Anomaly (°C)", "Urban Heat Island Anomaly (°C)",
+        ["#10b981", "#fef08a", "#fb923c", "#dc2626"],
+        -2.5, 3.5, opacities["uhi_mapping"],
     )
 
-view_options = ["Prabhag Boundary Map (38 Wards)", "Ward Point Map", "Live Weather Radar & Satellite"]
-if geojson_data is None or view_p_df.empty:
-    view_options = ["Ward Point Map", "Live Weather Radar & Satellite"]
+if layers_on["heatwave_vuln"] or layers_on["ward_vuln"]:
+    _add_ward_choropleth(
+        "Risk Score", "Ward Climate Vulnerability Score (0–100)",
+        ["#22c55e", "#facc15", "#f97316", "#dc2626"],
+        0, 100, opacities["ward_vuln"] if layers_on["ward_vuln"] else opacities["heatwave_vuln"],
+    )
 
-map_mode = st.segmented_control(
-    "Geospatial view mode",
-    view_options,
-    default=view_options[0],
-    label_visibility="collapsed",
-) or view_options[0]
+if layers_on["rainfall_dist"]:
+    _add_ward_choropleth(
+        "5D Rain (mm)", "5D Forecast Rainfall (mm)",
+        ["#e0f2fe", "#38bdf8", "#2563eb", "#1e3a8a"],
+        0, max(5.0, float(ward_gis_gdf["5D Rain (mm)"].max())),
+        opacities["rainfall_dist"],
+    )
 
-# ══════════════════════════════════════════════════════════════════════════════
-# MODE 1: FULL-WIDTH 38-PRABHAG BOUNDARY MAP WITH AREA SEARCH & VISUAL EFFECTS
-# ══════════════════════════════════════════════════════════════════════════════
-if map_mode == "Prabhag Boundary Map (38 Wards)" and geojson_data is not None and not view_p_df.empty:
-    with st.container(border=True):
-        # ── Area Search + Layer Controls ─────────────────────────────────────
-        search_options = ["All Areas (Full View)"]
-        zone_names_in_view = sorted(view_p_df["Zone"].unique().tolist())
-        for zn in zone_names_in_view:
-            search_options.append(f"Zone: {zn}")
-        for _, r in view_p_df.iterrows():
-            search_options.append(f"Ward: {r['Prabhag']} · {r['Zone']}")
+if layers_on["pop_density"] and ward_gis_gdf["Pop Density (/km²)"].notna().any():
+    _add_ward_choropleth(
+        "Pop Density (/km²)", "Population Density (/km²)",
+        ["#f3e8ff", "#c084fc", "#7e22ce"],
+        0, float(ward_gis_gdf["Pop Density (/km²)"].max() or 10000),
+        opacities["pop_density"],
+    )
 
-        c_search, c_layer, c_base = st.columns([1.4, 1.5, 0.8], gap="small", vertical_alignment="bottom")
-        with c_search:
-            area_query = st.selectbox(
-                "Search & focus area (Zone or Ward)",
-                options=search_options,
-                index=0,
-                placeholder="Type zone or prabhag number...",
-                key="risk_map_area_search",
+if layers_on["vuln_pop"] and ward_gis_gdf["vulnerability_index"].notna().any():
+    _add_ward_choropleth(
+        "vulnerability_index", "Vulnerable Population Index",
+        ["#fef3c7", "#f59e0b", "#b91c1c"],
+        0, 100, opacities["vuln_pop"],
+    )
+
+# 2. Administrative Boundaries
+if layers_on["ward_boundaries"]:
+    w_op = opacities["ward_boundaries"]
+    fg_w = folium.FeatureGroup(name="NMC 38 Prabhag Boundaries", show=True)
+    folium.GeoJson(
+        ward_gis_gdf.__geo_interface__,
+        style_function=lambda feat: {
+            "fillColor": "transparent",
+            "color": "#2dd4bf" if feat["properties"].get("prabhagNo") == highlight_prabhag else "#cbd5e1",
+            "weight": 3.5 if feat["properties"].get("prabhagNo") == highlight_prabhag else 1.3,
+            "opacity": w_op,
+            "fillOpacity": 0.15 if feat["properties"].get("prabhagNo") == highlight_prabhag else 0.0,
+        },
+        highlight_function=lambda feat: {"weight": 2.8, "color": "#2dd4bf"},
+        tooltip=folium.GeoJsonTooltip(
+            fields=["Prabhag", "Zone", "Temperature (°C)", "Composite Risk", "Total NMC Facilities"],
+            aliases=["Ward:", "Zone:", "Est. Temp (°C):", "Risk:", "NMC Facilities:"],
+        ),
+    ).add_to(fg_w)
+    fg_w.add_to(m)
+
+if layers_on["zone_boundaries"] and zones_gdf is not None:
+    z_op = opacities["zone_boundaries"]
+    fg_z = folium.FeatureGroup(name="NMC 10 Zone Boundaries", show=True)
+    folium.GeoJson(
+        zones_gdf.__geo_interface__,
+        style_function=lambda feat: {
+            "fillColor": "transparent",
+            "color": "#38bdf8" if feat["properties"].get("zoneNo") == highlight_zone_no else "#fbbf24",
+            "weight": 4.2 if feat["properties"].get("zoneNo") == highlight_zone_no else 2.8,
+            "opacity": z_op,
+            "fillOpacity": 0.0,
+        },
+        tooltip=folium.GeoJsonTooltip(fields=["zoneFullName"], aliases=["NMC Zone:"]),
+    ).add_to(fg_z)
+    fg_z.add_to(m)
+
+# 3. Verified NMC Health Facilities (Google Sheet: 53 UPHCs + 96 UHWCs)
+if (layers_on["uphc_locations"] or layers_on["uhwc_locations"]) and not facilities_df.empty:
+    if layers_on["uphc_locations"]:
+        uphc_df = facilities_df[facilities_df["facility_type"] == "UPHC"]
+        fg_uphc = folium.FeatureGroup(name=f"UPHC Locations ({len(uphc_df)})", show=True)
+        mc_uphc = MarkerCluster().add_to(fg_uphc)
+        for _, r in uphc_df.iterrows():
+            popup_html = (
+                f"<b>{r['name']}</b><br/>Type: <b>UPHC</b><br/>"
+                f"Zone: {r['zone_name']}<br/>Ward (Prabhag): {r['prabhagNo']}<br/>"
+                f"Source: {r['source']}"
             )
-        with c_layer:
-            layer_choice = st.segmented_control(
-                "Map metric layer",
-                ["Risk Score", "Temperature (°C)", "5D Rain (mm)", "Composite Risk", "NMC Zone"],
-                default="Risk Score",
-                label_visibility="collapsed",
-            ) or "Risk Score"
-        with c_base:
-            basemap_choice = st.segmented_control(
-                "Basemap",
-                ["carto-darkmatter", "carto-positron", "open-street-map"],
-                default="carto-darkmatter",
-                format_func=lambda s: {"carto-darkmatter": "Dark", "carto-positron": "Light", "open-street-map": "Street"}[s],
-                label_visibility="collapsed",
-            ) or "carto-darkmatter"
+            folium.CircleMarker(
+                location=[float(r["lat"]), float(r["lon"])],
+                radius=6,
+                color="#0f172a",
+                weight=1.2,
+                fill=True,
+                fill_color="#2dd4bf",
+                fill_opacity=opacities["uphc_locations"],
+                popup=folium.Popup(popup_html, max_width=280),
+                tooltip=r["name"],
+            ).add_to(mc_uphc)
+        fg_uphc.add_to(m)
 
-        with st.container(horizontal=True, vertical_alignment="center", gap="small"):
-            boundary_overlays = st.pills(
-                "Map effects & boundaries",
-                ["Zone Glow Borders", "Ward Borders", "Risk Hotspots", "Zone Labels", "Ward Labels"],
-                default=["Zone Glow Borders", "Ward Borders", "Risk Hotspots", "Zone Labels"],
-                selection_mode="multi",
-                label_visibility="collapsed",
+    if layers_on["uhwc_locations"]:
+        uhwc_df = facilities_df[facilities_df["facility_type"] == "UHWC"]
+        fg_uhwc = folium.FeatureGroup(name=f"UHWC Locations ({len(uhwc_df)})", show=True)
+        mc_uhwc = MarkerCluster().add_to(fg_uhwc)
+        for _, r in uhwc_df.iterrows():
+            popup_html = (
+                f"<b>{r['name']}</b><br/>Type: <b>UHWC</b><br/>"
+                f"Zone: {r['zone_name']}<br/>Ward (Prabhag): {r['prabhagNo']}<br/>"
+                f"Source: {r['source']}"
             )
-            st.download_button(
-                "Export CSV",
-                data=view_p_df.to_csv(index=False),
-                file_name="nagpur_prabhag_climate_risk.csv",
-                mime="text/csv",
-                icon=":material/download:",
-                width="content",
-            )
+            folium.CircleMarker(
+                location=[float(r["lat"]), float(r["lon"])],
+                radius=5,
+                color="#0f172a",
+                weight=1.0,
+                fill=True,
+                fill_color="#3b82f6",
+                fill_opacity=opacities["uhwc_locations"],
+                popup=folium.Popup(popup_html, max_width=280),
+                tooltip=r["name"],
+            ).add_to(mc_uhwc)
+        fg_uhwc.add_to(m)
 
-        show_zone_borders = "Zone Glow Borders" in boundary_overlays
-        show_ward_borders = "Ward Borders" in boundary_overlays
-        show_hotspots = "Risk Hotspots" in boundary_overlays
-        show_zone_labels = "Zone Labels" in boundary_overlays
-        show_ward_labels = "Ward Labels" in boundary_overlays
+# 4. AQI Monitoring Stations (Observed Central + Uploaded)
+if layers_on["aqi_stations"]:
+    fg_aqi = folium.FeatureGroup(name="AQI Monitoring Stations", show=True)
+    folium.Marker(
+        location=[21.1458, 79.0882],
+        icon=folium.Icon(color="purple", icon="cloud", prefix="fa"),
+        popup=f"<b>Nagpur Central CPCB/OpenWeather Feed</b><br/>CPCB AQI: <b>{cpcb.get('aqi') or 'N/A'}</b> ({cpcb.get('category')})",
+        tooltip=f"Nagpur Central AQI: {cpcb.get('aqi') or 'N/A'}",
+    ).add_to(fg_aqi)
+    if uploaded_aqi is not None and not uploaded_aqi.empty:
+        for _, r in uploaded_aqi.iterrows():
+            folium.Marker(
+                location=[float(r["lat"]), float(r["lon"])],
+                icon=folium.Icon(color="cadetblue", icon="cloud", prefix="fa"),
+                popup=f"<b>{r['station_name']}</b><br/>AQI: {r['aqi']} · PM2.5: {r['pm25']} · PM10: {r['pm10']}<br/>Source: {r['source']}",
+                tooltip=f"{r['station_name']} (AQI {r['aqi']})",
+            ).add_to(fg_aqi)
+    fg_aqi.add_to(m)
 
-        # ── Resolve Area Search Focus ────────────────────────────────────────
-        focus_df = view_p_df
-        focus_type = "all"
-        if area_query.startswith("Zone: "):
-            target_zone = area_query.replace("Zone: ", "", 1)
-            focus_df = view_p_df[view_p_df["Zone"] == target_zone]
-            focus_type = "zone"
-        elif area_query.startswith("Ward: "):
-            target_prabhag = area_query.replace("Ward: ", "", 1).split(" · ")[0]
-            focus_df = view_p_df[view_p_df["Prabhag"] == target_prabhag]
-            focus_type = "ward"
+# 5. OpenStreetMap Environmental Features (Water Bodies & Green Cover)
+if layers_on["water_bodies"] or layers_on["green_cover"]:
+    osm_data = fetch_osm_nagpur_features()
+    if layers_on["water_bodies"] and osm_data["water"]:
+        fg_wat = folium.FeatureGroup(name=f"Water Bodies (OSM: {len(osm_data['water'])})", show=True)
+        for item in osm_data["water"]:
+            folium.CircleMarker(
+                location=[item["lat"], item["lon"]],
+                radius=6, color="#0284c7", fill=True, fill_color="#38bdf8",
+                fill_opacity=opacities["water_bodies"],
+                tooltip=f"Water: {item['name']} ({item['kind']})",
+            ).add_to(fg_wat)
+        fg_wat.add_to(m)
+    if layers_on["green_cover"] and osm_data["green"]:
+        fg_grn = folium.FeatureGroup(name=f"Green Cover (OSM: {len(osm_data['green'])})", show=True)
+        for item in osm_data["green"]:
+            folium.CircleMarker(
+                location=[item["lat"], item["lon"]],
+                radius=6, color="#15803d", fill=True, fill_color="#22c55e",
+                fill_opacity=opacities["green_cover"],
+                tooltip=f"Green: {item['name']} ({item['kind']})",
+            ).add_to(fg_grn)
+        fg_grn.add_to(m)
 
-        if focus_df.empty:
-            focus_df = view_p_df
-            focus_type = "all"
+# 6. Optional Uploaded Point Layers (Hospitals, Flood/Waterlogging, Emergency, Disease)
+def _plot_uploaded_points(dataset_key: str, layer_name: str, color: str, filter_col: str | None = None, filter_val: str | None = None, op_key: str = ""):
+    df_u = uploaded_datasets.get(dataset_key)
+    if df_u is None or df_u.empty:
+        return
+    sub = df_u[df_u[filter_col].astype(str).str.lower() == filter_val.lower()] if (filter_col and filter_val) else df_u
+    if sub.empty:
+        return
+    fg = folium.FeatureGroup(name=f"{layer_name} ({len(sub)})", show=True)
+    for _, r in sub.iterrows():
+        folium.CircleMarker(
+            location=[float(r["lat"]), float(r["lon"])],
+            radius=7, color="#ffffff", weight=1.2, fill=True, fill_color=color,
+            fill_opacity=opacities.get(op_key, 0.85),
+            tooltip=str(r.get("name", layer_name)),
+            popup="<br>".join(f"<b>{c}:</b> {r[c]}" for c in sub.columns),
+        ).add_to(fg)
+    fg.add_to(m)
 
-        center_lat = float(focus_df["lat"].mean())
-        center_lon = float(focus_df["lon"].mean())
-        if focus_type == "ward":
-            zoom_lvl = 13.4
-        elif focus_type == "zone" or sel_zone != "All Nagpur (City Core)":
-            zoom_lvl = 12.4
-        else:
-            zoom_lvl = 11.4
+if layers_on["hospitals"]:
+    _plot_uploaded_points("hospitals", "Gov & Private Hospitals", "#ec4899", op_key="hospitals")
+if layers_on["flood_prone"]:
+    _plot_uploaded_points("flood_waterlogging", "Flood-Prone Areas", "#3b82f6", "category", "Flood-Prone", "flood_prone")
+if layers_on["waterlogging"]:
+    _plot_uploaded_points("flood_waterlogging", "Waterlogging Hotspots", "#f97316", "category", "Waterlogging", "waterlogging")
+if layers_on["cooling_centres"]:
+    _plot_uploaded_points("emergency_facilities", "Cooling Centres", "#06b6d4", "category", "Cooling Centre", "cooling_centres")
+if layers_on["emergency_shelters"]:
+    _plot_uploaded_points("emergency_facilities", "Emergency Shelters", "#10b981", "category", "Emergency Shelter", "emergency_shelters")
+if layers_on["emergency_response"]:
+    _plot_uploaded_points("emergency_facilities", "Emergency Response", "#ef4444", "category", "Emergency Response", "emergency_response")
 
-        # Filter GeoJSON features when sidebar Zone is active
-        if sel_zone == "All Nagpur (City Core)":
-            filtered_geojson = geojson_data
-            active_zone_nos = sorted(zone_boundaries.keys())
-        else:
-            allowed_nos = set(view_p_df["prabhagNo"].tolist())
-            filtered_geojson = {
-                "type": "FeatureCollection",
-                "features": [
-                    f for f in geojson_data.get("features", [])
-                    if int(f.get("properties", {}).get("prabhagNo", -1)) in allowed_nos
-                ],
-            }
-            active_zone_nos = sorted(view_p_df["Zone No"].unique().tolist())
+if layers_on["disease_hotspots"] and dis_df is not None and not dis_df.empty:
+    dis_wards = ward_gis_gdf[ward_gis_gdf["Disease Cases"].fillna(0) > 0]
+    if not dis_wards.empty:
+        _add_ward_choropleth(
+            "Disease Cases", "Vector-Borne Disease Cases",
+            ["#fef08a", "#f97316", "#b91c1c"],
+            0, float(dis_wards["Disease Cases"].max()), opacities["disease_hotspots"],
+        )
 
-        # Show concise inline summary banner when an area is searched
-        if focus_type != "all":
-            if focus_type == "ward":
-                r0 = focus_df.iloc[0]
-                st.info(
-                    f"**{r0['Prabhag']}** ({r0['Zone']}) — Temp: **{r0['Temperature (°C)']:.1f} °C** · "
-                    f"5D Rain: **{r0['5D Rain (mm)']:.1f} mm** · Drainage: **{r0['Drainage Risk']}** · "
-                    f"Composite Risk: **{r0['Composite Risk']}** (Score: **{r0['Risk Score']}**)",
-                    icon=":material/my_location:",
-                )
-            else:
-                st.info(
-                    f"**{focus_df.iloc[0]['Zone']}** ({len(focus_df)} Prabhags) — "
-                    f"Avg Temp: **{focus_df['Temperature (°C)'].mean():.1f} °C** · "
-                    f"Max Risk Score: **{focus_df['Risk Score'].max():.1f}**",
-                    icon=":material/my_location:",
-                )
+if highlight_facility:
+    folium.Marker(
+        location=[float(highlight_facility["lat"]), float(highlight_facility["lon"])],
+        icon=folium.Icon(color="green", icon="star", prefix="fa"),
+        popup=f"<b>{highlight_facility['name']}</b><br/>{highlight_facility['facility_type']}",
+        tooltip=f"Selected: {highlight_facility['name']}",
+    ).add_to(m)
 
-        common_kwargs = dict(
-            data_frame=view_p_df,
-            geojson=filtered_geojson,
-            locations="prabhagNo",
-            featureidkey="properties.prabhagNo",
+folium.LayerControl(collapsed=True).add_to(m)
+
+# Render Full-Width Folium Map
+with st.container(border=True):
+    st_folium(m, width=None, use_container_width=True, height=650, returned_objects=[])
+
+# Show missing dataset notices clearly for active layers that need authorized upload
+missing_layer_msgs = []
+if (layers_on["flood_prone"] or layers_on["waterlogging"]) and "flood_waterlogging" not in uploaded_datasets:
+    missing_layer_msgs.append("Flood-Prone / Waterlogging layers: **Data Not Available** — upload `flood_waterlogging.csv` in **Data Management**.")
+if layers_on["hospitals"] and "hospitals" not in uploaded_datasets:
+    missing_layer_msgs.append("Gov & Private Hospitals layer: **Data Not Available** — upload `hospitals.csv` in **Data Management**.")
+if layers_on["disease_hotspots"] and "disease_surveillance" not in uploaded_datasets:
+    missing_layer_msgs.append("Vector-Borne Disease Hotspots: **Data Not Available** — upload `disease_surveillance.csv` in **Data Management**.")
+if (layers_on["pop_density"] or layers_on["vuln_pop"]) and "population_vulnerability" not in uploaded_datasets:
+    missing_layer_msgs.append("Population / Vulnerability layers: **Data Not Available** — upload `population_vulnerability.csv` in **Data Management**.")
+if (layers_on["cooling_centres"] or layers_on["emergency_shelters"] or layers_on["emergency_response"]) and "emergency_facilities" not in uploaded_datasets:
+    missing_layer_msgs.append("Emergency Management layers: **Data Not Available** — upload `emergency_facilities.csv` in **Data Management**.")
+
+if missing_layer_msgs:
+    st.info(" · ".join(missing_layer_msgs), icon=":material/info:")
+
+# ── Advanced Analytics, Data Management & Reporting Tabs ──────────────────────
+st.divider()
+tab_rank, tab_zone, tab_corr, tab_hist, tab_data, tab_rep = st.tabs([
+    "Ward Risk Ranking",
+    "Zone Comparison",
+    "Climate & Disease Correlation",
+    "Historical & Time-Lapse",
+    "Data Management (Uploads)",
+    "Reports & Exports",
+])
+
+with tab_rank:
+    st.markdown("**Documented Risk Methodology:** `Risk Score = 0.45 × Normalized Est. Temp + 0.35 × Drainage Risk + 0.20 × Forecast 5D Rain`. Central weather & UPHC/UHWC locations are **Observed**; ward thermal/rain values are **Estimated / Forecast**.")
+    ranked = ward_gis_gdf.sort_values("Risk Score", ascending=False)
+    fig_rank = px.bar(
+        ranked.head(20),
+        x="Risk Score",
+        y="Prabhag",
+        color="Composite Risk",
+        orientation="h",
+        color_discrete_map={"Critical": "#ef4444", "High": "#f97316", "Moderate": "#f59e0b", "Low": "#22c55e"},
+        title="Top 20 Nagpur Prabhags by Composite Climate Risk Score",
+        hover_data=["Zone", "Temperature (°C)", "5D Rain (mm)", "Total NMC Facilities"],
+    )
+    fig_rank.update_layout(yaxis=dict(autorange="reversed"), height=480, margin=dict(l=10, r=10, t=40, b=10))
+    st.plotly_chart(fig_rank, width="stretch", alt="Ward-wise composite climate risk ranking bar chart")
+
+with tab_zone:
+    zone_summary = (
+        ward_gis_gdf.groupby("Zone", as_index=False)
+        .agg(
+            Prabhags=("prabhagNo", "count"),
+            Avg_Temp_C=("Temperature (°C)", "mean"),
+            Max_Rain_mm=("5D Rain (mm)", "max"),
+            Avg_Risk_Score=("Risk Score", "mean"),
+            High_Risk_Wards=("Composite Risk", lambda s: int(s.isin(["Critical", "High"]).sum())),
+            UPHCs=("UPHC Count", "sum"),
+            UHWCs=("UHWC Count", "sum"),
+            Total_NMC_Facilities=("Total NMC Facilities", "sum"),
+        )
+        .round(2)
+        .sort_values("Avg_Risk_Score", ascending=False)
+    )
+    fig_z = px.bar(
+        zone_summary,
+        x="Zone",
+        y=["Avg_Risk_Score", "Total_NMC_Facilities"],
+        barmode="group",
+        title="10-Zone Comparative Risk Score vs Verified NMC Health Facilities",
+    )
+    fig_z.update_layout(height=380, margin=dict(l=10, r=10, t=40, b=10))
+    st.plotly_chart(fig_z, width="stretch", alt="Zone-wise comparative risk and health facility coverage")
+    st.dataframe(zone_summary, hide_index=True, width="stretch", alt="Zone-wise comparative summary table")
+
+with tab_corr:
+    if dis_df is not None and not dis_df.empty:
+        corr_df = ward_gis_gdf[ward_gis_gdf["Disease Cases"].notna()].copy()
+        y_col = "Incidence (/10k)" if corr_df["Incidence (/10k)"].notna().any() else "Disease Cases"
+        fig_c = px.scatter(
+            corr_df,
+            x="Temperature (°C)",
+            y=y_col,
+            size="5D Rain (mm)",
+            color="Zone",
             hover_name="Prabhag",
-            hover_data={
-                "prabhagNo": False,
-                "Zone": True,
-                "Temperature (°C)": True,
-                "5D Rain (mm)": True,
-                "Drainage Risk": True,
-                "Composite Risk": True,
-                "Risk Score": True,
-            },
-            center={"lat": center_lat, "lon": center_lon},
-            zoom=zoom_lvl,
-            opacity=0.45 if focus_type != "all" else 0.72,
+            title=f"Ward Climate vs {y_col} (Aggregated Surveillance)",
+        )
+        st.plotly_chart(fig_c, width="stretch", alt="Climate and disease correlation scatter plot")
+    else:
+        st.warning(
+            "Vector-borne disease surveillance data is **Not Available**. Upload authorized, aggregated, de-identified `disease_surveillance.csv` (and optionally `population_vulnerability.csv` for per-10k incidence) in the **Data Management** tab.",
+            icon=":material/coronavirus:",
         )
 
-        if layer_choice == "Composite Risk":
-            fig_poly = px.choropleth_map(
-                **common_kwargs,
-                color="Composite Risk",
-                color_discrete_map={
-                    "Low": "#22c55e",
-                    "Moderate": "#f59e0b",
-                    "High": "#f97316",
-                    "Critical": "#ef4444",
-                },
-                category_orders={"Composite Risk": ["Critical", "High", "Moderate", "Low"]},
-            )
-        elif layer_choice == "NMC Zone":
-            fig_poly = px.choropleth_map(
-                **common_kwargs,
-                color="Zone",
-                color_discrete_sequence=px.colors.qualitative.Bold,
-            )
-        else:
-            scale_map = {
-                "Risk Score": "YlOrRd",
-                "Temperature (°C)": "Turbo",
-                "5D Rain (mm)": "Blues",
-            }
-            fig_poly = px.choropleth_map(
-                **common_kwargs,
-                color=layer_choice,
-                color_continuous_scale=scale_map.get(layer_choice, "Turbo"),
-            )
-
-        is_dark = basemap_choice == "carto-darkmatter"
-        ward_line_color = "rgba(255,255,255,0.88)" if is_dark else "rgba(15,23,42,0.8)"
-        fig_poly.update_traces(
-            marker_line_width=1.6 if show_ward_borders else 0.0,
-            marker_line_color=ward_line_color,
+with tab_hist:
+    today_ist = datetime.now(IST).date()
+    hist_df = fetch_openmeteo_history(21.1458, 79.0882, today_ist - timedelta(days=30), today_ist - timedelta(days=1))
+    if not hist_df.empty:
+        fig_h = px.line(
+            hist_df,
+            x="DateLabel",
+            y=["Mean Temp (°C)", "Normal Mean (°C)"],
+            markers=True,
+            title="Observed 30-Day Mean Temperature vs 30-Year IMD Climatological Normal",
         )
-
-        # ── Effect 1: Glowing Zone Outer Boundaries (double-stroke halo + crisp core) ──
-        if show_zone_borders and zone_boundaries:
-            z_lats: list = []
-            z_lons: list = []
-            for z_no in active_zone_nos:
-                zb = zone_boundaries.get(z_no)
-                if zb:
-                    z_lats.extend(zb["lats"])
-                    z_lons.extend(zb["lons"])
-            glow_color = "rgba(251,191,36,0.28)" if is_dark else "rgba(220,38,38,0.25)"
-            core_color = "#fbbf24" if is_dark else "#b91c1c"
-            fig_poly.add_trace(
-                go.Scattermap(
-                    lat=z_lats, lon=z_lons, mode="lines",
-                    line=dict(width=7.0, color=glow_color),
-                    hoverinfo="skip", showlegend=False,
-                )
-            )
-            fig_poly.add_trace(
-                go.Scattermap(
-                    lat=z_lats, lon=z_lons, mode="lines",
-                    line=dict(width=2.8, color=core_color),
-                    name="Zone Boundaries", hoverinfo="skip", showlegend=True,
-                )
-            )
-
-        # ── Effect 2: Risk Hotspot Halo Rings for High / Critical Prabhags ──
-        if show_hotspots:
-            hot_df = view_p_df[view_p_df["Composite Risk"].isin(["Critical", "High"])]
-            if not hot_df.empty:
-                fig_poly.add_trace(
-                    go.Scattermap(
-                        lat=hot_df["lat"].tolist(),
-                        lon=hot_df["lon"].tolist(),
-                        mode="markers",
-                        marker=dict(
-                            size=24,
-                            color=["rgba(239,68,68,0.35)" if r == "Critical" else "rgba(249,115,22,0.30)" for r in hot_df["Composite Risk"]],
-                        ),
-                        hoverinfo="skip",
-                        name="Risk Hotspots",
-                        showlegend=True,
-                    )
-                )
-                fig_poly.add_trace(
-                    go.Scattermap(
-                        lat=hot_df["lat"].tolist(),
-                        lon=hot_df["lon"].tolist(),
-                        mode="markers",
-                        marker=dict(
-                            size=8,
-                            color=["#ef4444" if r == "Critical" else "#fb923c" for r in hot_df["Composite Risk"]],
-                        ),
-                        hoverinfo="skip",
-                        showlegend=False,
-                    )
-                )
-
-        # ── Effect 3: Searched Area Highlight Polygon & Direct Callout Marker ──
-        if focus_type != "all":
-            focus_nos = set(focus_df["prabhagNo"].tolist())
-            focus_geojson = {
-                "type": "FeatureCollection",
-                "features": [
-                    f for f in geojson_data.get("features", [])
-                    if int(f.get("properties", {}).get("prabhagNo", -1)) in focus_nos
-                ],
-            }
-            fig_poly.add_trace(
-                go.Choroplethmap(
-                    geojson=focus_geojson,
-                    locations=focus_df["prabhagNo"].tolist(),
-                    z=[1] * len(focus_df),
-                    featureidkey="properties.prabhagNo",
-                    colorscale=[[0, "rgba(45,212,191,0.32)"], [1, "rgba(45,212,191,0.32)"]],
-                    showscale=False,
-                    marker_line_width=3.5,
-                    marker_line_color="#2dd4bf",
-                    hoverinfo="skip",
-                    name="Searched Area",
-                )
-            )
-            fig_poly.add_trace(
-                go.Scattermap(
-                    lat=focus_df["lat"].tolist(),
-                    lon=focus_df["lon"].tolist(),
-                    mode="markers+text",
-                    marker=dict(size=16, color="#2dd4bf"),
-                    text=[
-                        f"📍 {r['Prabhag']} ({r['Temperature (°C)']:.1f}°C · {r['Composite Risk']})"
-                        for _, r in focus_df.iterrows()
-                    ],
-                    textposition="top center",
-                    textfont=dict(size=12, color="#2dd4bf" if is_dark else "#0f766e"),
-                    hoverinfo="skip",
-                    showlegend=False,
-                )
-            )
-
-        # ── Ward (Prabhag) Centroid Labels ───────────────────────────────────
-        if show_ward_labels:
-            fig_poly.add_trace(
-                go.Scattermap(
-                    lat=view_p_df["lat"].tolist(),
-                    lon=view_p_df["lon"].tolist(),
-                    mode="text",
-                    text=[f"P{int(n):02d}" for n in view_p_df["prabhagNo"]],
-                    textfont=dict(size=10, color="#ffffff" if is_dark else "#0f172a"),
-                    hoverinfo="skip",
-                    showlegend=False,
-                )
-            )
-
-        # ── Zone Centroid Labels ─────────────────────────────────────────────
-        if show_zone_labels and zone_boundaries:
-            zl_lats, zl_lons, zl_text = [], [], []
-            for z_no in active_zone_nos:
-                zb = zone_boundaries.get(z_no)
-                if zb:
-                    zl_lats.append(zb["centroid_lat"])
-                    zl_lons.append(zb["centroid_lon"])
-                    zl_text.append(f"Z{z_no} · {zb['zoneName']}")
-            fig_poly.add_trace(
-                go.Scattermap(
-                    lat=zl_lats, lon=zl_lons, mode="text",
-                    text=zl_text,
-                    textfont=dict(size=12, color="#fde047" if is_dark else "#7f1d1d"),
-                    hoverinfo="skip", showlegend=False,
-                )
-            )
-
-        fig_poly.update_layout(
-            margin=dict(l=0, r=0, t=0, b=0),
-            height=650,
-            map_style=basemap_choice,
-            legend=dict(
-                orientation="h",
-                yanchor="bottom",
-                y=0.01,
-                xanchor="left",
-                x=0.01,
-                bgcolor="rgba(10,20,35,0.78)" if is_dark else "rgba(255,255,255,0.88)",
-            ),
-        )
-        st.plotly_chart(
-            fig_poly,
-            width="stretch",
-            alt="Full-width interactive 38-Prabhag NMC boundary and 10-Zone perimeter climate risk map",
-        )
-
-# ══════════════════════════════════════════════════════════════════════════════
-# MODE 2: FULL-WIDTH WARD POINT MAP WITH AREA SEARCH
-# ══════════════════════════════════════════════════════════════════════════════
-elif map_mode == "Ward Point Map":
-    with st.container(border=True):
-        c_search, c_layer = st.columns([1.2, 1.5], gap="small", vertical_alignment="bottom")
-        with c_search:
-            ward_search = st.selectbox(
-                "Search & focus ward",
-                options=["All Wards"] + view_wards_df["Ward"].tolist(),
-                index=0,
-                key="point_map_area_search",
-            )
-        with c_layer:
-            layer_choice = st.segmented_control(
-                "Map metric layer",
-                ["Temperature (°C)", "5D Rain (mm)", "Composite Risk"],
-                default="Temperature (°C)",
-                label_visibility="collapsed",
-            ) or "Temperature (°C)"
-
-        focus_pts = view_wards_df if ward_search == "All Wards" else view_wards_df[view_wards_df["Ward"] == ward_search]
-        if focus_pts.empty:
-            focus_pts = view_wards_df
-
-        map_func = getattr(px, "scatter_map", getattr(px, "scatter_mapbox", None))
-        center_lat = float(focus_pts["lat"].mean())
-        center_lon = float(focus_pts["lon"].mean())
-        zoom_lvl = 13.4 if ward_search != "All Wards" else (11.5 if sel_zone == "All Nagpur (City Core)" else 12.6)
-
-        fig_map = map_func(
-            view_wards_df,
+        st.plotly_chart(fig_h, width="stretch", alt="Historical temperature vs IMD normal comparison")
+    if not h_df.empty:
+        tl_rows = []
+        for _, hr in h_df.head(24).iterrows():
+            for _, wr in ward_gis_gdf.iloc[::3].iterrows():
+                tl_rows.append({
+                    "Time": hr["TimeLabel"],
+                    "Prabhag": wr["Prabhag"],
+                    "lat": wr.geometry.centroid.y,
+                    "lon": wr.geometry.centroid.x,
+                    "Est. Temp (°C)": round(float(hr["Temperature (°C)"]) + (float(wr["Temperature (°C)"]) - base_temp), 1),
+                })
+        tl_df = pd.DataFrame(tl_rows)
+        fig_tl = px.scatter_map(
+            tl_df,
             lat="lat",
             lon="lon",
-            hover_name="Ward",
-            hover_data=["Zone", "Land Use", "Temperature (°C)", "5D Rain (mm)", "Drainage Risk", "Composite Risk"],
-            color=layer_choice,
-            size="Marker Size",
-            color_continuous_scale="Turbo" if layer_choice != "5D Rain (mm)" else "Blues",
-            size_max=24,
-            zoom=zoom_lvl,
-            center={"lat": center_lat, "lon": center_lon},
+            color="Est. Temp (°C)",
+            animation_frame="Time",
+            hover_name="Prabhag",
+            color_continuous_scale="Turbo",
+            zoom=10.8,
+            center={"lat": 21.1458, "lon": 79.0882},
+            title="24-Hour Spatial Thermal Time-Lapse (Forecast)",
         )
-        if ward_search != "All Wards":
-            r0 = focus_pts.iloc[0]
-            fig_map.add_trace(
-                go.Scattermap(
-                    lat=[r0["lat"]], lon=[r0["lon"]],
-                    mode="markers+text",
-                    marker=dict(size=20, color="#2dd4bf"),
-                    text=[f"📍 {r0['Ward']} ({r0['Temperature (°C)']:.1f}°C · {r0['Composite Risk']})"],
-                    textposition="top center",
-                    textfont=dict(size=12, color="#2dd4bf"),
-                    hoverinfo="skip", showlegend=False,
-                )
+        fig_tl.update_layout(height=420, margin=dict(l=0, r=0, t=40, b=0), map_style="carto-darkmatter")
+        st.plotly_chart(fig_tl, width="stretch", alt="24-hour spatial thermal time-lapse animation")
+
+with tab_data:
+    st.markdown("Upload authorized, aggregated, de-identified datasets (WGS84 `EPSG:4326`). All uploads are validated for required columns, Nagpur coordinate bounds, dates, missing values, and duplicates.")
+    schema_key = st.selectbox(
+        "Select dataset type to upload or download template",
+        options=list(UPLOAD_SCHEMAS.keys()),
+        format_func=lambda k: UPLOAD_SCHEMAS[k]["label"],
+    )
+    spec = UPLOAD_SCHEMAS[schema_key]
+    st.caption(f"Required columns: `{', '.join(spec['required'])}`")
+    st.download_button(
+        f"Download {spec['label']} sample CSV",
+        data=pd.DataFrame(spec["sample"]).to_csv(index=False),
+        file_name=f"sample_{schema_key}.csv",
+        mime="text/csv",
+        icon=":material/download:",
+    )
+    up_file = st.file_uploader(f"Upload {spec['label']} CSV", type=["csv"], key=f"up_{schema_key}")
+    if up_file is not None:
+        raw_up = pd.read_csv(up_file)
+        clean_df, report = validate_uploaded_csv(raw_up, schema_key)
+        if not report["ok"]:
+            st.error(report["error"], icon=":material/error:")
+        else:
+            st.session_state["gis_uploaded_datasets"][schema_key] = clean_df
+            st.success(
+                f"Validated **{report['valid_rows']}** rows "
+                f"(dropped {report['invalid_dropped']} invalid/out-of-bounds, {report['duplicates_removed']} duplicates).",
+                icon=":material/check_circle:",
             )
-        fig_map.update_layout(margin=dict(l=0, r=0, t=0, b=0), height=640, map_style="carto-darkmatter")
-        st.plotly_chart(
-            fig_map,
-            width="stretch",
-            alt="Full-width interactive ward-level Nagpur climate risk point map",
-        )
 
-# ══════════════════════════════════════════════════════════════════════════════
-# MODE 3: LIVE WEATHER RADAR & SATELLITE
-# ══════════════════════════════════════════════════════════════════════════════
-else:
-    with st.container(border=True):
-        overlay_choice = st.segmented_control(
-            "Satellite & radar overlay",
-            ["radar", "satellite", "rain", "wind", "temp"],
-            default="radar",
-            format_func=lambda x: {
-                "radar": "Weather Radar",
-                "satellite": "Satellite Imagery",
-                "rain": "Precipitation",
-                "wind": "Wind Streams",
-                "temp": "Temperature",
-            }[x],
-        ) or "radar"
-
-        lat, lon = sel_loc["lat"], sel_loc["lon"]
-        windy_url = (
-            f"https://embed.windy.com/embed2.html?lat={lat:.3f}&lon={lon:.3f}"
-            f"&detailLat={lat:.3f}&detailLon={lon:.3f}&width=1200&height=620&zoom=8"
-            f"&level=surface&overlay={overlay_choice}&product=ecmwf&menu=&message=true"
-            f"&marker=true&calendar=now&pressure=true&type=map&location=coordinates"
-            f"&detail=&metricWind=km%2Fh&metricTemp=%C2%B0C&radarRange=-1"
+with tab_rep:
+    export_wards = pd.DataFrame(ward_gis_gdf.drop(columns=["geometry"]))
+    zone_summary_rep = (
+        ward_gis_gdf.groupby("Zone", as_index=False)
+        .agg(
+            Prabhags=("prabhagNo", "count"),
+            Avg_Temp_C=("Temperature (°C)", "mean"),
+            Max_Rain_mm=("5D Rain (mm)", "max"),
+            Avg_Risk_Score=("Risk Score", "mean"),
+            Total_NMC_Facilities=("Total NMC Facilities", "sum"),
         )
-        st.iframe(windy_url, height=620, alt=f"Live weather radar and satellite imagery centered on {sel_ward}")
+        .round(2)
+    )
+    provenance_rows = [
+        {"Dataset": "NMC 38 Prabhag Boundaries", "Type": "Observed / Official GIS", "CRS": "EPSG:4326"},
+        {"Dataset": "NMC UPHC & UHWC Facilities (149)", "Type": f"Observed ({facilities_source})", "CRS": "EPSG:4326"},
+        {"Dataset": "Central Weather & CPCB AQI", "Type": "Observed Live Feed", "CRS": "EPSG:4326"},
+        {"Dataset": "Ward Temp & 5D Rain", "Type": "Estimated / Forecast Spatial Model", "CRS": "EPSG:4326"},
+    ]
+    c_e1, c_e2, c_e3, c_e4 = st.columns(4, gap="small")
+    c_e1.download_button(
+        "Download Ward Risk CSV",
+        data=export_wards.to_csv(index=False),
+        file_name="nagpur_ward_gis_risk.csv",
+        mime="text/csv",
+        icon=":material/download:",
+        width="stretch",
+    )
+    c_e2.download_button(
+        "Download Excel Report (.xlsx)",
+        data=export_excel_report(export_wards, zone_summary_rep, facilities_df, provenance_rows),
+        file_name="nagpur_climate_health_gis_report.xlsx",
+        mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        icon=":material/table_view:",
+        width="stretch",
+    )
+    c_e3.download_button(
+        "Download Enriched GeoJSON",
+        data=ward_gis_gdf.to_json(),
+        file_name="nagpur_wards_enriched.geojson",
+        mime="application/geo+json",
+        icon=":material/layers:",
+        width="stretch",
+    )
+    c_e4.download_button(
+        "Download Printable GIS Report",
+        data=build_printable_html_report(
+            {"scope": sel_zone, "zones": total_zones, "wards": total_wards, "high_risk": high_risk_wards, "facilities": total_health_facilities},
+            zone_summary_rep,
+            export_wards,
+        ),
+        file_name="nagpur_gis_report.html",
+        mime="text/html",
+        icon=":material/print:",
+        width="stretch",
+    )
