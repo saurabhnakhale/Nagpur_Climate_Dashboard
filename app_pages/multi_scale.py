@@ -13,8 +13,6 @@ from climate_core import (
 
 api_key = get_key()
 
-st.caption("Simultaneous synoptic comparison across Maharashtra districts and All-India metro corridors.")
-
 scope_tab = st.segmented_control(
     "Regional benchmark scale",
     ["Maharashtra State", "All-India Metros"],
@@ -34,45 +32,44 @@ if scope_tab == "Maharashtra State":
             state_rows.append({
                 "City": city,
                 "Region": meta["region"],
-                "Temperature (°C)": round(float(m.get("temp", 0)), 1),
-                "Feels Like (°C)": round(float(m.get("feels_like", 0)), 1),
-                "Humidity (%)": int(m.get("humidity", 0)),
+                "Temp (°C)": round(float(m.get("temp", 0)), 1),
+                "Feels (°C)": round(float(m.get("feels_like", 0)), 1),
+                "RH (%)": int(m.get("humidity", 0)),
                 "Wind (km/h)": round(float(w.get("wind", {}).get("speed", 0) or 0) * 3.6, 1),
                 "CPCB AQI": cpcb["aqi"] if cpcb["aqi"] is not None else 0,
-                "AQI Category": cpcb["category"],
-                "Condition": w.get("weather", [{}])[0].get("description", "").title(),
+                "Category": cpcb["category"],
                 "lat": meta["lat"],
                 "lon": meta["lon"],
             })
     s_df = pd.DataFrame(state_rows)
 
     if not s_df.empty:
-        hottest = s_df.sort_values(by="Temperature (°C)", ascending=False).iloc[0]
-        nag_t = s_df.loc[s_df["City"] == "Nagpur", "Temperature (°C)"].values[0]
-        mum_t = s_df.loc[s_df["City"] == "Mumbai", "Temperature (°C)"].values[0]
+        hottest = s_df.sort_values(by="Temp (°C)", ascending=False).iloc[0]
+        nag_t = s_df.loc[s_df["City"] == "Nagpur", "Temp (°C)"].values[0]
+        mum_t = s_df.loc[s_df["City"] == "Mumbai", "Temp (°C)"].values[0]
         cleanest = s_df[s_df["CPCB AQI"] > 0].sort_values(by="CPCB AQI", ascending=True)
         clean_row = cleanest.iloc[0] if not cleanest.empty else hottest
 
-        with st.grid(4, min_column_width=200, gap="small"):
+        with st.grid(4, min_column_width=150, gap="small"):
             st.metric("Monitored hubs", f"{len(s_df)} Cities", delta="4 divisions", delta_color="blue", icon=":material/location_city:", border=True, height="stretch")
-            st.metric("Thermal peak", hottest["City"], delta=f"{hottest['Temperature (°C)']:.1f} °C", delta_color="red" if hottest["Temperature (°C)"] >= 40 else "orange", icon=":material/thermostat:", border=True, height="stretch")
+            st.metric("Thermal peak", hottest["City"], delta=f"{hottest['Temp (°C)']:.1f} °C", delta_color="red" if hottest["Temp (°C)"] >= 40 else "orange", icon=":material/thermostat:", border=True, height="stretch")
             st.metric("Nagpur vs Mumbai", f"{nag_t - mum_t:+.1f} °C", delta="Vidarbha vs Konkan", delta_color="orange" if abs(nag_t - mum_t) >= 4 else "blue", icon=":material/compare_arrows:", border=True, height="stretch")
             st.metric("Cleanest air hub", clean_row["City"], delta=f"AQI {clean_row['CPCB AQI']}", delta_color="green", icon=":material/air:", border=True, height="stretch")
 
-        c1, c2 = st.columns(2, gap="small")
+        c1, c2, c3 = st.columns([1.0, 1.0, 1.25], gap="small")
         with c1:
             with st.container(border=True, height="stretch"):
                 st.subheader("Temperature across districts", anchor=False)
                 st.echarts_chart(
                     {
                         "tooltip": {"trigger": "axis"},
-                        "grid": {"left": 42, "right": 16, "top": 24, "bottom": 56},
-                        "dataset": {"source": s_df.sort_values(by="Temperature (°C)", ascending=False)},
-                        "xAxis": {"type": "category", "axisLabel": {"color": "#94a3b8", "rotate": 25}},
-                        "yAxis": {"type": "value", "name": "°C", "axisLabel": {"color": "#94a3b8"}},
-                        "series": [{"type": "bar", "encode": {"x": "City", "y": "Temperature (°C)"}, "itemStyle": {"color": "#f59e0b"}}],
+                        "grid": {"left": 38, "right": 12, "top": 20, "bottom": 52},
+                        "dataset": {"source": s_df.sort_values(by="Temp (°C)", ascending=False)},
+                        "xAxis": {"type": "category", "axisLabel": {"color": "#94a3b8", "rotate": 28, "fontSize": 10}},
+                        "yAxis": {"type": "value", "name": "°C", "axisLabel": {"color": "#94a3b8", "fontSize": 10}},
+                        "series": [{"type": "bar", "encode": {"x": "City", "y": "Temp (°C)"}, "itemStyle": {"color": "#f59e0b"}}],
                     },
-                    height=290,
+                    height=390,
                     alt="Temperature comparison across Maharashtra cities",
                 )
         with c2:
@@ -81,23 +78,25 @@ if scope_tab == "Maharashtra State":
                 st.echarts_chart(
                     {
                         "tooltip": {"trigger": "axis"},
-                        "grid": {"left": 42, "right": 16, "top": 24, "bottom": 56},
+                        "grid": {"left": 38, "right": 12, "top": 20, "bottom": 52},
                         "dataset": {"source": s_df.sort_values(by="CPCB AQI", ascending=False)},
-                        "xAxis": {"type": "category", "axisLabel": {"color": "#94a3b8", "rotate": 25}},
-                        "yAxis": {"type": "value", "name": "AQI", "axisLabel": {"color": "#94a3b8"}},
+                        "xAxis": {"type": "category", "axisLabel": {"color": "#94a3b8", "rotate": 28, "fontSize": 10}},
+                        "yAxis": {"type": "value", "name": "AQI", "axisLabel": {"color": "#94a3b8", "fontSize": 10}},
                         "series": [{"type": "bar", "encode": {"x": "City", "y": "CPCB AQI"}, "itemStyle": {"color": "#2dd4bf"}}],
                     },
-                    height=290,
+                    height=390,
                     alt="CPCB AQI comparison across Maharashtra cities",
                 )
-
-        with st.container(border=True):
-            st.subheader("Maharashtra state ledger", anchor=False)
-            st.dataframe(
-                s_df[["City", "Region", "Temperature (°C)", "Feels Like (°C)", "Humidity (%)", "Wind (km/h)", "CPCB AQI", "AQI Category", "Condition"]],
-                hide_index=True,
-                alt="Maharashtra state multi-city climate data table",
-            )
+        with c3:
+            with st.container(border=True, height="stretch"):
+                st.subheader("Maharashtra state ledger", anchor=False)
+                st.dataframe(
+                    s_df[["City", "Region", "Temp (°C)", "RH (%)", "CPCB AQI", "Category"]],
+                    hide_index=True,
+                    height=390,
+                    width="stretch",
+                    alt="Maharashtra state multi-city climate data table",
+                )
 
 else:
     in_rows = []
@@ -112,42 +111,41 @@ else:
                 "City": city,
                 "State": meta["state"],
                 "Zone": meta["zone"],
-                "Temperature (°C)": round(float(m.get("temp", 0)), 1),
-                "Humidity (%)": int(m.get("humidity", 0)),
+                "Temp (°C)": round(float(m.get("temp", 0)), 1),
+                "RH (%)": int(m.get("humidity", 0)),
                 "CPCB AQI": cpcb["aqi"] if cpcb["aqi"] is not None else 0,
-                "AQI Category": cpcb["category"],
-                "Condition": w.get("weather", [{}])[0].get("description", "").title(),
+                "Category": cpcb["category"],
                 "lat": meta["lat"],
                 "lon": meta["lon"],
             })
     in_df = pd.DataFrame(in_rows)
 
     if not in_df.empty:
-        avg_t = round(float(in_df["Temperature (°C)"].mean()), 1)
-        nag_t = float(in_df.loc[in_df["City"] == "Nagpur", "Temperature (°C)"].values[0])
-        hot_city = in_df.sort_values(by="Temperature (°C)", ascending=False).iloc[0]
+        avg_t = round(float(in_df["Temp (°C)"].mean()), 1)
+        nag_t = float(in_df.loc[in_df["City"] == "Nagpur", "Temp (°C)"].values[0])
+        hot_city = in_df.sort_values(by="Temp (°C)", ascending=False).iloc[0]
         worst_aqi = in_df.sort_values(by="CPCB AQI", ascending=False).iloc[0]
 
-        with st.grid(4, min_column_width=200, gap="small"):
+        with st.grid(4, min_column_width=150, gap="small"):
             st.metric("National metro avg", f"{avg_t:.1f} °C", delta=f"{len(in_df)} metros", delta_color="blue", icon=":material/public:", border=True, height="stretch")
             st.metric("Nagpur vs national", f"{nag_t - avg_t:+.1f} °C", delta=f"Nagpur {nag_t:.1f} °C", delta_color="orange" if nag_t > avg_t else "green", icon=":material/compare_arrows:", border=True, height="stretch")
-            st.metric("Hottest metro", hot_city["City"], delta=f"{hot_city['Temperature (°C)']:.1f} °C", delta_color="red" if hot_city["Temperature (°C)"] >= 40 else "orange", icon=":material/local_fire_department:", border=True, height="stretch")
+            st.metric("Hottest metro", hot_city["City"], delta=f"{hot_city['Temp (°C)']:.1f} °C", delta_color="red" if hot_city["Temp (°C)"] >= 40 else "orange", icon=":material/local_fire_department:", border=True, height="stretch")
             st.metric("Highest AQI hotspot", worst_aqi["City"], delta=f"AQI {worst_aqi['CPCB AQI']}", delta_color="red" if worst_aqi["CPCB AQI"] > 200 else "yellow", icon=":material/air:", border=True, height="stretch")
 
-        c1, c2 = st.columns(2, gap="small")
+        c1, c2, c3 = st.columns([1.0, 1.0, 1.25], gap="small")
         with c1:
             with st.container(border=True, height="stretch"):
                 st.subheader("Metro temperature ranking", anchor=False)
                 st.echarts_chart(
                     {
                         "tooltip": {"trigger": "axis"},
-                        "grid": {"left": 42, "right": 16, "top": 24, "bottom": 56},
-                        "dataset": {"source": in_df.sort_values(by="Temperature (°C)", ascending=False)},
-                        "xAxis": {"type": "category", "axisLabel": {"color": "#94a3b8", "rotate": 25}},
-                        "yAxis": {"type": "value", "name": "°C", "axisLabel": {"color": "#94a3b8"}},
-                        "series": [{"type": "bar", "encode": {"x": "City", "y": "Temperature (°C)"}, "itemStyle": {"color": "#3b82f6"}}],
+                        "grid": {"left": 38, "right": 12, "top": 20, "bottom": 52},
+                        "dataset": {"source": in_df.sort_values(by="Temp (°C)", ascending=False)},
+                        "xAxis": {"type": "category", "axisLabel": {"color": "#94a3b8", "rotate": 28, "fontSize": 10}},
+                        "yAxis": {"type": "value", "name": "°C", "axisLabel": {"color": "#94a3b8", "fontSize": 10}},
+                        "series": [{"type": "bar", "encode": {"x": "City", "y": "Temp (°C)"}, "itemStyle": {"color": "#3b82f6"}}],
                     },
-                    height=300,
+                    height=390,
                     alt="All-India metro temperature ranking",
                 )
         with c2:
@@ -159,21 +157,23 @@ else:
                     lat="lat",
                     lon="lon",
                     hover_name="City",
-                    hover_data=["State", "Temperature (°C)", "CPCB AQI", "Condition"],
+                    hover_data=["State", "Temp (°C)", "CPCB AQI"],
                     color="CPCB AQI",
-                    size="Temperature (°C)",
+                    size="Temp (°C)",
                     color_continuous_scale="Viridis",
                     size_max=18,
-                    zoom=3.6,
+                    zoom=3.5,
                     center={"lat": 22.0, "lon": 79.0},
                 )
-                fig_in.update_layout(margin=dict(l=0, r=0, t=0, b=0), height=300)
-                st.plotly_chart(fig_in, alt="All-India metro climate and AQI map")
-
-        with st.container(border=True):
-            st.subheader("National comparative matrix", anchor=False)
-            st.dataframe(
-                in_df[["City", "State", "Zone", "Temperature (°C)", "Humidity (%)", "CPCB AQI", "AQI Category", "Condition"]],
-                hide_index=True,
-                alt="All-India metro comparative climate table",
-            )
+                fig_in.update_layout(margin=dict(l=0, r=0, t=0, b=0), height=390)
+                st.plotly_chart(fig_in, width="stretch", alt="All-India metro climate and AQI map")
+        with c3:
+            with st.container(border=True, height="stretch"):
+                st.subheader("National comparative matrix", anchor=False)
+                st.dataframe(
+                    in_df[["City", "State", "Temp (°C)", "RH (%)", "CPCB AQI", "Category"]],
+                    hide_index=True,
+                    height=390,
+                    width="stretch",
+                    alt="All-India metro comparative climate table",
+                )
