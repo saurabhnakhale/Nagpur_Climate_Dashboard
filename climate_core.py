@@ -818,6 +818,79 @@ def load_nmc_zone_boundaries() -> dict[int, dict]:
     return result
 
 
+def resolve_weather_header_theme(current_w: dict | None) -> dict[str, str]:
+    """Map live OpenWeather telemetry to a cinematic header theme with fallback."""
+    if not current_w:
+        return {
+            "mode": "fallback",
+            "label": "Telemetry Syncing",
+            "bg": "linear-gradient(120deg, rgba(6,13,27,0.92) 0%, rgba(11,30,53,0.92) 55%, rgba(18,38,61,0.92) 100%)",
+            "accent": "#00D4FF",
+            "glow": "rgba(0,212,255,0.18)",
+            "texture": "none",
+        }
+
+    w_info = (current_w.get("weather") or [{}])[0]
+    w_main = str(w_info.get("main", "")).lower()
+    w_desc = str(w_info.get("description", "Clear")).title()
+    icon = str(w_info.get("icon", "01d"))
+    temp = float(current_w.get("main", {}).get("temp", 25.0) or 25.0)
+
+    if temp >= 40.0:
+        return {
+            "mode": "heatwave",
+            "label": f"{w_desc} · {temp:.1f}°C (Heatwave)",
+            "bg": "linear-gradient(120deg, rgba(16,12,18,0.88) 0%, rgba(67,29,12,0.84) 55%, rgba(120,53,15,0.78) 100%)",
+            "accent": "#F59E0B",
+            "glow": "rgba(245,158,11,0.28)",
+            "texture": "radial-gradient(circle at 85% 22%, rgba(251,146,60,0.34), transparent 36%)",
+        }
+    if "thunder" in w_main or w_info.get("id", 800) in range(200, 300):
+        return {
+            "mode": "thunderstorm",
+            "label": f"{w_desc} · {temp:.1f}°C",
+            "bg": "linear-gradient(120deg, rgba(8,12,28,0.92) 0%, rgba(30,27,75,0.86) 58%, rgba(49,22,82,0.84) 100%)",
+            "accent": "#A78BFA",
+            "glow": "rgba(139,92,246,0.28)",
+            "texture": "radial-gradient(circle at 82% 20%, rgba(167,139,250,0.25), transparent 38%)",
+        }
+    if "rain" in w_main or "drizzle" in w_main:
+        return {
+            "mode": "rainy",
+            "label": f"{w_desc} · {temp:.1f}°C",
+            "bg": "linear-gradient(120deg, rgba(6,13,27,0.92) 0%, rgba(12,35,64,0.88) 55%, rgba(15,48,82,0.86) 100%)",
+            "accent": "#38BDF8",
+            "glow": "rgba(56,189,248,0.25)",
+            "texture": "repeating-linear-gradient(112deg, rgba(56,189,248,0.06) 0px, rgba(56,189,248,0.06) 1px, transparent 1px, transparent 14px)",
+        }
+    if icon.endswith("n"):
+        return {
+            "mode": "night",
+            "label": f"{w_desc} · {temp:.1f}°C (Night)",
+            "bg": "linear-gradient(120deg, rgba(4,9,22,0.95) 0%, rgba(11,24,48,0.92) 55%, rgba(19,38,74,0.88) 100%)",
+            "accent": "#93C5FD",
+            "glow": "rgba(147,197,253,0.22)",
+            "texture": "radial-gradient(circle at 88% 24%, rgba(226,232,240,0.22), transparent 24%)",
+        }
+    if "cloud" in w_main or "mist" in w_main or "haze" in w_main or "fog" in w_main:
+        return {
+            "mode": "cloudy",
+            "label": f"{w_desc} · {temp:.1f}°C",
+            "bg": "linear-gradient(120deg, rgba(8,18,34,0.92) 0%, rgba(26,45,68,0.86) 55%, rgba(40,63,88,0.82) 100%)",
+            "accent": "#94A3B8",
+            "glow": "rgba(148,163,184,0.24)",
+            "texture": "radial-gradient(circle at 82% 24%, rgba(203,213,225,0.20), transparent 36%)",
+        }
+    return {
+        "mode": "sunny",
+        "label": f"{w_desc} · {temp:.1f}°C",
+        "bg": "linear-gradient(120deg, rgba(7,22,44,0.90) 0%, rgba(12,48,84,0.84) 55%, rgba(18,72,110,0.80) 100%)",
+        "accent": "#00D4FF",
+        "glow": "rgba(250,204,21,0.24)",
+        "texture": "radial-gradient(circle at 88% 22%, rgba(250,204,21,0.32), transparent 32%)",
+    }
+
+
 def build_prabhag_risk_df(base_temp: float, base_rain: float) -> pd.DataFrame:
     """Build a 38-Prabhag climate risk DataFrame joined with zone-level climate baselines."""
     mapping = load_nmc_zones_mapping()
