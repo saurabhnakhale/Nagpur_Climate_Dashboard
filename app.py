@@ -11,6 +11,7 @@ from climate_core import (
     render_live_status_strip,
     resolve_weather_header_theme,
 )
+from theme_system import apply_module_theme
 
 # ── Global Dark Navy Plotly Theme ─────────────────────────────────────────────
 pio.templates["nagpur_command"] = go.layout.Template(
@@ -174,129 +175,11 @@ with st.sidebar:
     ) or "5m"
     st.session_state["auto_refresh_sec"] = refresh_map[choice]
 
-# ── Command Centre Visual System (CSS + Glassmorphism + GIS Grid) ─────────────
-st.html(
-    """
-    <style>
-      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap');
-
-      html, body, [class*="css"] {
-        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
-      }
-
-      /* Deep Navy Gradient + Subtle GIS Geo Grid & Contour Overlay */
-      [data-testid="stAppViewContainer"] {
-        background:
-          radial-gradient(circle at 14% 12%, rgba(0, 212, 255, 0.08), transparent 36%),
-          radial-gradient(circle at 86% 82%, rgba(20, 184, 166, 0.08), transparent 38%),
-          repeating-linear-gradient(0deg, rgba(148, 163, 184, 0.03) 0px, rgba(148, 163, 184, 0.03) 1px, transparent 1px, transparent 48px),
-          repeating-linear-gradient(90deg, rgba(148, 163, 184, 0.03) 0px, rgba(148, 163, 184, 0.03) 1px, transparent 1px, transparent 48px),
-          linear-gradient(155deg, #060D1B 0%, #0B1E35 55%, #060D1B 100%) !important;
-        color: #F8FAFC !important;
-      }
-
-      [data-testid="stHeader"] {
-        background: rgba(6, 13, 27, 0.78) !important;
-        backdrop-filter: blur(12px);
-        border-bottom: 1px solid rgba(0, 212, 255, 0.14);
-      }
-
-      /* Sidebar Redesign (#081426 + Cyan Active Highlight) */
-      [data-testid="stSidebar"] {
-        background: linear-gradient(180deg, #081426 0%, #060D1B 100%) !important;
-        border-right: 1px solid rgba(0, 212, 255, 0.16) !important;
-      }
-      [data-testid="stSidebarNavLink"] {
-        border-radius: 10px !important;
-        margin: 2px 6px !important;
-        transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease !important;
-        border: 1px solid transparent !important;
-      }
-      [data-testid="stSidebarNavLink"]:hover {
-        background: rgba(0, 212, 255, 0.10) !important;
-        border-color: rgba(0, 212, 255, 0.25) !important;
-      }
-      [data-testid="stSidebarNavLink"][aria-current="page"] {
-        background: linear-gradient(90deg, rgba(0, 212, 255, 0.20), rgba(20, 184, 166, 0.12)) !important;
-        border: 1px solid rgba(0, 212, 255, 0.45) !important;
-        box-shadow: 0 0 14px rgba(0, 212, 255, 0.15);
-      }
-
-      /* Glassmorphism KPI Cards (#12263D) */
-      [data-testid="stMetric"] {
-        background: linear-gradient(145deg, rgba(18, 38, 61, 0.86), rgba(11, 30, 53, 0.82)) !important;
-        backdrop-filter: blur(10px);
-        -webkit-backdrop-filter: blur(10px);
-        border: 1px solid rgba(0, 212, 255, 0.20) !important;
-        border-radius: 14px !important;
-        padding: 12px 14px !important;
-        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
-        transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease !important;
-      }
-      [data-testid="stMetric"]:hover {
-        transform: translateY(-2px);
-        border-color: rgba(0, 212, 255, 0.48) !important;
-        box-shadow: 0 12px 28px rgba(0, 212, 255, 0.12) !important;
-      }
-      [data-testid="stMetricLabel"] {
-        color: #94A3B8 !important;
-        font-weight: 600 !important;
-        font-size: 0.76rem !important;
-        letter-spacing: 0.02em;
-      }
-      [data-testid="stMetricValue"] {
-        color: #F8FAFC !important;
-        font-family: 'Poppins', 'Inter', sans-serif !important;
-        font-weight: 700 !important;
-      }
-
-      /* Containers & Tabs */
-      [data-testid="stVerticalBlockBorderWrapper"] {
-        border-radius: 14px !important;
-        border-color: rgba(148, 163, 184, 0.16) !important;
-      }
-      .stTabs [data-baseweb="tab-list"] {
-        gap: 6px;
-        background: rgba(11, 30, 53, 0.65);
-        padding: 4px;
-        border-radius: 11px;
-        border: 1px solid rgba(0, 212, 255, 0.15);
-      }
-      .stTabs [data-baseweb="tab"] {
-        border-radius: 8px !important;
-        color: #94A3B8 !important;
-        font-weight: 600 !important;
-      }
-      .stTabs [aria-selected="true"] {
-        background: linear-gradient(90deg, rgba(0, 212, 255, 0.22), rgba(20, 184, 166, 0.18)) !important;
-        color: #F8FAFC !important;
-      }
-
-      /* Reduced Motion Support */
-      @media (prefers-reduced-motion: reduce) {
-        *, *::before, *::after {
-          transition: none !important;
-          animation: none !important;
-        }
-      }
-
-      /* Mobile / Tablet Responsiveness */
-      @media (max-width: 768px) {
-        .nc360-header {
-          padding: 12px 14px !important;
-        }
-        .nc360-right {
-          align-items: flex-start !important;
-          width: 100%;
-        }
-      }
-    </style>
-    """
-)
-
-# ── Dynamic Weather-Responsive Cinematic Header ───────────────────────────────
+# ── Dynamic Module Theme & Weather-Responsive Cinematic Header ────────────────
 _, _, _, _hdr_weather, _, _, _, _hdr_ts = load_active_location_feeds()
+_mod_theme = apply_module_theme(page.title, _hdr_weather)
 _w_theme = resolve_weather_header_theme(_hdr_weather)
+_mod_accent = _mod_theme["accent"]
 _now_ist_str = datetime.now(IST).strftime("%d %b %Y · %I:%M %p IST")
 _last_upd_str = datetime.fromtimestamp(_hdr_ts, IST).strftime("%I:%M %p IST") if _hdr_ts else _now_ist_str
 _is_live_hdr = bool(_hdr_weather)
@@ -310,18 +193,18 @@ st.html(
         display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;
         padding:14px 20px; margin-bottom:8px; border-radius:16px;
         background: {_w_theme['texture']}, {_w_theme['bg']};
-        border:1px solid {_w_theme['glow']};
+        border:1px solid {_mod_accent};
         box-shadow:0 12px 32px rgba(0,0,0,0.34), inset 0 1px 0 rgba(255,255,255,0.08);
     ">
       <div style="position:relative; z-index:1; display:flex; align-items:center; gap:14px; min-width:250px;">
         <div style="
             width:48px; height:48px; border-radius:14px; flex-shrink:0;
             display:flex; align-items:center; justify-content:center;
-            background:rgba(18,38,61,0.75);
-            border:1px solid {_w_theme['accent']};
+            background:rgba(18,38,61,0.78);
+            border:1px solid {_mod_accent};
             box-shadow:0 0 16px {_w_theme['glow']};
         ">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="{_w_theme['accent']}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="{_mod_accent}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="M20 12h2"/><path d="m19.07 4.93-1.41 1.41"/>
             <path d="M15.947 12.65a4 4 0 0 0-5.925-4.128"/>
             <path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z" stroke="#14B8A6"/>
@@ -331,7 +214,7 @@ st.html(
           <div style="color:#F8FAFC; font-family:'Poppins','Inter',sans-serif; font-size:clamp(1.25rem,2.1vw,1.65rem); font-weight:800; line-height:1.15; letter-spacing:-0.02em;">
             Nagpur Climate 360
           </div>
-          <div style="color:#00D4FF; font-size:clamp(0.78rem,1.05vw,0.92rem); font-weight:600; margin-top:2px;">
+          <div style="color:{_mod_accent}; font-size:clamp(0.78rem,1.05vw,0.92rem); font-weight:600; margin-top:2px;">
             Integrated Weather, Environment &amp; Public Health Intelligence Portal
           </div>
           <div style="color:#94A3B8; font-size:0.75rem; font-weight:500; margin-top:2px;">
@@ -352,15 +235,15 @@ st.html(
           </span>
           <span style="
               display:inline-block; padding:4px 10px; border-radius:999px; font-size:0.72rem; font-weight:600;
-              color:#F8FAFC; background:rgba(0,212,255,0.16); border:1px solid rgba(0,212,255,0.38);
+              color:#F8FAFC; background:rgba(18,38,61,0.85); border:1px solid {_mod_accent};
           ">
             {_w_theme['label']}
           </span>
           <span style="
               display:inline-block; padding:4px 10px; border-radius:999px; font-size:0.72rem; font-weight:600;
-              color:#5EEAD4; background:rgba(20,184,166,0.15); border:1px solid rgba(20,184,166,0.35);
+              color:#F8FAFC; background:rgba(20,184,166,0.18); border:1px solid rgba(20,184,166,0.40);
           ">
-            {page.title}
+            {page.title} · {_mod_theme['tagline_badge']}
           </span>
         </div>
         <div style="color:#94A3B8; font-size:0.73rem; font-weight:500;">
