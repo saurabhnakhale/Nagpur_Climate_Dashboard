@@ -657,6 +657,7 @@ def render_live_status_strip():
 
     elapsed = max(0, int(time.time() - last_epoch))
     fresh_str = f"{elapsed}s ago" if elapsed < 60 else f"{elapsed // 60}m {elapsed % 60}s ago"
+    last_ts_str = datetime.fromtimestamp(last_epoch, IST).strftime("%d %b %Y, %I:%M %p IST")
 
     if interval_sec > 0 and elapsed >= interval_sec:
         st.cache_data.clear()
@@ -672,7 +673,7 @@ def render_live_status_strip():
             st.caption(f":material/location_on: **{zone}** · {ward}")
             st.caption(f":material/date_range: Window: **{tr_cfg['label']}**")
             st.caption(":material/database: OpenWeather · Open-Meteo · IMD · CPCB")
-            st.caption(f":material/schedule: Updated {fresh_str}")
+            st.caption(f":material/schedule: Last updated: **{last_ts_str}** ({fresh_str})")
 
             if interval_sec > 0:
                 remaining = max(0, interval_sec - elapsed)

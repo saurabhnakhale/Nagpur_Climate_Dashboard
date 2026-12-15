@@ -9,7 +9,7 @@ from climate_core import (
 )
 
 st.set_page_config(
-    page_title="Nagpur Climate Intelligence",
+    page_title="Nagpur Weather Live 24/7 – AQI & Climate Dashboard",
     page_icon=":material/partly_cloudy_day:",
     layout="wide",
     initial_sidebar_state="expanded",
@@ -156,8 +156,52 @@ with st.sidebar:
     ) or "5m"
     st.session_state["auto_refresh_sec"] = refresh_map[choice]
 
-# ── Compact header + live status / freshness / countdown fragment ─────────────
-st.title(page.title, icon=page.icon)
+# ── Compact branded header + live status / freshness / countdown fragment ──────
+st.html(
+    f"""
+    <div style="
+        display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;
+        padding:12px 18px; margin-bottom:8px; border-radius:14px;
+        background:linear-gradient(115deg,#071324 0%,#0c1f38 58%,#102a49 100%);
+        border:1px solid rgba(45,212,191,0.28);
+        box-shadow:0 8px 24px rgba(0,0,0,0.25);
+    ">
+      <div style="display:flex; align-items:center; gap:13px; min-width:240px;">
+        <div style="
+            width:44px; height:44px; border-radius:12px; flex-shrink:0;
+            display:flex; align-items:center; justify-content:center;
+            background:linear-gradient(135deg,rgba(45,212,191,0.18),rgba(59,130,246,0.22));
+            border:1px solid rgba(45,212,191,0.40);
+        ">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="M20 12h2"/><path d="m19.07 4.93-1.41 1.41"/>
+            <path d="M15.947 12.65a4 4 0 0 0-5.925-4.128"/>
+            <path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z" stroke="#60a5fa"/>
+          </svg>
+        </div>
+        <div>
+          <div style="color:#ffffff; font-size:clamp(1.25rem,2vw,1.6rem); font-weight:800; line-height:1.15; letter-spacing:-0.02em;">
+            Nagpur Climate 360
+          </div>
+          <div style="color:#2dd4bf; font-size:clamp(0.78rem,1.05vw,0.92rem); font-weight:600; margin-top:2px;">
+            Integrated Weather, Environment &amp; Public Health Intelligence Portal
+          </div>
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; align-items:flex-end; gap:4px;">
+        <span style="
+            display:inline-block; padding:4px 11px; border-radius:999px; font-size:0.74rem; font-weight:600;
+            color:#e2f1ff; background:rgba(59,130,246,0.16); border:1px solid rgba(96,165,250,0.32);
+        ">
+          Active Module: {page.title}
+        </span>
+        <span style="color:#94a3b8; font-size:0.76rem; font-weight:500; letter-spacing:0.01em;">
+          Real-Time Data. Smarter Decisions. Safer Nagpur.
+        </span>
+      </div>
+    </div>
+    """
+)
 
 run_every = 1 if st.session_state["auto_refresh_sec"] > 0 else None
 
