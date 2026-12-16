@@ -82,75 +82,14 @@ alert_count = len(active_alerts)
 alert_col = "red" if alert_count >= 3 else ("orange" if alert_count == 2 else ("yellow" if alert_count == 1 else "green"))
 alert_desc = ", ".join(active_alerts) if active_alerts else "All clear"
 
-with st.container(horizontal=True, vertical_alignment="center"):
-    st.markdown(f"**Nagpur Climate Command Center** · Integrated environmental and public health surveillance for **{ward}** ({zone})")
-    st.badge("Live telemetry", icon=":material/sensors:", color="green")
-
-with st.grid(3, min_column_width=230, gap="small"):
-    st.metric(
-        "Temperature",
-        f"{temp:.1f} °C",
-        delta=f"{temp - feels:+.1f} °C vs apparent",
-        delta_color=heat_meta["delta_color"],
-        icon=":material/thermostat:",
-        chart_data=temp_trend,
-        chart_type="line",
-        border=True,
-        height="stretch",
-    )
-    st.metric(
-        "Air Quality Index",
-        f"{aqi_val if cpcb['aqi'] is not None else 'N/A'}",
-        delta=f"{cpcb['category']} · {cpcb['primary_pollutant']}",
-        delta_color=cpcb["delta_color"],
-        icon=":material/air:",
-        chart_data=[max(10, aqi_val - 14), max(10, aqi_val - 6), max(10, aqi_val - 18), max(10, aqi_val - 4), aqi_val],
-        chart_type="line",
-        border=True,
-        height="stretch",
-    )
-    st.metric(
-        "Heat Risk",
-        heat_level,
-        delta=f"Index {heat_score}/100 · IMD",
-        delta_color=heat_col,
-        icon=":material/local_fire_department:",
-        chart_data=[heat_score, max(10, heat_score - 5), min(100, heat_score + 4), heat_score],
-        chart_type="bar",
-        border=True,
-        height="stretch",
-    )
-    st.metric(
-        "Flood Risk",
-        flood_level,
-        delta=f"Drainage: {loc['drainage_risk']}",
-        delta_color=flood_col,
-        icon=":material/flood:",
-        chart_data=rain_trend,
-        chart_type="bar",
-        border=True,
-        height="stretch",
-    )
-    st.metric(
-        "Vector-Borne Disease Risk",
-        vector_level,
-        delta=f"Suitability {vector_score}/100",
-        delta_color=vector_col,
-        icon=":material/coronavirus:",
-        chart_data=[max(5, vector_score - 8), max(5, vector_score - 3), vector_score],
-        chart_type="area",
-        border=True,
-        height="stretch",
-    )
-    st.metric(
-        "Active Weather Alerts",
-        f"{alert_count:02d}",
-        delta=alert_desc,
-        delta_color=alert_col,
-        icon=":material/notifications_active:",
-        border=True,
-        height="stretch",
-    )
+# ── Compact 1-Row Small KPI Strip (16:9 Single-Screen Fit) ────────────────────
+with st.grid(6, min_column_width=130, gap="small"):
+    st.metric("Temperature", f"{temp:.1f}°C", delta=f"Feels {feels:.1f}°C", delta_color=heat_meta["delta_color"], icon=":material/thermostat:", border=True, height="stretch")
+    st.metric("CPCB AQI", f"{aqi_val if cpcb['aqi'] is not None else 'N/A'}", delta=f"{cpcb['category']}", delta_color=cpcb["delta_color"], icon=":material/air:", border=True, height="stretch")
+    st.metric("Heat Risk", heat_level, delta=f"{heat_score}/100 · IMD", delta_color=heat_col, icon=":material/local_fire_department:", border=True, height="stretch")
+    st.metric("Flood Risk", flood_level, delta=f"Drain: {loc['drainage_risk']}", delta_color=flood_col, icon=":material/flood:", border=True, height="stretch")
+    st.metric("Vector Risk", vector_level, delta=f"{vector_score}/100", delta_color=vector_col, icon=":material/coronavirus:", border=True, height="stretch")
+    st.metric("Alerts", f"{alert_count:02d}", delta=alert_desc[:18], delta_color=alert_col, icon=":material/notifications_active:", border=True, height="stretch")
 
 
 def _bar_color(score: int) -> str:
@@ -169,50 +108,76 @@ risk_items = [
     ("Heat stress", heat_score),
 ]
 
-with st.container(border=True):
-    with st.container(horizontal=True, vertical_alignment="center"):
-        st.subheader("Integrated risk assessment", anchor=False)
-        st.caption("Live composite scores (0–100)")
+# ── 16:9 Side-by-Side Visuals (Risk Assessment + 24h Outlook) ─────────────────
+col_risk, col_trend = st.columns([1.1, 1.35], gap="small")
 
-    categories = [name for name, _ in risk_items]
-    bar_data = [
-        {"value": score, "itemStyle": {"color": _bar_color(score), "borderRadius": 6}}
-        for _, score in risk_items
-    ]
-
-    st.echarts_chart(
-        {
-            "tooltip": {"trigger": "axis", "axisPointer": {"type": "none"}, "formatter": "{b}: {c}/100"},
-            "grid": {"left": 155, "right": 64, "top": 8, "bottom": 8},
-            "xAxis": {"type": "value", "min": 0, "max": 100, "show": False},
-            "yAxis": {
-                "type": "category",
-                "data": categories,
-                "axisLine": {"show": False},
-                "axisTick": {"show": False},
-                "axisLabel": {"color": "#e2edf8", "fontSize": 13, "fontWeight": 500},
+with col_risk:
+    with st.container(border=True, height="stretch"):
+        st.subheader("Integrated risk assessment (0–100)", anchor=False)
+        categories = [name for name, _ in risk_items]
+        bar_data = [
+            {"value": score, "itemStyle": {"color": _bar_color(score), "borderRadius": 6}}
+            for _, score in risk_items
+        ]
+        st.echarts_chart(
+            {
+                "tooltip": {"trigger": "axis", "axisPointer": {"type": "none"}, "formatter": "{b}: {c}/100"},
+                "grid": {"left": 145, "right": 58, "top": 12, "bottom": 12},
+                "xAxis": {"type": "value", "min": 0, "max": 100, "show": False},
+                "yAxis": {
+                    "type": "category",
+                    "data": categories,
+                    "axisLine": {"show": False},
+                    "axisTick": {"show": False},
+                    "axisLabel": {"color": "#e2edf8", "fontSize": 12, "fontWeight": 500},
+                },
+                "series": [
+                    {
+                        "type": "bar",
+                        "data": bar_data,
+                        "barWidth": 13,
+                        "showBackground": True,
+                        "backgroundStyle": {"color": "rgba(148, 163, 184, 0.14)", "borderRadius": 6},
+                        "label": {
+                            "show": True,
+                            "position": "right",
+                            "formatter": "{c}/100",
+                            "color": "#cbd5e1",
+                            "fontSize": 11,
+                            "fontWeight": 600,
+                        },
+                    }
+                ],
             },
-            "series": [
+            height=335,
+            alt="Integrated risk assessment bars for heat stress, air pollution, urban flooding, vector-borne diseases, and water scarcity",
+        )
+
+with col_trend:
+    with st.container(border=True, height="stretch"):
+        st.subheader(f"24-hour climate outlook · {ward}", anchor=False)
+        view_24 = h_df.head(24) if not h_df.empty else h_df
+        if not view_24.empty:
+            st.echarts_chart(
                 {
-                    "type": "bar",
-                    "data": bar_data,
-                    "barWidth": 11,
-                    "showBackground": True,
-                    "backgroundStyle": {"color": "rgba(148, 163, 184, 0.14)", "borderRadius": 6},
-                    "label": {
-                        "show": True,
-                        "position": "right",
-                        "formatter": "{c}/100",
-                        "color": "#cbd5e1",
-                        "fontSize": 12,
-                        "fontWeight": 600,
-                    },
-                }
-            ],
-        },
-        height=215,
-        alt="Integrated risk assessment bars for heat stress, air pollution, urban flooding, vector-borne diseases, and water scarcity",
-    )
+                    "tooltip": {"trigger": "axis"},
+                    "legend": {"top": 0, "textStyle": {"color": "#cbd5e1", "fontSize": 10}},
+                    "grid": {"left": 38, "right": 38, "top": 32, "bottom": 26},
+                    "dataset": {"source": view_24[["TimeLabel", "Temperature (°C)", "Humidity (%)", "Rainfall (mm)"]]},
+                    "xAxis": {"type": "category", "axisLabel": {"color": "#94a3b8", "fontSize": 10}},
+                    "yAxis": [
+                        {"type": "value", "name": "°C / mm", "axisLabel": {"color": "#94a3b8", "fontSize": 10}},
+                        {"type": "value", "name": "RH %", "min": 0, "max": 100, "axisLabel": {"color": "#94a3b8", "fontSize": 10}},
+                    ],
+                    "series": [
+                        {"type": "line", "name": "Temp (°C)", "smooth": True, "showSymbol": False, "encode": {"x": "TimeLabel", "y": "Temperature (°C)"}, "itemStyle": {"color": "#00D4FF"}},
+                        {"type": "line", "name": "Humidity (%)", "yAxisIndex": 1, "smooth": True, "showSymbol": False, "lineStyle": {"type": "dashed"}, "encode": {"x": "TimeLabel", "y": "Humidity (%)"}, "itemStyle": {"color": "#14B8A6"}},
+                        {"type": "bar", "name": "Rain (mm)", "encode": {"x": "TimeLabel", "y": "Rainfall (mm)"}, "itemStyle": {"color": "#3B82F6"}},
+                    ],
+                },
+                height=335,
+                alt="24-hour temperature, humidity, and rainfall outlook",
+            )
 
 with st.container(horizontal=True, gap="small"):
     st.page_link("app_pages/live_weather.py", label="Live Weather", icon=":material/partly_cloudy_day:", width="stretch")
