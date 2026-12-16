@@ -179,6 +179,21 @@ with col_trend:
                 alt="24-hour temperature, humidity, and rainfall outlook",
             )
 
+# ── Public Health & Early Warning Advisory Summary ────────────────────────────
+adv_items = []
+if heat_score >= 50:
+    adv_items.append(f"Heat Advisory ({temp:.1f}°C): Hydrate & avoid midday sun (12–4 PM).")
+if aqi_val > 100:
+    adv_items.append(f"Air Quality ({aqi_val} {cpcb['category']}): Sensitive groups limit outdoor exertion.")
+if flood_score >= 45:
+    adv_items.append(f"Drainage Watch ({loc['drainage_risk']}): Avoid low-lying underpasses.")
+if vector_score >= 40:
+    adv_items.append(f"Vector Control ({vector_score}/100): Eliminate stagnant water containers.")
+if not adv_items:
+    adv_items.append("All screening indicators within normal range. Continue routine NMC monitoring.")
+
+st.info(" **Public Health Advisory:** " + " · ".join(adv_items) + " *(Screening guidance; check official IMD/CPCB/NMC bulletins.)*", icon=":material/health_and_safety:")
+
 with st.container(horizontal=True, gap="small"):
     st.page_link("app_pages/live_weather.py", label="Live Weather", icon=":material/partly_cloudy_day:", width="stretch")
     st.page_link("app_pages/heat_impact.py", label="Heat Impact", icon=":material/thermostat:", width="stretch")

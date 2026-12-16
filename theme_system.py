@@ -80,6 +80,33 @@ MODULE_THEMES: dict[str, dict[str, Any]] = {
         "card_bg": "rgba(10, 28, 42, 0.72)",
         "tagline_badge": "Multi-Scale Synoptic",
     },
+    "Early Warning & Advisories": {
+        "accent": "#FB7185",
+        "secondary": "#E11D48",
+        "bg_file": "heatwave.webp",
+        "fallback_grad": "linear-gradient(155deg, #1B0B14 0%, #341122 55%, #0E0810 100%)",
+        "overlay": "rgba(18, 8, 14, 0.46)",
+        "card_bg": "rgba(34, 14, 24, 0.76)",
+        "tagline_badge": "Early Warning System",
+    },
+    "Historical Climate Analytics": {
+        "accent": "#60A5FA",
+        "secondary": "#2563EB",
+        "bg_file": "weather.webp",
+        "fallback_grad": "linear-gradient(155deg, #071326 0%, #102848 55%, #060D1B 100%)",
+        "overlay": "rgba(6, 14, 30, 0.44)",
+        "card_bg": "rgba(12, 26, 48, 0.74)",
+        "tagline_badge": "Archive & Seasonality",
+    },
+    "Reports & Data Centre": {
+        "accent": "#38BDF8",
+        "secondary": "#14B8A6",
+        "bg_file": "gis_map.webp",
+        "fallback_grad": "linear-gradient(155deg, #060D1B 0%, #0B1E35 55%, #060D1B 100%)",
+        "overlay": "rgba(6, 13, 27, 0.46)",
+        "card_bg": "rgba(12, 26, 46, 0.76)",
+        "tagline_badge": "Reports & Reliability",
+    },
 }
 
 

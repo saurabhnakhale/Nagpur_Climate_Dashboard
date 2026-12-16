@@ -7,6 +7,7 @@ from climate_core import (
     parse_hourly_df,
     render_echarts_gauge,
 )
+from gis_engine import fetch_vbd_high_risk
 
 zone, ward, loc, current_w, forecast_w, _, om_w, _ = load_active_location_feeds()
 
@@ -120,15 +121,31 @@ with col_epi:
 
 with col_gauge:
     with st.container(border=True, height="stretch"):
-        st.subheader("Vector suitability gauge", anchor=False)
-        render_echarts_gauge(
-            title="Suitability Index",
-            value=esi_score,
-            min_val=0,
-            max_val=100,
-            unit="pts",
-            segments=[(0.40, "#10b981"), (0.70, "#f59e0b"), (1.0, "#ef4444")],
-            alt="Environmental suitability index gauge for vector-borne disease",
-            height=240,
-        )
-        st.caption("Composite weighting: 40% temperature suitability, 40% relative humidity, 20% 5-day precipitation.")
+        tab_vg, tab_vz = st.tabs(["Suitability Gauge", "Zone-Wise VBD Hotspots"])
+        with tab_vg:
+            render_echarts_gauge(
+                title="Suitability Index",
+                value=esi_score,
+                min_val=0,
+                max_val=100,
+                unit="pts",
+                segments=[(0.40, "#10b981"), (0.70, "#f59e0b"), (1.0, "#ef4444")],
+                alt="Environmental suitability index gauge for vector-borne disease",
+                height=230,
+            )
+            st.caption("Composite weighting: 40% temperature suitability, 40% relative humidity, 20% 5-day precipitation.")
+        with tab_vz:
+            vbd_df = fetch_vbd_high_risk()
+            if not vbd_df.empty:
+                v_view = vbd_df if zone == "All Nagpur (City Core)" else vbd_df[vbd_df["NAME OF ZONE"].str.contains(zone.split(" - ")[-1][:5], case=False, na=False)]
+                if v_view.empty:
+                    v_view = vbd_df
+                st.dataframe(
+                    v_view[["PRABHAG", "NAME OF ZONE", "vbd_risk_level", "dengue_areas", "chikungunya_areas"]],
+                    hide_index=True,
+                    height=265,
+                    width="stretch",
+                    alt="Zone-wise NMC Dengue and Chikungunya high-risk areas",
+                )
+            else:
+                st.info("NMC VBD surveillance sheet unavailable.")

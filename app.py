@@ -51,17 +51,19 @@ if "last_fetch_epoch" not in st.session_state:
 if "feed_live" not in st.session_state:
     st.session_state["feed_live"] = True
 
-# ── Professional navigation menu with Material icons ──────────────────────────
+# ── Organized Sidebar Navigation (Logical Categories) ─────────────────────────
 page = st.navigation(
     {
-        "Nagpur Urban Modules": [
+        "Command & Overview": [
             st.Page(
                 "app_pages/executive_overview.py",
                 title="Executive Climate Overview",
                 icon=":material/dashboard:",
                 default=True,
-                help="Command center summary across temperature, AQI, heat, flood, vector risk, and integrated scores.",
+                help="Command center summary across temperature, AQI, heat, flood, vector risk, and advisories.",
             ),
+        ],
+        "Monitoring & Hazards": [
             st.Page(
                 "app_pages/live_weather.py",
                 title="Live Weather Monitoring",
@@ -84,27 +86,47 @@ page = st.navigation(
                 "app_pages/vector_disease.py",
                 title="Vector-Borne Disease Risk",
                 icon=":material/coronavirus:",
-                help="Environmental suitability index and Dengue/Malaria surveillance.",
+                help="Environmental suitability index and zone-wise Dengue/Malaria/Chikungunya surveillance.",
             ),
             st.Page(
                 "app_pages/air_quality.py",
                 title="Air Quality Monitoring",
                 icon=":material/air:",
-                help="Official CPCB NAQI (0–500), PM2.5, PM10, and gaseous pollutants.",
+                help="Official CPCB NAQI (0–500), PM2.5, PM10, gaseous pollutants, and station comparison.",
             ),
+        ],
+        "GIS & Regional Intelligence": [
             st.Page(
                 "app_pages/climate_risk_map.py",
                 title="Climate Risk Map",
                 icon=":material/map:",
-                help="Zone-wise risk map and live weather radar & satellite tracking.",
+                help="Interactive Folium GIS map with 38 Prabhags, 149 health facilities, VBD hotspots & radar.",
             ),
-        ],
-        "Regional & National": [
             st.Page(
                 "app_pages/multi_scale.py",
                 title="Maharashtra & All-India",
                 icon=":material/public:",
                 help="Synoptic climate benchmarking across Maharashtra and India metros.",
+            ),
+        ],
+        "Warning, History & Reports": [
+            st.Page(
+                "app_pages/early_warning.py",
+                title="Early Warning & Advisories",
+                icon=":material/notifications_active:",
+                help="Centralized hazard alerts, official government references, and preventive health advisories.",
+            ),
+            st.Page(
+                "app_pages/historical_analytics.py",
+                title="Historical Climate Analytics",
+                icon=":material/history:",
+                help="Year, season & month climate archive trends and seasonal climate risk calendar.",
+            ),
+            st.Page(
+                "app_pages/reports_centre.py",
+                title="Reports & Data Centre",
+                icon=":material/summarize:",
+                help="Daily/Weekly/Monthly reports, PDF/Excel/CSV exports, and live API reliability status.",
             ),
         ],
     },

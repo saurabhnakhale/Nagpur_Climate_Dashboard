@@ -4,8 +4,11 @@ import pandas as pd
 from climate_core import (
     load_active_location_feeds,
     compute_indian_cpcb_aqi,
+    fetch_air_with_ts,
+    get_key,
     render_echarts_gauge,
 )
+from gis_engine import fetch_sheet_aqi_stations
 
 zone, ward, loc, _, _, air_w, _, _ = load_active_location_feeds()
 air_comp = air_w.get("list", [{}])[0].get("components", {}) if air_w else {}
@@ -62,17 +65,37 @@ with col_bar:
 
 with col_gauge:
     with st.container(border=True, height="stretch"):
-        st.subheader("CPCB NAQI gauge & sub-indices", anchor=False)
-        render_echarts_gauge(
-            title="Indian NAQI",
-            value=aqi_val,
-            min_val=0,
-            max_val=500,
-            unit="AQI",
-            segments=[(0.10, "#10b981"), (0.20, "#84cc16"), (0.40, "#f59e0b"), (0.60, "#f97316"), (0.80, "#ef4444"), (1.0, "#991b1b")],
-            alt="CPCB National Air Quality Index gauge from 0 to 500",
-            height=215,
-        )
-        if cpcb["sub_indices"]:
-            sub_df = pd.DataFrame([{"Pollutant": k, "Sub-Index": round(v, 1)} for k, v in cpcb["sub_indices"].items()])
-            st.dataframe(sub_df, hide_index=True, height=180, width="stretch", alt="CPCB pollutant sub-index breakdown")
+        tab_g, tab_st = st.tabs(["CPCB NAQI Gauge", "Station-Wise AQI (8)"])
+        with tab_g:
+            render_echarts_gauge(
+                title="Indian NAQI",
+                value=aqi_val,
+                min_val=0,
+                max_val=500,
+                unit="AQI",
+                segments=[(0.10, "#10b981"), (0.20, "#84cc16"), (0.40, "#f59e0b"), (0.60, "#f97316"), (0.80, "#ef4444"), (1.0, "#991b1b")],
+                alt="CPCB National Air Quality Index gauge from 0 to 500",
+                height=205,
+            )
+            if cpcb["sub_indices"]:
+                sub_df = pd.DataFrame([{"Pollutant": k, "Sub-Index": round(v, 1)} for k, v in cpcb["sub_indices"].items()])
+                st.dataframe(sub_df, hide_index=True, height=160, width="stretch", alt="CPCB pollutant sub-index breakdown")
+        with tab_st:
+            stations_df = fetch_sheet_aqi_stations()
+            if not stations_df.empty:
+                api_key = get_key()
+                st_rows = []
+                for _, sr in stations_df.iterrows():
+                    sa, _ = fetch_air_with_ts(float(sr["lat"]), float(sr["lon"]), api_key)
+                    sc = sa.get("list", [{}])[0].get("components", {}) if sa else {}
+                    scpcb = compute_indian_cpcb_aqi(sc)
+                    st_rows.append({
+                        "Station": sr["station_name"],
+                        "CPCB AQI": scpcb["aqi"] if scpcb["aqi"] is not None else 0,
+                        "Category": scpcb["category"],
+                        "PM2.5": round(float(sc.get("pm2_5", 0) or 0), 1),
+                        "PM10": round(float(sc.get("pm10", 0) or 0), 1),
+                    })
+                st.dataframe(pd.DataFrame(st_rows), hide_index=True, height=375, width="stretch", alt="Station-wise Nagpur CPCB AQI comparison")
+            else:
+                st.info("Station directory unavailable.")
