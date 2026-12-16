@@ -11,37 +11,37 @@ MODULE_THEMES: dict[str, dict[str, Any]] = {
     "Executive Climate Overview": {
         "accent": "#00D4FF",
         "secondary": "#14B8A6",
-        "bg_file": "executive_overview.webp",
+        "bg_file": "weather.webp",
         "fallback_grad": "linear-gradient(155deg, #060D1B 0%, #0B1E35 55%, #060D1B 100%)",
-        "overlay": "rgba(6, 13, 27, 0.56)",
-        "card_bg": "rgba(18, 38, 61, 0.84)",
+        "overlay": "rgba(6, 13, 27, 0.42)",
+        "card_bg": "rgba(12, 26, 46, 0.72)",
         "tagline_badge": "Command Centre",
     },
     "Live Weather Monitoring": {
         "accent": "#38BDF8",
         "secondary": "#0EA5E9",
-        "bg_file": "weather_sunny.webp",
+        "bg_file": "weather.webp",
         "fallback_grad": "linear-gradient(155deg, #061326 0%, #0E345C 55%, #07142A 100%)",
-        "overlay": "rgba(6, 15, 32, 0.52)",
-        "card_bg": "rgba(14, 34, 62, 0.84)",
+        "overlay": "rgba(6, 15, 32, 0.38)",
+        "card_bg": "rgba(11, 28, 52, 0.72)",
         "tagline_badge": "Atmospheric Telemetry",
     },
     "Heat Impact Analysis": {
         "accent": "#F59E0B",
         "secondary": "#EA580C",
-        "bg_file": "heat_impact.webp",
+        "bg_file": "heatwave.webp",
         "fallback_grad": "linear-gradient(155deg, #160C0A 0%, #30180C 55%, #100A0E 100%)",
-        "overlay": "rgba(18, 10, 8, 0.56)",
-        "card_bg": "rgba(38, 22, 14, 0.84)",
+        "overlay": "rgba(18, 10, 8, 0.42)",
+        "card_bg": "rgba(32, 18, 12, 0.72)",
         "tagline_badge": "Thermal & UHI Stress",
     },
     "Rainfall & Flood Impact": {
         "accent": "#06B6D4",
         "secondary": "#0284C7",
-        "bg_file": "rainfall_flood.webp",
+        "bg_file": "rainfall.webp",
         "fallback_grad": "linear-gradient(155deg, #051020 0%, #082A44 55%, #050E1C 100%)",
-        "overlay": "rgba(5, 14, 28, 0.54)",
-        "card_bg": "rgba(10, 32, 54, 0.84)",
+        "overlay": "rgba(5, 14, 28, 0.40)",
+        "card_bg": "rgba(9, 26, 46, 0.72)",
         "tagline_badge": "Monsoon & Hydrology",
     },
     "Vector-Borne Disease Risk": {
@@ -49,8 +49,8 @@ MODULE_THEMES: dict[str, dict[str, Any]] = {
         "secondary": "#10B981",
         "bg_file": "vector_disease.webp",
         "fallback_grad": "linear-gradient(155deg, #051612 0%, #092C22 55%, #051012 100%)",
-        "overlay": "rgba(5, 18, 14, 0.56)",
-        "card_bg": "rgba(10, 34, 28, 0.84)",
+        "overlay": "rgba(5, 18, 14, 0.42)",
+        "card_bg": "rgba(9, 28, 22, 0.72)",
         "tagline_badge": "Epidemiology & VBD",
     },
     "Air Quality Monitoring": {
@@ -58,26 +58,26 @@ MODULE_THEMES: dict[str, dict[str, Any]] = {
         "secondary": "#6366F1",
         "bg_file": "air_quality.webp",
         "fallback_grad": "linear-gradient(155deg, #0D1220 0%, #1A243A 55%, #0B101C 100%)",
-        "overlay": "rgba(11, 16, 28, 0.56)",
-        "card_bg": "rgba(22, 30, 48, 0.85)",
+        "overlay": "rgba(11, 16, 28, 0.40)",
+        "card_bg": "rgba(18, 26, 44, 0.74)",
         "tagline_badge": "CPCB NAQI & Particulates",
     },
     "Climate Risk Map": {
         "accent": "#818CF8",
         "secondary": "#6366F1",
-        "bg_file": "climate_risk_map.webp",
+        "bg_file": "gis_map.webp",
         "fallback_grad": "linear-gradient(155deg, #0A0C22 0%, #181840 55%, #080A1C 100%)",
-        "overlay": "rgba(8, 10, 28, 0.56)",
-        "card_bg": "rgba(18, 22, 52, 0.85)",
+        "overlay": "rgba(8, 10, 28, 0.42)",
+        "card_bg": "rgba(14, 18, 44, 0.74)",
         "tagline_badge": "GIS Spatial Intelligence",
     },
     "Maharashtra & All-India": {
         "accent": "#2DD4BF",
         "secondary": "#0D9488",
-        "bg_file": "multi_scale.webp",
+        "bg_file": "india_maharashtra.webp",
         "fallback_grad": "linear-gradient(155deg, #06121C 0%, #0A2838 55%, #060E18 100%)",
-        "overlay": "rgba(6, 16, 26, 0.55)",
-        "card_bg": "rgba(12, 34, 48, 0.84)",
+        "overlay": "rgba(6, 16, 26, 0.40)",
+        "card_bg": "rgba(10, 28, 42, 0.72)",
         "tagline_badge": "Multi-Scale Synoptic",
     },
 }
@@ -88,21 +88,22 @@ def _hex_to_rgb(hex_str: str) -> str:
     return f"{int(h[0:2], 16)}, {int(h[2:4], 16)}, {int(h[4:6], 16)}"
 
 
-def _resolve_weather_bg_file(current_w: dict | None) -> str:
+def _weather_tint(current_w: dict | None, base_overlay: str) -> str:
+    """Return a subtle weather-responsive tint (35–48% total dark overlay) without hiding the photo."""
     if not current_w:
-        return "weather_sunny.webp"
+        return base_overlay
     w_info = (current_w.get("weather") or [{}])[0]
     w_main = str(w_info.get("main", "")).lower()
     icon = str(w_info.get("icon", "01d"))
     if "thunder" in w_main or w_info.get("id", 800) in range(200, 300):
-        return "weather_thunderstorm.webp"
+        return "rgba(18, 14, 46, 0.48)"
     if "rain" in w_main or "drizzle" in w_main:
-        return "weather_rainy.webp"
+        return "rgba(6, 20, 44, 0.46)"
     if icon.endswith("n"):
-        return "weather_night.webp"
-    if "cloud" in w_main or "mist" in w_main or "haze" in w_main or "fog" in w_main:
-        return "weather_cloudy.webp"
-    return "weather_sunny.webp"
+        return "rgba(4, 10, 26, 0.50)"
+    if "cloud" in w_main or "mist" in w_main or "haze" in w_main:
+        return "rgba(15, 25, 42, 0.44)"
+    return "rgba(6, 18, 38, 0.36)"
 
 
 @st.cache_data(ttl=86400, show_spinner=False)
@@ -117,10 +118,9 @@ def load_bg_base64(filename: str) -> str | None:
 
 
 def apply_module_theme(module_title: str, current_w: dict | None = None) -> dict[str, Any]:
-    """Apply module-specific WebP background, dark overlay, and adaptive accent styling."""
+    """Apply module-specific photographic WebP background, moderate overlay (35-50%), and adaptive accent."""
     cfg = dict(MODULE_THEMES.get(module_title, MODULE_THEMES["Executive Climate Overview"]))
-    if module_title == "Live Weather Monitoring":
-        cfg["bg_file"] = _resolve_weather_bg_file(current_w)
+    overlay = _weather_tint(current_w, cfg["overlay"]) if module_title == "Live Weather Monitoring" else cfg["overlay"]
 
     accent = cfg["accent"]
     accent_rgb = _hex_to_rgb(accent)
@@ -128,8 +128,8 @@ def apply_module_theme(module_title: str, current_w: dict | None = None) -> dict
 
     if bg_data_uri:
         bg_css = (
-            f"linear-gradient(180deg, {cfg['overlay']}, rgba(6, 13, 27, 0.78)), "
-            f"url('{bg_data_uri}') center / cover no-repeat fixed"
+            f"linear-gradient(180deg, {overlay} 0%, rgba(6, 13, 27, 0.48) 100%), "
+            f"url('{bg_data_uri}')"
         )
     else:
         bg_css = cfg["fallback_grad"]
@@ -143,22 +143,31 @@ def apply_module_theme(module_title: str, current_w: dict | None = None) -> dict
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
           }}
 
+          /* Full Main-Content Photographic Background */
           [data-testid="stAppViewContainer"] {{
-            background: {bg_css} !important;
+            background-image: {bg_css} !important;
+            background-size: cover !important;
+            background-position: center center !important;
+            background-repeat: no-repeat !important;
+            background-attachment: fixed !important;
             color: #F8FAFC !important;
-            transition: background 0.35s ease;
+          }}
+
+          /* Keep inner main wrapper transparent so photo shines through */
+          [data-testid="stMain"], [data-testid="stAppViewBlockContainer"] {{
+            background: transparent !important;
           }}
 
           [data-testid="stHeader"] {{
-            background: rgba(6, 13, 27, 0.78) !important;
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid rgba({accent_rgb}, 0.22);
+            background: rgba(6, 13, 27, 0.68) !important;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba({accent_rgb}, 0.25);
           }}
 
-          /* Consistent Dark Sidebar with Module Accent Highlight */
+          /* Consistent Dark Navy Sidebar with Module Accent Highlight */
           [data-testid="stSidebar"] {{
-            background: linear-gradient(180deg, #081426 0%, #060D1B 100%) !important;
-            border-right: 1px solid rgba({accent_rgb}, 0.20) !important;
+            background: linear-gradient(180deg, rgba(8, 20, 38, 0.96) 0%, rgba(6, 13, 27, 0.98) 100%) !important;
+            border-right: 1px solid rgba({accent_rgb}, 0.22) !important;
           }}
           [data-testid="stSidebarNavLink"] {{
             border-radius: 10px !important;
@@ -167,33 +176,33 @@ def apply_module_theme(module_title: str, current_w: dict | None = None) -> dict
             transition: background 0.18s ease, border-color 0.18s ease !important;
           }}
           [data-testid="stSidebarNavLink"]:hover {{
-            background: rgba({accent_rgb}, 0.12) !important;
-            border-color: rgba({accent_rgb}, 0.28) !important;
+            background: rgba({accent_rgb}, 0.14) !important;
+            border-color: rgba({accent_rgb}, 0.30) !important;
           }}
           [data-testid="stSidebarNavLink"][aria-current="page"] {{
-            background: linear-gradient(90deg, rgba({accent_rgb}, 0.24), rgba({accent_rgb}, 0.08)) !important;
-            border: 1px solid rgba({accent_rgb}, 0.55) !important;
-            box-shadow: 0 0 14px rgba({accent_rgb}, 0.18);
+            background: linear-gradient(90deg, rgba({accent_rgb}, 0.26), rgba({accent_rgb}, 0.10)) !important;
+            border: 1px solid rgba({accent_rgb}, 0.60) !important;
+            box-shadow: 0 0 14px rgba({accent_rgb}, 0.20);
           }}
 
-          /* Glassmorphism KPI Cards */
+          /* Semi-Transparent Glassmorphism KPI Cards */
           [data-testid="stMetric"] {{
-            background: linear-gradient(145deg, {cfg['card_bg']}, rgba(6, 13, 27, 0.84)) !important;
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border: 1px solid rgba({accent_rgb}, 0.24) !important;
+            background: linear-gradient(145deg, {cfg['card_bg']}, rgba(6, 13, 27, 0.68)) !important;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba({accent_rgb}, 0.28) !important;
             border-radius: 14px !important;
             padding: 12px 14px !important;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
             transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease !important;
           }}
           [data-testid="stMetric"]:hover {{
             transform: translateY(-2px);
-            border-color: rgba({accent_rgb}, 0.58) !important;
-            box-shadow: 0 12px 28px rgba({accent_rgb}, 0.16) !important;
+            border-color: rgba({accent_rgb}, 0.65) !important;
+            box-shadow: 0 12px 28px rgba({accent_rgb}, 0.18) !important;
           }}
           [data-testid="stMetricLabel"] {{
-            color: #94A3B8 !important;
+            color: #CBD5E1 !important;
             font-weight: 600 !important;
             font-size: 0.76rem !important;
           }}
@@ -203,7 +212,7 @@ def apply_module_theme(module_title: str, current_w: dict | None = None) -> dict
             font-weight: 700 !important;
           }}
 
-          /* Section Headings & Bordered Containers */
+          /* Dark Translucent Chart & Table Containers */
           [data-testid="stSubheader"], h2, h3 {{
             color: #F8FAFC !important;
             border-left: 3px solid {accent};
@@ -211,26 +220,28 @@ def apply_module_theme(module_title: str, current_w: dict | None = None) -> dict
           }}
           [data-testid="stVerticalBlockBorderWrapper"] {{
             border-radius: 14px !important;
-            border-color: rgba({accent_rgb}, 0.20) !important;
-            background: rgba(6, 13, 27, 0.42);
-            backdrop-filter: blur(6px);
+            border-color: rgba({accent_rgb}, 0.24) !important;
+            background: rgba(6, 13, 27, 0.56) !important;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
           }}
 
           /* Tabs */
           .stTabs [data-baseweb="tab-list"] {{
             gap: 6px;
-            background: rgba(8, 20, 38, 0.72);
+            background: rgba(8, 20, 38, 0.74);
             padding: 4px;
             border-radius: 11px;
-            border: 1px solid rgba({accent_rgb}, 0.20);
+            border: 1px solid rgba({accent_rgb}, 0.22);
           }}
           .stTabs [data-baseweb="tab"] {{
             border-radius: 8px !important;
-            color: #94A3B8 !important;
+            color: #CBD5E1 !important;
             font-weight: 600 !important;
           }}
           .stTabs [aria-selected="true"] {{
-            background: linear-gradient(90deg, rgba({accent_rgb}, 0.28), rgba({accent_rgb}, 0.14)) !important;
+            background: linear-gradient(90deg, rgba({accent_rgb}, 0.30), rgba({accent_rgb}, 0.14)) !important;
             color: #F8FAFC !important;
           }}
 
