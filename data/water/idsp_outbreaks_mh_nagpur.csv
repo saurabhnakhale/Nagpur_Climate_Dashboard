@@ -1,0 +1,38 @@
+outbreak_id,year,week,state,district,disease,outbreak_cases,deaths,reporting_date,status,source_pdf,page_no
+MH/AMR/2025/15/643,2025,15,Maharashtra,Amravati,Acute Diarrheal Disease,11.0,0.0,07-04-2025,Under Surveillance,https://idsp.mohfw.gov.in/WriteReadData/l892s/73169914541749106418.pdf,9
+MH/MBS/2025/16/691,2025,16,Maharashtra,MumbaiSuburban,Acute Diarrheal Disease,17.0,0.0,15-04-2025,Under Control,https://idsp.mohfw.gov.in/WriteReadData/l892s/16111524191749201952.pdf,13
+MH/SAT/2025/20/856,2025,20,Maharashtra,South WestGaro Hills,Acute Diarrheal Disease,13.0,0.0,12-05-2025,Under Surveillance,https://idsp.mohfw.gov.in/WriteReadData/l892s/46878165591752552468.pdf,12
+MH/RAI/2025/21/903,2025,21,Maharashtra,Raigad,Hepatitis A,38.0,0.0,20-05-2025,Under Surveillance,https://idsp.mohfw.gov.in/WriteReadData/l892s/63892529841752814846.pdf,14
+MH/SAT/2026/2/47,2026,2,Maharashtra,Satara,Acute Diarrhoeal Disease,82.0,0.0,07-01-2026,Under Surveillance,https://idsp.mohfw.gov.in/WriteReadData/l892s/84687716011771571627.pdf,11
+MH/NAG/2026/2/46,2026,2,Maharashtra,Nagpur,Acute Diarrhoeal Disease,15.0,0.0,07-01-2026,Under Surveillance,https://idsp.mohfw.gov.in/WriteReadData/l892s/84687716011771571627.pdf,11
+MH/CHA/2026/3/70,2026,3,Maharashtra,Chandrapur,Acute Diarrhoeal Disease,,,19,12-01- 2026,https://idsp.mohfw.gov.in/WriteReadData/l892s/24052485791772688905.pdf,11
+MH/NAN/2026/3/71,2026,3,Maharashtra,Nanded,Acute Diarrhoeal Disease,,,17,14-01- 2026,https://idsp.mohfw.gov.in/WriteReadData/l892s/24052485791772688905.pdf,11
+MH/NAN/2026/6/191,2026,6,Maharashtra,Nanded,Hepatitis A,12.0,0.0,03-02-2026,Under Surveillance,https://idsp.mohfw.gov.in/WriteReadData/l892s/8630356681773634091.pdf,15
+MH/SAN/2026/8/276,2026,8,Maharashtra,Sangli,Acute Diarrhoeal Disease,63.0,0.0,20-02-2026,Under Surveillance,https://idsp.mohfw.gov.in/WriteReadData/l892s/18344585431774331453.pdf,17
+MH/NAG/2026/8/275,2026,8,Maharashtra,Nagpur,Hepatitis A,5.0,0.0,18-02-2026,Under Surveillance,https://idsp.mohfw.gov.in/WriteReadData/l892s/18344585431774331453.pdf,17
+MH/NAS/2026/10/393,2026,10,Maharashtra,Nashik,Hepatitis A,37.0,0.0,06-03-2026,Under Surveillance,https://idsp.mohfw.gov.in/WriteReadData/l892s/7390466771776672948.pdf,13
+MH/PUN/2026/12/469,2026,12,Maharashtra,Pune,Acute Diarrhoeal Disease,27.0,0.0,13-03-2026,Under Surveillance,https://idsp.mohfw.gov.in/WriteReadData/l892s/70309395281777439071.pdf,12
+MH/NAG/2026/15/602,2026,15,Maharashtra,Nagpur,Acute Diarrhoeal Disease,56.0,0.0,07-04-2026,Under Surveillance,https://idsp.mohfw.gov.in/WriteReadData/l892s/97194154481779188517.pdf,19
+MH/NAG/2026/20/801,2026,20,Maharashtra,Nagpur,Acute Diarrhoeal Disease,102.0,0.0,14-05-2026,Under Surveillance,https://idsp.mohfw.gov.in/WriteReadData/l892s/42361351321796629812.pdf,17
+MH/SIN/2026/20/802,2026,20,Maharashtra,Sindhudurg,Acute Diarrhoeal Disease,80.0,0.0,16-05-2026,Under Surveillance,https://idsp.mohfw.gov.in/WriteReadData/l892s/42361351321796629812.pdf,17
+MH/BUL/2026/21/843,2026,21,Maharashtra,Buldhana,Acute Gastroenteritis,67.0,0.0,15-05-2026,Under Surveillance,https://idsp.mohfw.gov.in/WriteReadData/l892s/55838474101796637883.pdf,13
+MH/SAT/2026/21/860,2026,21,Maharashtra,Satara,Hepatitis A,24.0,0.0,08-05-2026,,https://idsp.mohfw.gov.in/WriteReadData/l892s/55838474101796637883.pdf,22
+MH/AMR/2026/22/879,2026,22,Maharashtra,Amravati,Acute Gastroenter itis,72.0,0.0,22-05-2026,Under Surveillance,https://idsp.mohfw.gov.in/WriteReadData/l892s/32746161071796637912.pdf,10
+MH/KOL/2026/23/920,2026,23,Maharashtra,Kolhapur,Suspected Typhoid,111.0,0.0,02-06-2026,Under Surveillance,https://idsp.mohfw.gov.in/WriteReadData/l892s/6767061051796637974.pdf,11
+MH/KOL/2026/24/965,2026,24,Maharashtra,Kolhapur,Hepatitis A & E,23.0,0.0,10-06-2026,Under Surveillance,https://idsp.mohfw.gov.in/WriteReadData/l892s/88610460311796638006.pdf,19
+MH/PAR/2026/25/1003,2026,25,Maharashtra,Parbhani,Acute Diarrhoeal Disease,73.0,0.0,16-06-2026,Under Surveillance,https://idsp.mohfw.gov.in/WriteReadData/l892s/81245149011796638037.pdf,16
+MH/SAT/2026/26/1042,2026,26,Maharashtra,Satara,Acute Diarrhoeal Disease,106.0,0.0,25-06-2026,Under Surveillance,https://idsp.mohfw.gov.in/WriteReadData/l892s/13262212621796638106.pdf,15
+MH/NAS/2026/26/1039,2026,26,Maharashtra,Nashik,Acute Diarrhoeal Disease,48.0,0.0,21-06-2026,Under Surveillance,https://idsp.mohfw.gov.in/WriteReadData/l892s/13262212621796638106.pdf,13
+MH/THA/2026/26/1044,2026,26,Maharashtra,Thane,Acute Diarrhoeal Disease,30.0,0.0,21-06-2026,Under Surveillance,https://idsp.mohfw.gov.in/WriteReadData/l892s/13262212621796638106.pdf,15
+MH/RAI/2026/28/1141,2026,28,Maharashtra,Raigad,Hepatitis E,38.0,0.0,29-06-2026,,https://idsp.mohfw.gov.in/WriteReadData/l892s/41980220311796638175.pdf,18
+MH/NAG/2026/28/1128,2026,28,Maharashtra,Nagpur,Acute Diarrhoeal Disease,25.0,0.0,08-07-2026,Under Surveillance,https://idsp.mohfw.gov.in/WriteReadData/l892s/41980220311796638175.pdf,13
+MH/AMR/2026/28/1126,2026,28,Maharashtra,Amravati,Acute Gastroenteriti s,24.0,0.0,11-07-2026,Under Surveillance,https://idsp.mohfw.gov.in/WriteReadData/l892s/41980220311796638175.pdf,12
+MH/CHA/2026/31/1272,2026,31,Maharashtra,Chandrapur,Acute Diarrhoeal Disease,30.0,0.0,28-07-2026,Under Surveillance,https://idsp.mohfw.gov.in/WriteReadData/l892s/89602239121796639924.pdf,15
+MH/NAG/2026/31/1273,2026,31,Maharashtra,Nagpur,Acute Diarrhoeal Disease,21.0,0.0,01-08-2026,Under Surveillance,https://idsp.mohfw.gov.in/WriteReadData/l892s/89602239121796639924.pdf,15
+MH/BHA/2026/32/1324,2026,32,Maharashtra,Bhandara,Acute Diarrhoeal Disease,37.0,0.0,03-08-2026,Under Surveillance,https://idsp.mohfw.gov.in/WriteReadData/l892s/8178881601796639955.pdf,16
+MH/GON/2026/32/1325,2026,32,Maharashtra,Gondia,Acute Diarrhoeal Disease,33.0,0.0,07-08-2026,Under Surveillance,https://idsp.mohfw.gov.in/WriteReadData/l892s/8178881601796639955.pdf,17
+MH/MUM/2026/36/1472,2026,36,Maharashtra,MumbaiSuburban,Acute Gastroente ritis,16.0,0.0,28-08-2026,Under Surveillance,https://idsp.mohfw.gov.in/WriteReadData/l892s/72062735331796640075.pdf,15
+MH/AMR/2026/36/1467,2026,36,Maharashtra,Amravati,Hepatitis A,6.0,1.0,5/9/2026,Under Surveillance,https://idsp.mohfw.gov.in/WriteReadData/l892s/72062735331796640075.pdf,13
+MH/AHI/2026/38/1566,2026,38,Maharashtra,Ahilyanagar,Hepatitis A,11.0,0.0,19-09-2026,Under Surveillance,https://idsp.mohfw.gov.in/WriteReadData/l892s/91096853551796640137.pdf,15
+MH/SAT/2026/39/1611,2026,39,Maharashtra,Satara,Acute Diarrhoeal Disease,194.0,0.0,25-09-2026,Under Surveillance,https://idsp.mohfw.gov.in/WriteReadData/l892s/83075107271796640199.pdf,16
+MH/MUM/2026/39/1610,2026,39,Maharashtra,Mumbai,Typhoid,12.0,0.0,21-09-2026,Under Surveillance,https://idsp.mohfw.gov.in/WriteReadData/l892s/83075107271796640199.pdf,15

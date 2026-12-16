@@ -107,6 +107,15 @@ MODULE_THEMES: dict[str, dict[str, Any]] = {
         "card_bg": "rgba(12, 26, 46, 0.76)",
         "tagline_badge": "Reports & Reliability",
     },
+    "Water Safety & Water-Borne Disease Intelligence": {
+        "accent": "#06B6D4",
+        "secondary": "#0284C7",
+        "bg_file": "water_safety.webp",
+        "fallback_grad": "linear-gradient(155deg, #041224 0%, #092C4C 55%, #040E1C 100%)",
+        "overlay": "rgba(4, 14, 28, 0.40)",
+        "card_bg": "rgba(8, 28, 48, 0.74)",
+        "tagline_badge": "Water & Epidemiology",
+    },
 }
 
 

@@ -1,0 +1,252 @@
+report_year,water_type,sample_code,location,parameter,value,unit,page_no,source_url
+2022-2023,Lake (Surface Water),SG-1,Sonegaon Lake (Inlet),pH,8.83,-,173,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),SG-1,Sonegaon Lake (Inlet),EC,479.0,uS/cm,173,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),SG-1,Sonegaon Lake (Inlet),TDS,301.0,mg/L,173,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),SG-1,Sonegaon Lake (Inlet),Total Alkalinity,245.0,mg/L,173,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),SG-1,Sonegaon Lake (Inlet),Total Hardness,85.4,mg/L,173,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),SG-2,Sonegaon Lake (Outlet),pH,8.92,-,173,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),SG-2,Sonegaon Lake (Outlet),EC,372.0,uS/cm,173,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),SG-2,Sonegaon Lake (Outlet),TDS,238.0,mg/L,173,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),SG-2,Sonegaon Lake (Outlet),Total Alkalinity,290.0,mg/L,173,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),SG-2,Sonegaon Lake (Outlet),Total Hardness,88.45,mg/L,173,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),FL-1,FL-1,pH,8.46,-,173,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),FL-1,FL-1,EC,412.0,uS/cm,173,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),FL-1,FL-1,TDS,262.0,mg/L,173,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),FL-1,FL-1,Total Alkalinity,330.0,mg/L,173,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),FL-1,FL-1,Total Hardness,100.65,mg/L,173,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),FL-2,FL-2,pH,8.43,-,173,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),FL-2,FL-2,EC,402.0,uS/cm,173,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),FL-2,FL-2,TDS,257.0,mg/L,173,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),FL-2,FL-2,Total Alkalinity,315.0,mg/L,173,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),FL-2,FL-2,Total Hardness,109.8,mg/L,173,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),FL-3,FL-3,pH,8.44,-,173,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),FL-3,FL-3,EC,400.0,uS/cm,173,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),FL-3,FL-3,TDS,257.0,mg/L,173,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),FL-3,FL-3,Total Alkalinity,325.0,mg/L,173,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),FL-3,FL-3,Total Hardness,85.4,mg/L,173,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),FL-4,FL-4,pH,8.46,-,173,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),FL-4,FL-4,EC,397.0,uS/cm,173,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),FL-4,FL-4,TDS,254.0,mg/L,173,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),FL-4,FL-4,Total Alkalinity,305.0,mg/L,173,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),FL-4,FL-4,Total Hardness,100.65,mg/L,173,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),FL-5,FL-5,pH,8.45,-,173,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),FL-5,FL-5,EC,399.0,uS/cm,173,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),FL-5,FL-5,TDS,256.0,mg/L,173,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),FL-5,FL-5,Total Alkalinity,390.0,mg/L,173,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),FL-5,FL-5,Total Hardness,97.6,mg/L,173,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),GD-1,Gandhisagar Lake (Inlet),pH,8.77,-,174,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),GD-1,Gandhisagar Lake (Inlet),EC,279.0,uS/cm,174,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),GD-1,Gandhisagar Lake (Inlet),TDS,178.0,mg/L,174,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),GD-1,Gandhisagar Lake (Inlet),Total Alkalinity,240.0,mg/L,174,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),GD-1,Gandhisagar Lake (Inlet),Total Hardness,76.25,mg/L,174,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),GD-2,Gandhisagar Lake (Outlet),pH,8.84,-,174,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),GD-2,Gandhisagar Lake (Outlet),EC,277.0,uS/cm,174,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),GD-2,Gandhisagar Lake (Outlet),TDS,178.0,mg/L,174,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),GD-2,Gandhisagar Lake (Outlet),Total Alkalinity,235.0,mg/L,174,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),GD-2,Gandhisagar Lake (Outlet),Total Hardness,73.2,mg/L,174,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),AZ-1,Ambazari Lake (Inlet),pH,8.44,-,174,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),AZ-1,Ambazari Lake (Inlet),EC,385.0,uS/cm,174,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),AZ-1,Ambazari Lake (Inlet),TDS,245.0,mg/L,174,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),AZ-1,Ambazari Lake (Inlet),Total Alkalinity,255.0,mg/L,174,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),AZ-1,Ambazari Lake (Inlet),Total Hardness,100.65,mg/L,174,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),AZ-2,Ambazari Lake (Outlet),pH,8.42,-,174,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),AZ-2,Ambazari Lake (Outlet),EC,389.0,uS/cm,174,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),AZ-2,Ambazari Lake (Outlet),TDS,247.0,mg/L,174,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),AZ-2,Ambazari Lake (Outlet),Total Alkalinity,260.0,mg/L,174,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),AZ-2,Ambazari Lake (Outlet),Total Hardness,70.15,mg/L,174,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),AZ-3,AZ-3,pH,8.71,-,174,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),AZ-3,AZ-3,EC,378.0,uS/cm,174,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),AZ-3,AZ-3,TDS,242.0,mg/L,174,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),AZ-3,AZ-3,Total Alkalinity,290.0,mg/L,174,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),AZ-3,AZ-3,Total Hardness,73.2,mg/L,174,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),AZ-4,AZ-4,pH,8.66,-,174,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),AZ-4,AZ-4,EC,380.0,uS/cm,174,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),AZ-4,AZ-4,TDS,242.0,mg/L,174,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),AZ-4,AZ-4,Total Alkalinity,260.0,mg/L,174,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),AZ-4,AZ-4,Total Hardness,97.6,mg/L,174,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),BK-1,Binaki Lake,pH,7.35,-,174,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),BK-1,Binaki Lake,EC,973.0,uS/cm,174,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),BK-1,Binaki Lake,TDS,620.0,mg/L,174,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),BK-1,Binaki Lake,Total Alkalinity,670.0,mg/L,174,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),BK-1,Binaki Lake,Total Hardness,149.45,mg/L,174,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),NK-1,Naik Lake,pH,7.81,-,174,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),NK-1,Naik Lake,EC,1173.0,uS/cm,174,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),NK-1,Naik Lake,TDS,748.0,mg/L,174,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),NK-1,Naik Lake,Total Alkalinity,765.0,mg/L,174,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),NK-1,Naik Lake,Total Hardness,201.3,mg/L,174,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),SD-1,SD-1,pH,7.93,-,174,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),SD-1,SD-1,EC,819.0,uS/cm,174,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),SD-1,SD-1,TDS,525.0,mg/L,174,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),SD-1,SD-1,Total Alkalinity,360.0,mg/L,174,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),SD-1,SD-1,Total Hardness,152.5,mg/L,174,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),PD-1,Pandharabodi Lake,pH,8.46,-,174,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),PD-1,Pandharabodi Lake,EC,518.0,uS/cm,174,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),PD-1,Pandharabodi Lake,TDS,331.0,mg/L,174,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),PD-1,Pandharabodi Lake,Total Alkalinity,275.0,mg/L,174,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),PD-1,Pandharabodi Lake,Total Hardness,82.35,mg/L,174,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),SG-1,Sonegaon Lake (Inlet),DO,6.14,mg/L,175,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),SG-1,Sonegaon Lake (Inlet),COD,82.0,mg/L,175,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),SG-1,Sonegaon Lake (Inlet),BOD,22.0,mg/L,175,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),SG-2,Sonegaon Lake (Outlet),DO,6.34,mg/L,175,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),SG-2,Sonegaon Lake (Outlet),COD,64.0,mg/L,175,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),SG-2,Sonegaon Lake (Outlet),BOD,15.0,mg/L,175,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),FL-1,FL-1,DO,5.9,mg/L,175,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),FL-1,FL-1,COD,36.0,mg/L,175,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),FL-1,FL-1,BOD,8.0,mg/L,175,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),FL-2,FL-2,DO,6.32,mg/L,175,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),FL-2,FL-2,COD,42.0,mg/L,175,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),FL-2,FL-2,BOD,10.0,mg/L,175,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),FL-3,FL-3,DO,6.21,mg/L,175,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),FL-3,FL-3,COD,45.0,mg/L,175,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),FL-3,FL-3,BOD,10.0,mg/L,175,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),FL-4,FL-4,DO,5.81,mg/L,175,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),FL-4,FL-4,COD,44.0,mg/L,175,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),FL-4,FL-4,BOD,10.0,mg/L,175,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),FL-5,FL-5,DO,6.13,mg/L,175,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),FL-5,FL-5,COD,74.0,mg/L,175,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),FL-5,FL-5,BOD,18.0,mg/L,175,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),GD-1,Gandhisagar Lake (Inlet),DO,7.3,mg/L,175,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),GD-1,Gandhisagar Lake (Inlet),COD,64.0,mg/L,175,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),GD-1,Gandhisagar Lake (Inlet),BOD,15.0,mg/L,175,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),GD-2,Gandhisagar Lake (Outlet),DO,6.85,mg/L,175,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),GD-2,Gandhisagar Lake (Outlet),COD,55.0,mg/L,175,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),GD-2,Gandhisagar Lake (Outlet),BOD,12.0,mg/L,175,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),AZ-1,Ambazari Lake (Inlet),DO,5.41,mg/L,175,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),AZ-1,Ambazari Lake (Inlet),COD,47.0,mg/L,175,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),AZ-1,Ambazari Lake (Inlet),BOD,10.0,mg/L,175,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),AZ-2,Ambazari Lake (Outlet),DO,5.95,mg/L,175,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),AZ-2,Ambazari Lake (Outlet),COD,92.0,mg/L,175,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),AZ-2,Ambazari Lake (Outlet),BOD,24.0,mg/L,175,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),AZ-3,AZ-3,DO,6.16,mg/L,175,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),AZ-3,AZ-3,COD,34.0,mg/L,175,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),AZ-3,AZ-3,BOD,8.0,mg/L,175,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),AZ-4,AZ-4,DO,7.23,mg/L,175,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),AZ-4,AZ-4,COD,85.0,mg/L,175,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),AZ-4,AZ-4,BOD,22.0,mg/L,175,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),BK-1,Binaki Lake,DO,5.55,mg/L,175,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),BK-1,Binaki Lake,COD,142.0,mg/L,175,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),BK-1,Binaki Lake,BOD,87.0,mg/L,175,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),NK-1,Naik Lake,DO,1.92,mg/L,175,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),NK-1,Naik Lake,COD,162.0,mg/L,175,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),NK-1,Naik Lake,BOD,91.0,mg/L,175,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),SD-1,SD-1,DO,4.7,mg/L,175,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),SD-1,SD-1,COD,70.0,mg/L,175,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),SD-1,SD-1,BOD,18.0,mg/L,175,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),PD-1,Pandharabodi Lake,DO,6.41,mg/L,175,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),PD-1,Pandharabodi Lake,COD,56.0,mg/L,175,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),PD-1,Pandharabodi Lake,BOD,12.0,mg/L,175,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),SG-1,Sonegaon Lake (Inlet),Total Coliform (TC),70000.0,CFU/100mL,176,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),SG-1,Sonegaon Lake (Inlet),Faecal Coliform (FC),40000.0,CFU/100mL,176,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),SG-2,Sonegaon Lake (Outlet),Total Coliform (TC),50000.0,CFU/100mL,176,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),SG-2,Sonegaon Lake (Outlet),Faecal Coliform (FC),10000.0,CFU/100mL,176,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),FL-1,FL-1,Total Coliform (TC),30000.0,CFU/100mL,176,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),FL-1,FL-1,Faecal Coliform (FC),10000.0,CFU/100mL,176,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),FL-2,FL-2,Total Coliform (TC),20000.0,CFU/100mL,176,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),FL-2,FL-2,Faecal Coliform (FC),10000.0,CFU/100mL,176,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),FL-3,FL-3,Total Coliform (TC),10000.0,CFU/100mL,176,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),FL-3,FL-3,Faecal Coliform (FC),10000.0,CFU/100mL,176,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),FL-4,FL-4,Total Coliform (TC),20000.0,CFU/100mL,176,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),FL-4,FL-4,Faecal Coliform (FC),10000.0,CFU/100mL,176,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),FL-5,FL-5,Total Coliform (TC),20000.0,CFU/100mL,176,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),FL-5,FL-5,Faecal Coliform (FC),10000.0,CFU/100mL,176,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),GD-1,Gandhisagar Lake (Inlet),Total Coliform (TC),80000.0,CFU/100mL,176,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),GD-1,Gandhisagar Lake (Inlet),Faecal Coliform (FC),40000.0,CFU/100mL,176,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),GD-2,Gandhisagar Lake (Outlet),Total Coliform (TC),30000.0,CFU/100mL,176,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),GD-2,Gandhisagar Lake (Outlet),Faecal Coliform (FC),20000.0,CFU/100mL,176,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),AZ-1,Ambazari Lake (Inlet),Total Coliform (TC),50000.0,CFU/100mL,176,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),AZ-1,Ambazari Lake (Inlet),Faecal Coliform (FC),20000.0,CFU/100mL,176,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),AZ-2,Ambazari Lake (Outlet),Total Coliform (TC),80000.0,CFU/100mL,176,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),AZ-2,Ambazari Lake (Outlet),Faecal Coliform (FC),60000.0,CFU/100mL,176,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),AZ-3,AZ-3,Total Coliform (TC),40000.0,CFU/100mL,176,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),AZ-3,AZ-3,Faecal Coliform (FC),20000.0,CFU/100mL,176,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),AZ-4,AZ-4,Total Coliform (TC),20000.0,CFU/100mL,176,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),AZ-4,AZ-4,Faecal Coliform (FC),10000.0,CFU/100mL,176,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),BK-1,Binaki Lake,Total Coliform (TC),200000.0,CFU/100mL,176,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),BK-1,Binaki Lake,Faecal Coliform (FC),110000.0,CFU/100mL,176,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),NK-1,Naik Lake,Total Coliform (TC),240000.0,CFU/100mL,176,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),NK-1,Naik Lake,Faecal Coliform (FC),80000.0,CFU/100mL,176,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),SD-1,SD-1,Total Coliform (TC),40000.0,CFU/100mL,176,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),SD-1,SD-1,Faecal Coliform (FC),30000.0,CFU/100mL,176,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),PD-1,Pandharabodi Lake,Total Coliform (TC),40000.0,CFU/100mL,176,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2022-2023,Lake (Surface Water),PD-1,Pandharabodi Lake,Faecal Coliform (FC),20000.0,CFU/100mL,176,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_final_Report_2022-2023.pdf
+2023-2024,Lake (Surface Water),SG,Sonegaon Lake,pH,8.44,-,143,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_Final_Report_2023-2024.pdf
+2023-2024,Lake (Surface Water),SG,Sonegaon Lake,EC,402.0,uS/cm,143,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_Final_Report_2023-2024.pdf
+2023-2024,Lake (Surface Water),SG,Sonegaon Lake,TDS,282.0,mg/L,143,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_Final_Report_2023-2024.pdf
+2023-2024,Lake (Surface Water),SG,Sonegaon Lake,Total Alkalinity,102.8,mg/L,143,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_Final_Report_2023-2024.pdf
+2023-2024,Lake (Surface Water),SG,Sonegaon Lake,Total Hardness,83.88,mg/L,143,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_Final_Report_2023-2024.pdf
+2023-2024,Lake (Surface Water),FL,FL,pH,7.65,-,143,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_Final_Report_2023-2024.pdf
+2023-2024,Lake (Surface Water),FL,FL,EC,461.0,uS/cm,143,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_Final_Report_2023-2024.pdf
+2023-2024,Lake (Surface Water),FL,FL,TDS,327.0,mg/L,143,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_Final_Report_2023-2024.pdf
+2023-2024,Lake (Surface Water),FL,FL,Total Alkalinity,217.5,mg/L,143,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_Final_Report_2023-2024.pdf
+2023-2024,Lake (Surface Water),FL,FL,Total Hardness,108.28,mg/L,143,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_Final_Report_2023-2024.pdf
+2023-2024,Lake (Surface Water),GD,Gandhisagar Lake,pH,8.27,-,143,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_Final_Report_2023-2024.pdf
+2023-2024,Lake (Surface Water),GD,Gandhisagar Lake,EC,304.0,uS/cm,143,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_Final_Report_2023-2024.pdf
+2023-2024,Lake (Surface Water),GD,Gandhisagar Lake,TDS,216.0,mg/L,143,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_Final_Report_2023-2024.pdf
+2023-2024,Lake (Surface Water),GD,Gandhisagar Lake,Total Alkalinity,160.0,mg/L,143,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_Final_Report_2023-2024.pdf
+2023-2024,Lake (Surface Water),GD,Gandhisagar Lake,Total Hardness,74.73,mg/L,143,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_Final_Report_2023-2024.pdf
+2023-2024,Lake (Surface Water),AZ,Ambazari Lake,pH,8.82,-,143,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_Final_Report_2023-2024.pdf
+2023-2024,Lake (Surface Water),AZ,Ambazari Lake,EC,507.0,uS/cm,143,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_Final_Report_2023-2024.pdf
+2023-2024,Lake (Surface Water),AZ,Ambazari Lake,TDS,360.0,mg/L,143,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_Final_Report_2023-2024.pdf
+2023-2024,Lake (Surface Water),AZ,Ambazari Lake,Total Alkalinity,221.25,mg/L,143,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_Final_Report_2023-2024.pdf
+2023-2024,Lake (Surface Water),AZ,Ambazari Lake,Total Hardness,93.03,mg/L,143,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_Final_Report_2023-2024.pdf
+2023-2024,Lake (Surface Water),BK,Binaki Lake,pH,8.69,-,143,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_Final_Report_2023-2024.pdf
+2023-2024,Lake (Surface Water),BK,Binaki Lake,EC,538.0,uS/cm,143,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_Final_Report_2023-2024.pdf
+2023-2024,Lake (Surface Water),BK,Binaki Lake,TDS,382.0,mg/L,143,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_Final_Report_2023-2024.pdf
+2023-2024,Lake (Surface Water),BK,Binaki Lake,Total Alkalinity,228.75,mg/L,143,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_Final_Report_2023-2024.pdf
+2023-2024,Lake (Surface Water),BK,Binaki Lake,Total Hardness,93.03,mg/L,143,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_Final_Report_2023-2024.pdf
+2023-2024,Lake (Surface Water),NK,Naik Lake,pH,6.96,-,143,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_Final_Report_2023-2024.pdf
+2023-2024,Lake (Surface Water),NK,Naik Lake,EC,846.0,uS/cm,143,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_Final_Report_2023-2024.pdf
+2023-2024,Lake (Surface Water),NK,Naik Lake,TDS,603.0,mg/L,143,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_Final_Report_2023-2024.pdf
+2023-2024,Lake (Surface Water),NK,Naik Lake,Total Alkalinity,290.0,mg/L,143,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_Final_Report_2023-2024.pdf
+2023-2024,Lake (Surface Water),NK,Naik Lake,Total Hardness,154.03,mg/L,143,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_Final_Report_2023-2024.pdf
+2023-2024,Lake (Surface Water),SD,SD,pH,7.9,-,143,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_Final_Report_2023-2024.pdf
+2023-2024,Lake (Surface Water),SD,SD,EC,810.0,uS/cm,143,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_Final_Report_2023-2024.pdf
+2023-2024,Lake (Surface Water),SD,SD,TDS,515.0,mg/L,143,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_Final_Report_2023-2024.pdf
+2023-2024,Lake (Surface Water),SD,SD,Total Alkalinity,226.25,mg/L,143,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_Final_Report_2023-2024.pdf
+2023-2024,Lake (Surface Water),SD,SD,Total Hardness,83.88,mg/L,143,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_Final_Report_2023-2024.pdf
+2023-2024,Lake (Surface Water),PD,Pandharabodi Lake,pH,7.81,-,143,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_Final_Report_2023-2024.pdf
+2023-2024,Lake (Surface Water),PD,Pandharabodi Lake,EC,601.0,uS/cm,143,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_Final_Report_2023-2024.pdf
+2023-2024,Lake (Surface Water),PD,Pandharabodi Lake,TDS,426.0,mg/L,143,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_Final_Report_2023-2024.pdf
+2023-2024,Lake (Surface Water),PD,Pandharabodi Lake,Total Alkalinity,201.25,mg/L,143,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_Final_Report_2023-2024.pdf
+2023-2024,Lake (Surface Water),PD,Pandharabodi Lake,Total Hardness,108.28,mg/L,143,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_Final_Report_2023-2024.pdf
+2023-2024,Lake (Surface Water),GS,GS,pH,7.83,-,143,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_Final_Report_2023-2024.pdf
+2023-2024,Lake (Surface Water),GS,GS,EC,834.0,uS/cm,143,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_Final_Report_2023-2024.pdf
+2023-2024,Lake (Surface Water),GS,GS,TDS,591.0,mg/L,143,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_Final_Report_2023-2024.pdf
+2023-2024,Lake (Surface Water),GS,GS,Total Alkalinity,237.5,mg/L,143,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_Final_Report_2023-2024.pdf
+2023-2024,Lake (Surface Water),GS,GS,Total Hardness,96.08,mg/L,143,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_Final_Report_2023-2024.pdf
+2023-2024,Lake (Surface Water),SG,Sonegaon Lake,DO,6.9,mg/L,144,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_Final_Report_2023-2024.pdf
+2023-2024,Lake (Surface Water),SG,Sonegaon Lake,COD,32.86,mg/L,144,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_Final_Report_2023-2024.pdf
+2023-2024,Lake (Surface Water),FL,FL,DO,5.39,mg/L,144,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_Final_Report_2023-2024.pdf
+2023-2024,Lake (Surface Water),FL,FL,COD,22.86,mg/L,144,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_Final_Report_2023-2024.pdf
+2023-2024,Lake (Surface Water),GD,Gandhisagar Lake,DO,7.13,mg/L,144,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_Final_Report_2023-2024.pdf
+2023-2024,Lake (Surface Water),GD,Gandhisagar Lake,COD,79.52,mg/L,144,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_Final_Report_2023-2024.pdf
+2023-2024,Lake (Surface Water),AZ,Ambazari Lake,DO,4.9,mg/L,144,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_Final_Report_2023-2024.pdf
+2023-2024,Lake (Surface Water),AZ,Ambazari Lake,COD,51.43,mg/L,144,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_Final_Report_2023-2024.pdf
+2023-2024,Lake (Surface Water),BK,Binaki Lake,DO,1.28,mg/L,144,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_Final_Report_2023-2024.pdf
+2023-2024,Lake (Surface Water),BK,Binaki Lake,COD,34.76,mg/L,144,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_Final_Report_2023-2024.pdf
+2023-2024,Lake (Surface Water),NK,Naik Lake,DO,4.87,mg/L,144,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_Final_Report_2023-2024.pdf
+2023-2024,Lake (Surface Water),NK,Naik Lake,COD,63.81,mg/L,144,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_Final_Report_2023-2024.pdf
+2023-2024,Lake (Surface Water),SD,SD,DO,6.31,mg/L,144,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_Final_Report_2023-2024.pdf
+2023-2024,Lake (Surface Water),SD,SD,COD,33.33,mg/L,144,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_Final_Report_2023-2024.pdf
+2023-2024,Lake (Surface Water),PD,Pandharabodi Lake,DO,6.53,mg/L,144,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_Final_Report_2023-2024.pdf
+2023-2024,Lake (Surface Water),PD,Pandharabodi Lake,COD,43.81,mg/L,144,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_Final_Report_2023-2024.pdf
+2023-2024,Lake (Surface Water),GS,GS,DO,7.03,mg/L,144,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_Final_Report_2023-2024.pdf
+2023-2024,Lake (Surface Water),GS,GS,COD,81.42,mg/L,144,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_Final_Report_2023-2024.pdf
+2023-2024,Lake (Surface Water),SG,Sonegaon Lake,Total Coliform (TC),20000.0,CFU/100mL,144,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_Final_Report_2023-2024.pdf
+2023-2024,Lake (Surface Water),SG,Sonegaon Lake,Faecal Coliform (FC),20000.0,CFU/100mL,144,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_Final_Report_2023-2024.pdf
+2023-2024,Lake (Surface Water),FL,FL,Total Coliform (TC),10000.0,CFU/100mL,144,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_Final_Report_2023-2024.pdf
+2023-2024,Lake (Surface Water),FL,FL,Faecal Coliform (FC),20000.0,CFU/100mL,144,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_Final_Report_2023-2024.pdf
+2023-2024,Lake (Surface Water),GD,Gandhisagar Lake,Total Coliform (TC),40000.0,CFU/100mL,144,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_Final_Report_2023-2024.pdf
+2023-2024,Lake (Surface Water),GD,Gandhisagar Lake,Faecal Coliform (FC),10000.0,CFU/100mL,144,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_Final_Report_2023-2024.pdf
+2023-2024,Lake (Surface Water),AZ,Ambazari Lake,Total Coliform (TC),40000.0,CFU/100mL,144,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_Final_Report_2023-2024.pdf
+2023-2024,Lake (Surface Water),AZ,Ambazari Lake,Faecal Coliform (FC),20000.0,CFU/100mL,144,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_Final_Report_2023-2024.pdf
+2023-2024,Lake (Surface Water),BK,Binaki Lake,Total Coliform (TC),140000.0,CFU/100mL,144,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_Final_Report_2023-2024.pdf
+2023-2024,Lake (Surface Water),BK,Binaki Lake,Faecal Coliform (FC),60000.0,CFU/100mL,144,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_Final_Report_2023-2024.pdf
+2023-2024,Lake (Surface Water),NK,Naik Lake,Total Coliform (TC),140000.0,CFU/100mL,144,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_Final_Report_2023-2024.pdf
+2023-2024,Lake (Surface Water),NK,Naik Lake,Faecal Coliform (FC),100000.0,CFU/100mL,144,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_Final_Report_2023-2024.pdf
+2023-2024,Lake (Surface Water),SD,SD,Total Coliform (TC),10000.0,CFU/100mL,144,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_Final_Report_2023-2024.pdf
+2023-2024,Lake (Surface Water),SD,SD,Faecal Coliform (FC),20000.0,CFU/100mL,144,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_Final_Report_2023-2024.pdf
+2023-2024,Lake (Surface Water),PD,Pandharabodi Lake,Total Coliform (TC),80000.0,CFU/100mL,144,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_Final_Report_2023-2024.pdf
+2023-2024,Lake (Surface Water),PD,Pandharabodi Lake,Faecal Coliform (FC),10000.0,CFU/100mL,144,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_Final_Report_2023-2024.pdf
+2023-2024,Lake (Surface Water),GS,GS,Total Coliform (TC),60000.0,CFU/100mL,144,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_Final_Report_2023-2024.pdf
+2023-2024,Lake (Surface Water),GS,GS,Faecal Coliform (FC),40000.0,CFU/100mL,144,https://nmcnagpur.gov.in/assets/300/2025/08/Public-Notices/ESR_Final_Report_2023-2024.pdf

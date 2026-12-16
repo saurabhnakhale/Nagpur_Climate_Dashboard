@@ -89,6 +89,12 @@ page = st.navigation(
                 help="Environmental suitability index and zone-wise Dengue/Malaria/Chikungunya surveillance.",
             ),
             st.Page(
+                "app_pages/water_safety.py",
+                title="Water Safety & Water-Borne Disease Intelligence",
+                icon=":material/water:",
+                help="IDSP outbreaks, NMC ESR water quality, OCW infrastructure, OSM water/sanitation & Flood API.",
+            ),
+            st.Page(
                 "app_pages/air_quality.py",
                 title="Air Quality Monitoring",
                 icon=":material/air:",
