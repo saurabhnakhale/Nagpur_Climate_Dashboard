@@ -200,16 +200,45 @@ def apply_module_theme(module_title: str, current_w: dict | None = None) -> dict
             border-bottom: 1px solid rgba({accent_rgb}, 0.25);
           }}
 
-          /* Consistent Dark Navy Sidebar with Module Accent Highlight */
+          /* Consistent Dark Navy Sidebar — Ultra-Compact Single-Frame Fit */
           [data-testid="stSidebar"] {{
             background: linear-gradient(180deg, rgba(8, 20, 38, 0.96) 0%, rgba(6, 13, 27, 0.98) 100%) !important;
             border-right: 1px solid rgba({accent_rgb}, 0.22) !important;
           }}
+          [data-testid="stSidebarContent"] {{
+            padding: 0.45rem 0.6rem 0.45rem !important;
+          }}
+          [data-testid="stSidebar"] [data-testid="stVerticalBlock"] {{
+            gap: 0.28rem !important;
+          }}
+          [data-testid="stSidebarNav"] {{
+            padding-top: 0.1rem !important;
+            padding-bottom: 0.1rem !important;
+          }}
+          [data-testid="stSidebarNav"] ul {{
+            padding-top: 0.1rem !important;
+            padding-bottom: 0.1rem !important;
+          }}
+          [data-testid="stSidebarNav"] header,
+          [data-testid="stSidebarNav"] [data-testid="stNavSectionHeader"] {{
+            padding: 0.25rem 0.45rem 0.05rem !important;
+            font-size: 0.68rem !important;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: #64748B !important;
+          }}
           [data-testid="stSidebarNavLink"] {{
-            border-radius: 10px !important;
-            margin: 2px 6px !important;
+            border-radius: 8px !important;
+            margin: 1px 4px !important;
+            padding: 0.22rem 0.5rem !important;
+            min-height: 1.7rem !important;
+            font-size: 0.79rem !important;
             border: 1px solid transparent !important;
             transition: background 0.18s ease, border-color 0.18s ease !important;
+          }}
+          [data-testid="stSidebarNavLink"] span {{
+            font-size: 0.79rem !important;
+            line-height: 1.15 !important;
           }}
           [data-testid="stSidebarNavLink"]:hover {{
             background: rgba({accent_rgb}, 0.14) !important;
@@ -218,7 +247,14 @@ def apply_module_theme(module_title: str, current_w: dict | None = None) -> dict
           [data-testid="stSidebarNavLink"][aria-current="page"] {{
             background: linear-gradient(90deg, rgba({accent_rgb}, 0.26), rgba({accent_rgb}, 0.10)) !important;
             border: 1px solid rgba({accent_rgb}, 0.60) !important;
-            box-shadow: 0 0 14px rgba({accent_rgb}, 0.20);
+            box-shadow: 0 0 12px rgba({accent_rgb}, 0.18);
+          }}
+          [data-testid="stSidebar"] hr {{
+            margin: 0.25rem 0 !important;
+          }}
+          [data-testid="stSidebar"] [data-baseweb="select"] > div {{
+            min-height: 1.95rem !important;
+            font-size: 0.78rem !important;
           }}
 
           /* Semi-Transparent Glassmorphism KPI Cards */

@@ -139,10 +139,9 @@ page = st.navigation(
     position="sidebar",
 )
 
-# ── Sidebar: location selector, dynamic time-range filter, auto-refresh ───────
+# ── Sidebar: compact single-frame location, time-range & auto-refresh ─────────
 with st.sidebar:
-    st.divider()
-    st.markdown("**Location scope**")
+    st.caption("**LOCATION & FILTERS**")
 
     zone_list = list(NAGPUR_ZONES_WARDS.keys())
     selected_zone = st.selectbox(
@@ -151,6 +150,7 @@ with st.sidebar:
         index=zone_list.index(st.session_state["selected_zone"])
         if st.session_state["selected_zone"] in zone_list
         else 0,
+        label_visibility="collapsed",
         key="zone_selector_widget",
     )
     st.session_state["selected_zone"] = selected_zone
@@ -162,12 +162,11 @@ with st.sidebar:
         "Ward / Station",
         ward_list,
         index=ward_idx,
+        label_visibility="collapsed",
         key="ward_selector_widget",
     )
     st.session_state["selected_ward"] = selected_ward
 
-    st.divider()
-    st.markdown("**Time range**")
     time_options = ["24 Hours", "7 Days", "30 Days", "1 Year", "Custom Date Range"]
     selected_tr = st.selectbox(
         "Analysis window",
@@ -186,17 +185,16 @@ with st.sidebar:
             value=st.session_state["custom_dates"],
             min_value=today_ist - timedelta(days=730),
             max_value=today_ist - timedelta(days=1),
+            label_visibility="collapsed",
             key="custom_dates_widget",
         )
         if isinstance(custom_val, (list, tuple)) and len(custom_val) == 2:
             st.session_state["custom_dates"] = custom_val
 
-    st.divider()
-    st.markdown("**Auto-refresh**")
     refresh_map = {"Off": 0, "1m": 60, "5m": 300, "10m": 600}
     rev_map = {v: k for k, v in refresh_map.items()}
     choice = st.segmented_control(
-        "Refresh interval",
+        "Auto-refresh",
         list(refresh_map.keys()),
         default=rev_map.get(st.session_state["auto_refresh_sec"], "5m"),
         label_visibility="collapsed",
