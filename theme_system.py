@@ -220,25 +220,27 @@ def apply_module_theme(module_title: str, current_w: dict | None = None) -> dict
             padding-bottom: 0.1rem !important;
           }}
           [data-testid="stSidebarNav"] header,
-          [data-testid="stSidebarNav"] [data-testid="stNavSectionHeader"] {{
-            padding: 0.25rem 0.45rem 0.05rem !important;
-            font-size: 0.68rem !important;
-            letter-spacing: 0.04em;
+          [data-testid="stNavSectionHeader"] {{
+            padding: 0.28rem 0.45rem 0.08rem !important;
+            font-size: 0.76rem !important;
+            font-weight: 700 !important;
+            letter-spacing: 0.05em;
             text-transform: uppercase;
-            color: #64748B !important;
+            color: #94A3B8 !important;
           }}
           [data-testid="stSidebarNavLink"] {{
             border-radius: 8px !important;
             margin: 1px 4px !important;
-            padding: 0.22rem 0.5rem !important;
-            min-height: 1.7rem !important;
-            font-size: 0.79rem !important;
+            padding: 0.24rem 0.55rem !important;
+            min-height: 1.85rem !important;
+            font-size: 0.90rem !important;
             border: 1px solid transparent !important;
             transition: background 0.18s ease, border-color 0.18s ease !important;
           }}
           [data-testid="stSidebarNavLink"] span {{
-            font-size: 0.79rem !important;
-            line-height: 1.15 !important;
+            font-size: 0.90rem !important;
+            font-weight: 500 !important;
+            line-height: 1.22 !important;
           }}
           [data-testid="stSidebarNavLink"]:hover {{
             background: rgba({accent_rgb}, 0.14) !important;
