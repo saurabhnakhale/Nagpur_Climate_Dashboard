@@ -11,7 +11,7 @@ from climate_core import (
     render_live_status_strip,
     resolve_weather_header_theme,
 )
-from theme_system import apply_module_theme
+from theme_system import apply_module_theme, load_logo_base64
 
 # ── Global Dark Navy Plotly Theme ─────────────────────────────────────────────
 pio.templates["nagpur_command"] = go.layout.Template(
@@ -212,30 +212,30 @@ _is_live_hdr = bool(_hdr_weather)
 _status_dot = "#10B981" if _is_live_hdr else "#EF4444"
 _status_txt = "LIVE MONITORING" if _is_live_hdr else "FEED SYNCING"
 
+_logo_uri = load_logo_base64()
+_logo_html = (
+    f'<img src="{_logo_uri}" alt="Nagpur Climate 360 Logo" style="height:60px; width:auto; object-fit:contain; flex-shrink:0; filter:drop-shadow(0 4px 12px rgba(0,212,255,0.22));" />'
+    if _logo_uri
+    else f"""<div style="width:48px; height:48px; border-radius:14px; flex-shrink:0; display:flex; align-items:center; justify-content:center; background:rgba(18,38,61,0.78); border:1px solid {_mod_accent};">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="{_mod_accent}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="M20 12h2"/><path d="m19.07 4.93-1.41 1.41"/>
+            <path d="M15.947 12.65a4 4 0 0 0-5.925-4.128"/>
+            <path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z" stroke="#14B8A6"/>
+          </svg></div>"""
+)
+
 st.html(
     f"""
     <div class="nc360-header" style="
         position:relative; overflow:hidden;
         display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;
-        padding:14px 20px; margin-bottom:8px; border-radius:16px;
+        padding:12px 20px; margin-bottom:8px; border-radius:16px;
         background: {_w_theme['texture']}, {_w_theme['bg']};
         border:1px solid {_mod_accent};
         box-shadow:0 12px 32px rgba(0,0,0,0.34), inset 0 1px 0 rgba(255,255,255,0.08);
     ">
       <div style="position:relative; z-index:1; display:flex; align-items:center; gap:14px; min-width:250px;">
-        <div style="
-            width:48px; height:48px; border-radius:14px; flex-shrink:0;
-            display:flex; align-items:center; justify-content:center;
-            background:rgba(18,38,61,0.78);
-            border:1px solid {_mod_accent};
-            box-shadow:0 0 16px {_w_theme['glow']};
-        ">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="{_mod_accent}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="M20 12h2"/><path d="m19.07 4.93-1.41 1.41"/>
-            <path d="M15.947 12.65a4 4 0 0 0-5.925-4.128"/>
-            <path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z" stroke="#14B8A6"/>
-          </svg>
-        </div>
+        {_logo_html}
         <div>
           <div style="color:#F8FAFC; font-family:'Poppins','Inter',sans-serif; font-size:clamp(1.25rem,2.1vw,1.65rem); font-weight:800; line-height:1.15; letter-spacing:-0.02em;">
             Nagpur Climate 360

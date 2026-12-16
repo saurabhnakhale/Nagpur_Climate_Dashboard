@@ -153,6 +153,16 @@ def load_bg_base64(filename: str) -> str | None:
     return f"data:image/webp;base64,{b64}"
 
 
+@st.cache_data(ttl=86400, show_spinner=False)
+def load_logo_base64() -> str | None:
+    """Load and cache the transparent Nagpur Climate 360 PNG logo as a base64 data URI."""
+    path = Path(__file__).resolve().parent / "assets" / "nagpur_climate_360_logo.png"
+    if not path.exists():
+        return None
+    b64 = base64.b64encode(path.read_bytes()).decode("ascii")
+    return f"data:image/png;base64,{b64}"
+
+
 def apply_module_theme(module_title: str, current_w: dict | None = None) -> dict[str, Any]:
     """Apply module-specific photographic WebP background, moderate overlay (35-50%), and adaptive accent."""
     cfg = dict(MODULE_THEMES.get(module_title, MODULE_THEMES["Executive Climate Overview"]))
