@@ -11,7 +11,7 @@ MODULE_THEMES: dict[str, dict[str, Any]] = {
     "Executive Climate Overview": {
         "accent": "#00D4FF",
         "secondary": "#14B8A6",
-        "bg_file": "weather.webp",
+        "bg_file": "executive_overview.webp",
         "fallback_grad": "linear-gradient(155deg, #060D1B 0%, #0B1E35 55%, #060D1B 100%)",
         "overlay": "rgba(6, 13, 27, 0.42)",
         "card_bg": "rgba(12, 26, 46, 0.72)",
@@ -253,8 +253,13 @@ def apply_module_theme(module_title: str, current_w: dict | None = None) -> dict
             margin: 0.25rem 0 !important;
           }}
           [data-testid="stSidebar"] [data-baseweb="select"] > div {{
-            min-height: 1.95rem !important;
-            font-size: 0.78rem !important;
+            min-height: 2.3rem !important;
+            font-size: 0.92rem !important;
+          }}
+          [data-testid="stSidebar"] [data-baseweb="select"] span,
+          [data-testid="stSidebar"] [data-testid="stCaptionContainer"] p,
+          [data-testid="stSidebar"] [data-testid="stSegmentedControl"] button {{
+            font-size: 0.90rem !important;
           }}
 
           /* Semi-Transparent Glassmorphism KPI Cards */
