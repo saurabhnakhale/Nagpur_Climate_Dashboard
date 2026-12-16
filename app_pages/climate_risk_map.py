@@ -192,10 +192,10 @@ with col_left:
         with c_base:
             basemap_choice = st.segmented_control(
                 "Basemap",
-                ["Dark", "Light", "Street", "Satellite"],
-                default="Dark",
+                ["Street", "Topo", "Satellite"],
+                default="Street",
                 label_visibility="collapsed",
-            ) or "Dark"
+            ) or "Street"
 
         with st.expander("GIS Layer Control Panel (Categories & Opacity)", expanded=False):
             b1, b2, b3, _ = st.columns([1, 1, 1, 2], gap="small")
@@ -271,15 +271,17 @@ elif search_target.startswith("Facility: ") and not facilities_df.empty:
 
 # ── Build Interactive Folium GIS Map ──────────────────────────────────────────
 tile_map = {
-    "Dark": ("CartoDB dark_matter", "CartoDB Dark Matter"),
-    "Light": ("CartoDB positron", "CartoDB Positron"),
     "Street": ("OpenStreetMap", "OpenStreetMap"),
+    "Topo": (
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}",
+        "Esri World Topo",
+    ),
     "Satellite": (
         "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
         "Esri World Imagery",
     ),
 }
-active_tile, active_tile_name = tile_map[basemap_choice]
+active_tile, active_tile_name = tile_map.get(basemap_choice, tile_map["Street"])
 
 m = folium.Map(
     location=map_center,
@@ -287,8 +289,8 @@ m = folium.Map(
     tiles=None,
     control_scale=True,
 )
-if basemap_choice == "Satellite":
-    folium.TileLayer(tiles=active_tile, attr="Esri World Imagery", name=active_tile_name).add_to(m)
+if basemap_choice in ("Satellite", "Topo"):
+    folium.TileLayer(tiles=active_tile, attr=active_tile_name, name=active_tile_name).add_to(m)
 else:
     folium.TileLayer(tiles=active_tile, name=active_tile_name).add_to(m)
 

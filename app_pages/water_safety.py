@@ -246,6 +246,13 @@ with tab_gis:
     with cg_ctrl:
         with st.container(border=True, height="stretch"):
             st.subheader("Nagpur GIS Layers", anchor=False)
+            ws_basemap = st.segmented_control(
+                "Basemap",
+                ["Street (OSM)", "Satellite (Esri)", "Topo (Esri)"],
+                default="Street (OSM)",
+                label_visibility="collapsed",
+                key="ws_map_basemap",
+            ) or "Street (OSM)"
             show_wards_full = st.checkbox("NMC 38 Prabhag Boundaries (Full GeoJSON)", value=True)
             show_zones = st.checkbox("NMC 10 Zone Boundaries", value=True)
             show_ob = st.checkbox(f"Nagpur WBD Outbreaks ({len(ob_df)})", value=True)
@@ -254,12 +261,51 @@ with tab_gis:
             show_lakes = st.checkbox("NMC Lakes, Rivers & STPs", value=True)
             show_health = st.checkbox("NMC UPHC & UHWC Facilities (149)", value=False)
             show_osm = st.checkbox(f"OSM Water/Sanitation ({len(osm_df)} unverified)", value=False)
-            st.caption(f"Sources: NMC Full Ward GeoJSON, NMC Google Sheet, {osm_src}")
+            st.caption(f"Sources: NMC Full Ward GeoJSON, NMC Zones-Wards JSON, {osm_src}")
 
     with cg_map:
         with st.container(border=True, height="stretch"):
-            wm = folium.Map(location=[21.1458, 79.0882], zoom_start=12, tiles="CartoDB dark_matter", control_scale=True)
+            map_cfg_path = Path("data/nmc/nmc_zones_wards_mapping.json")
+            if not map_cfg_path.exists():
+                map_cfg_path = Path("nmc_zones_wards_mapping.json")
+            m_lat, m_lon, m_zoom = 21.1458, 79.0882, 12
+            if map_cfg_path.exists():
+                with map_cfg_path.open("r", encoding="utf-8") as mf:
+                    m_cfg = json.load(mf)
+                    m_lat = float(m_cfg.get("mapCenter", {}).get("lat", 21.1458))
+                    m_lon = float(m_cfg.get("mapCenter", {}).get("lng", 79.0882))
+                    m_zoom = int(round(float(m_cfg.get("defaultZoom", 12))))
+
+            wm = folium.Map(location=[m_lat, m_lon], zoom_start=m_zoom, tiles=None, control_scale=True)
+            if ws_basemap == "Satellite (Esri)":
+                folium.TileLayer(
+                    tiles="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+                    attr="Esri World Imagery",
+                    name="Esri Satellite",
+                ).add_to(wm)
+            elif ws_basemap == "Topo (Esri)":
+                folium.TileLayer(
+                    tiles="https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}",
+                    attr="Esri World Topo",
+                    name="Esri Topo",
+                ).add_to(wm)
+            else:
+                folium.TileLayer(tiles="OpenStreetMap", name="OpenStreetMap").add_to(wm)
             Fullscreen(position="topleft").add_to(wm)
+
+            # Build Zone-level WBD & Water Lab lookup from Sheet data to enrich 38-Prabhag polygons
+            z_case_map: dict[int, int] = {}
+            if not ll_df.empty:
+                for z_str, cnt in ll_df.groupby("Zone")["Cases"].sum().items():
+                    digits = "".join(ch for ch in str(z_str) if ch.isdigit())
+                    if digits:
+                        z_case_map[int(digits)] = int(cnt)
+            z_np_map: dict[int, int] = {}
+            if not ws_zone_df.empty:
+                for z_str, cnt in ws_zone_df.groupby("Zone")["Not Potable"].sum().items():
+                    digits = "".join(ch for ch in str(z_str) if ch.isdigit())
+                    if digits:
+                        z_np_map[int(digits)] = int(cnt)
 
             # Load nmc_wards_full.geojson (preferring data/nmc/nmc_wards_full.geojson or root nmc_wards_full.geojson)
             full_geo_path = Path("data/nmc/nmc_wards_full.geojson")
@@ -268,12 +314,20 @@ with tab_gis:
             if show_wards_full and full_geo_path.exists():
                 with full_geo_path.open("r", encoding="utf-8") as gf:
                     wards_full_geo = json.load(gf)
+                for feat in wards_full_geo.get("features", []):
+                    props = feat.setdefault("properties", {})
+                    zno = int(props.get("zoneNo", 0) or 0)
+                    props["zoneWbdCases"] = z_case_map.get(zno, 0)
+                    props["zoneNotPotable"] = z_np_map.get(zno, 0)
                 folium.GeoJson(
                     wards_full_geo,
                     name="NMC 38 Prabhags (Full)",
-                    style_function=lambda _: {"fillColor": "transparent", "color": "#06B6D4", "weight": 1.2, "opacity": 0.65},
-                    highlight_function=lambda _: {"weight": 2.8, "color": "#2DD4BF"},
-                    tooltip=folium.GeoJsonTooltip(fields=["prabhagName", "zoneFullName"], aliases=["Ward:", "Zone:"]),
+                    style_function=lambda _: {"fillColor": "#06B6D4", "color": "#0284C7", "weight": 1.4, "fillOpacity": 0.14},
+                    highlight_function=lambda _: {"weight": 3.0, "color": "#2DD4BF", "fillOpacity": 0.30},
+                    tooltip=folium.GeoJsonTooltip(
+                        fields=["prabhagName", "zoneFullName", "zoneWbdCases", "zoneNotPotable"],
+                        aliases=["Ward:", "Zone:", "Zone WBD Cases:", "Zone Not-Potable Samples:"],
+                    ),
                 ).add_to(wm)
 
             if show_zones:
