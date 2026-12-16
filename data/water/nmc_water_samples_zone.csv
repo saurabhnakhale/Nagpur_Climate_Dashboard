@@ -1,0 +1,161 @@
+Month,Zone,Zone Name,Samples Sent,Potable,Not Potable
+Aug-25,Zone 1,Laxmi Nagar,0,0,0
+Aug-25,Zone 2,Dharampeth,0,0,0
+Aug-25,Zone 3,Hanuman Nagar,7,1,6
+Aug-25,Zone 4,Dhantoli,0,0,0
+Aug-25,Zone 5,Nehru Nagar,11,7,4
+Aug-25,Zone 6,Gandhibagh,10,6,4
+Aug-25,Zone 7,Satranjipura,8,8,0
+Aug-25,Zone 8,Lakadganj,0,0,0
+Aug-25,Zone 9,Ashi Nagar,10,2,8
+Aug-25,Zone 10,Mangalwari,8,6,2
+Sep-25,Zone 1,Laxmi Nagar,0,0,0
+Sep-25,Zone 2,Dharampeth,6,6,0
+Sep-25,Zone 3,Hanuman Nagar,11,3,9
+Sep-25,Zone 4,Dhantoli,4,2,2
+Sep-25,Zone 5,Nehru Nagar,27,13,14
+Sep-25,Zone 6,Gandhibagh,1,1,0
+Sep-25,Zone 7,Satranjipura,9,9,0
+Sep-25,Zone 8,Lakadganj,0,0,0
+Sep-25,Zone 9,Ashi Nagar,0,0,0
+Sep-25,Zone 10,Mangalwari,19,16,3
+Oct-25,Zone 1,Laxmi Nagar,4,2,2
+Oct-25,Zone 2,Dharampeth,7,7,0
+Oct-25,Zone 3,Hanuman Nagar,15,15,0
+Oct-25,Zone 4,Dhantoli,0,0,0
+Oct-25,Zone 5,Nehru Nagar,5,5,0
+Oct-25,Zone 6,Gandhibagh,0,0,0
+Oct-25,Zone 7,Satranjipura,0,0,0
+Oct-25,Zone 8,Lakadganj,0,0,0
+Oct-25,Zone 9,Ashi Nagar,0,0,0
+Oct-25,Zone 10,Mangalwari,10,10,0
+Nov-25,Zone 1,Laxmi Nagar,0,0,0
+Nov-25,Zone 2,Dharampeth,14,13,1
+Nov-25,Zone 3,Hanuman Nagar,0,0,0
+Nov-25,Zone 4,Dhantoli,0,0,0
+Nov-25,Zone 5,Nehru Nagar,8,8,0
+Nov-25,Zone 6,Gandhibagh,1,1,0
+Nov-25,Zone 7,Satranjipura,15,15,0
+Nov-25,Zone 8,Lakadganj,0,0,0
+Nov-25,Zone 9,Ashi Nagar,2,1,1
+Nov-25,Zone 10,Mangalwari,8,8,0
+Dec-25,Zone 1,Laxmi Nagar,0,0,0
+Dec-25,Zone 2,Dharampeth,13,13,0
+Dec-25,Zone 3,Hanuman Nagar,11,9,2
+Dec-25,Zone 4,Dhantoli,11,9,2
+Dec-25,Zone 5,Nehru Nagar,23,23,0
+Dec-25,Zone 6,Gandhibagh,0,0,0
+Dec-25,Zone 7,Satranjipura,7,7,0
+Dec-25,Zone 8,Lakadganj,0,0,0
+Dec-25,Zone 9,Ashi Nagar,0,0,0
+Dec-25,Zone 10,Mangalwari,2,2,0
+Jan-26,Zone 1,Laxmi Nagar,1,0,1
+Jan-26,Zone 2,Dharampeth,5,5,0
+Jan-26,Zone 3,Hanuman Nagar,10,10,0
+Jan-26,Zone 4,Dhantoli,0,0,0
+Jan-26,Zone 5,Nehru Nagar,0,0,0
+Jan-26,Zone 6,Gandhibagh,0,0,0
+Jan-26,Zone 7,Satranjipura,0,0,0
+Jan-26,Zone 8,Lakadganj,0,0,0
+Jan-26,Zone 9,Ashi Nagar,0,0,0
+Jan-26,Zone 10,Mangalwari,4,4,0
+Feb-26,Zone 1,Laxmi Nagar,2,1,1
+Feb-26,Zone 2,Dharampeth,0,0,0
+Feb-26,Zone 3,Hanuman Nagar,30,24,6
+Feb-26,Zone 4,Dhantoli,2,2,0
+Feb-26,Zone 5,Nehru Nagar,10,9,1
+Feb-26,Zone 6,Gandhibagh,8,8,0
+Feb-26,Zone 7,Satranjipura,16,15,1
+Feb-26,Zone 8,Lakadganj,0,0,0
+Feb-26,Zone 9,Ashi Nagar,8,8,0
+Feb-26,Zone 10,Mangalwari,26,23,3
+Mar-26,Zone 1,Laxmi Nagar,0,0,0
+Mar-26,Zone 2,Dharampeth,15,14,1
+Mar-26,Zone 3,Hanuman Nagar,29,9,20
+Mar-26,Zone 4,Dhantoli,0,0,0
+Mar-26,Zone 5,Nehru Nagar,10,10,0
+Mar-26,Zone 6,Gandhibagh,0,0,0
+Mar-26,Zone 7,Satranjipura,5,5,0
+Mar-26,Zone 8,Lakadganj,0,0,0
+Mar-26,Zone 9,Ashi Nagar,0,0,0
+Mar-26,Zone 10,Mangalwari,44,44,0
+Apr-26,Zone 1,Laxmi Nagar,0,0,0
+Apr-26,Zone 2,Dharampeth,0,0,0
+Apr-26,Zone 3,Hanuman Nagar,15,15,0
+Apr-26,Zone 4,Dhantoli,0,0,0
+Apr-26,Zone 5,Nehru Nagar,0,0,0
+Apr-26,Zone 6,Gandhibagh,0,0,0
+Apr-26,Zone 7,Satranjipura,0,0,0
+Apr-26,Zone 8,Lakadganj,0,0,0
+Apr-26,Zone 9,Ashi Nagar,0,0,0
+Apr-26,Zone 10,Mangalwari,5,5,0
+May-26,Zone 1,Laxmi Nagar,2,2,0
+May-26,Zone 2,Dharampeth,0,0,0
+May-26,Zone 3,Hanuman Nagar,15,13,2
+May-26,Zone 4,Dhantoli,10,3,7
+May-26,Zone 5,Nehru Nagar,0,0,0
+May-26,Zone 6,Gandhibagh,5,5,0
+May-26,Zone 7,Satranjipura,0,0,0
+May-26,Zone 8,Lakadganj,7,7,0
+May-26,Zone 9,Ashi Nagar,8,8,0
+May-26,Zone 10,Mangalwari,11,11,0
+Jun-26,Zone 1,Laxmi Nagar,0,0,0
+Jun-26,Zone 2,Dharampeth,9,9,0
+Jun-26,Zone 3,Hanuman Nagar,5,1,4
+Jun-26,Zone 4,Dhantoli,9,6,3
+Jun-26,Zone 5,Nehru Nagar,0,0,0
+Jun-26,Zone 6,Gandhibagh,12,6,6
+Jun-26,Zone 7,Satranjipura,7,7,0
+Jun-26,Zone 8,Lakadganj,0,0,0
+Jun-26,Zone 9,Ashi Nagar,0,0,0
+Jun-26,Zone 10,Mangalwari,0,0,0
+Jul-26,Zone 1,Laxmi Nagar,8,7,1
+Jul-26,Zone 2,Dharampeth,35,34,1
+Jul-26,Zone 3,Hanuman Nagar,26,16,10
+Jul-26,Zone 4,Dhantoli,0,0,0
+Jul-26,Zone 5,Nehru Nagar,46,33,13
+Jul-26,Zone 6,Gandhibagh,0,0,0
+Jul-26,Zone 7,Satranjipura,14,14,0
+Jul-26,Zone 8,Lakadganj,30,16,14
+Jul-26,Zone 9,Ashi Nagar,4,4,0
+Jul-26,Zone 10,Mangalwari,22,21,0
+Aug-26,Zone 1,Laxmi Nagar,0,0,0
+Aug-26,Zone 2,Dharampeth,17,17,0
+Aug-26,Zone 3,Hanuman Nagar,10,6,4
+Aug-26,Zone 4,Dhantoli,5,5,0
+Aug-26,Zone 5,Nehru Nagar,0,0,0
+Aug-26,Zone 6,Gandhibagh,5,5,0
+Aug-26,Zone 7,Satranjipura,16,16,0
+Aug-26,Zone 8,Lakadganj,10,7,3
+Aug-26,Zone 9,Ashi Nagar,4,4,0
+Aug-26,Zone 10,Mangalwari,15,15,0
+Sep-26,Zone 1,Laxmi Nagar,0,0,0
+Sep-26,Zone 2,Dharampeth,35,35,0
+Sep-26,Zone 3,Hanuman Nagar,26,19,7
+Sep-26,Zone 4,Dhantoli,13,12,1
+Sep-26,Zone 5,Nehru Nagar,0,0,0
+Sep-26,Zone 6,Gandhibagh,0,0,0
+Sep-26,Zone 7,Satranjipura,26,24,2
+Sep-26,Zone 8,Lakadganj,10,10,0
+Sep-26,Zone 9,Ashi Nagar,0,0,0
+Sep-26,Zone 10,Mangalwari,4,4,0
+Oct-26,Zone 1,Laxmi Nagar,12,12,0
+Oct-26,Zone 2,Dharampeth,30,30,0
+Oct-26,Zone 3,Hanuman Nagar,10,10,0
+Oct-26,Zone 4,Dhantoli,10,10,0
+Oct-26,Zone 5,Nehru Nagar,30,30,0
+Oct-26,Zone 6,Gandhibagh,15,15,0
+Oct-26,Zone 7,Satranjipura,13,13,0
+Oct-26,Zone 8,Lakadganj,0,0,0
+Oct-26,Zone 9,Ashi Nagar,11,10,1
+Oct-26,Zone 10,Mangalwari,14,14,0
+Nov-26,Zone 1,Laxmi Nagar,11,11,0
+Nov-26,Zone 2,Dharampeth,20,19,1
+Nov-26,Zone 3,Hanuman Nagar,10,10,0
+Nov-26,Zone 4,Dhantoli,10,10,0
+Nov-26,Zone 5,Nehru Nagar,30,30,0
+Nov-26,Zone 6,Gandhibagh,14,12,2
+Nov-26,Zone 7,Satranjipura,7,7,0
+Nov-26,Zone 8,Lakadganj,10,10,0
+Nov-26,Zone 9,Ashi Nagar,16,16,0
+Nov-26,Zone 10,Mangalwari,7,7,0

@@ -1,0 +1,361 @@
+Month,Zone,Diagnosis,Hospital,Sex,Cases
+Apr-26,Rural,Acute Diarrhoea,Isolation Hospital,F,1
+Apr-26,Rural,Acute Gastroentritis,Isolation Hospital,F,1
+Apr-26,Rural,Acute Gastroentritis,Isolation Hospital,M,2
+Apr-26,Zone 1,Acute Gastroentritis,Isolation Hospital,F,2
+Apr-26,Zone 1,Acute Gastroentritis,Isolation Hospital,M,1
+Apr-26,Zone 10,Acute Gastroentritis,Isolation Hospital,F,1
+Apr-26,Zone 2,Acute Gastroentritis,Isolation Hospital,F,2
+Apr-26,Zone 2,Acute Gastroentritis,Isolation Hospital,M,1
+Apr-26,Zone 3,Acute Diarrhoea,Isolation Hospital,F,4
+Apr-26,Zone 3,Acute Diarrhoea,Isolation Hospital,M,2
+Apr-26,Zone 3,Acute Gastroentritis,Isolation Hospital,F,2
+Apr-26,Zone 3,Acute Gastroentritis,Isolation Hospital,M,1
+Apr-26,Zone 5,Acute Gastroentritis,GMC Hospital,F,3
+Apr-26,Zone 5,Acute Gastroentritis,GMC Hospital,M,1
+Apr-26,Zone 5,Acute Gastroentritis,Isolation Hospital,F,1
+Apr-26,Zone 6,Acute Diarrhoea,Isolation Hospital,F,1
+Apr-26,Zone 6,Acute Diarrhoea,Isolation Hospital,M,1
+Apr-26,Zone 6,Acute Gastroentritis,GMC Hospital,F,1
+Apr-26,Zone 6,Acute Gastroentritis,Isolation Hospital,F,1
+Apr-26,Zone 6,Acute Gastroentritis,Isolation Hospital,M,1
+Apr-26,Zone 7,Acute Gastroentritis,Isolation Hospital,M,1
+Apr-26,Zone 9,Acute Gastroentritis,Isolation Hospital,F,2
+Apr-26,Zone 9,Acute Gastroentritis (Heat Cramps),Isolation Hospital,M,1
+Aug-25,Other District,Cholera,GMC Hospital,M,1
+Aug-25,Rural,Hepatitis A,GMC Hospital,M,1
+Aug-25,Zone 1,Acute Gastroentritis,GMC Hospital,F,1
+Aug-25,Zone 1,Acute Gastroentritis,GMC Hospital,M,2
+Aug-25,Zone 1,Acute Gastroentritis,Isolation Hospital,F,1
+Aug-25,Zone 1,Acute Gastroentritis,Isolation Hospital,M,1
+Aug-25,Zone 1,Acute Gastroentritis ; Vomitting,Isolation Hospital,M,1
+Aug-25,Zone 1,Acute diarrhoea and UTI,Isolation Hospital,M,1
+Aug-25,Zone 1,Dysentry,Isolation Hospital,M,1
+Aug-25,Zone 2,Acute Gastroentritis,Isolation Hospital,M,2
+Aug-25,Zone 2,Hepatitis A,GMC Hospital,M,1
+Aug-25,Zone 3,Acute Gastroentritis,GMC Hospital,F,1
+Aug-25,Zone 3,Acute Gastroentritis,GMC Hospital,M,2
+Aug-25,Zone 3,Acute Gastroentritis,Isolation Hospital,F,7
+Aug-25,Zone 3,Acute Gastroentritis,Isolation Hospital,M,2
+Aug-25,Zone 3,Acute diarrhoea,Isolation Hospital,F,5
+Aug-25,Zone 3,Acute diarrhoea,Isolation Hospital,M,3
+Aug-25,Zone 4,Acute Gastroentritis,GMC Hospital,F,2
+Aug-25,Zone 4,Acute Gastroentritis,GMC Hospital,M,1
+Aug-25,Zone 5,Acute Gastroentritis,Isolation Hospital,M,2
+Aug-25,Zone 5,Cholera,GMC Hospital,F,1
+Aug-25,Zone 6,Acute Gastroentritis,GMC Hospital,M,2
+Aug-25,Zone 6,Acute Gastroentritis,Isolation Hospital,F,2
+Aug-25,Zone 6,Acute Gastroentritis,Isolation Hospital,M,1
+Aug-25,Zone 6,Acute diarrhoea,Isolation Hospital,M,2
+Aug-25,Zone 6,Cholera,IGGMC Nagpur,M,1
+Aug-25,Zone 6,Diarrhoea,Isolation Hospital,F,1
+Aug-25,Zone 7,Acute diarrhoea,Isolation Hospital,F,1
+Aug-25,Zone 7,Enteric Fever,Isolation Hospital,M,1
+Aug-25,Zone 7,Hepatitis A,DAGA hospital,F,1
+Aug-25,Zone 8,Acute Gastroentritis,GMC Hospital,F,1
+Aug-25,Zone 8,Acute diarrhoea,Isolation Hospital,M,1
+Aug-25,Zone 9,Acute Gastroentritis,Alexis Max Hospital,M,1
+Aug-25,Zone 9,Acute Gastroentritis,Isolation Hospital,M,1
+Aug-25,Zone 9,Acute Gastroentritis and acute colonic diverticulitis (ACD),Isolation Hospital,F,1
+Aug-26,Rural,Acute Gastroentritis,Isolation Hospital,F,2
+Aug-26,Rural,Acute Gastroentritis,Isolation Hospital,M,2
+Aug-26,Zone 1,Acute Gastroentritis,Isolation Hospital,F,4
+Aug-26,Zone 10,Acute Gastroentritis,Isolation Hospital,F,2
+Aug-26,Zone 2,Acute Diarrhoea,Isolation Hospital,F,4
+Aug-26,Zone 2,Acute Diarrhoea,Isolation Hospital,M,2
+Aug-26,Zone 3,Acute Diarrhoea,Isolation Hospital,F,4
+Aug-26,Zone 3,Acute Gastroentritis,Isolation Hospital,F,6
+Aug-26,Zone 3,Hepatitis A,GANGA CARE HOSPITAL LTD,M,1
+Aug-26,Zone 3,Hepatitis A,"SAMARPAN HOSPITAL, Nagpur",M,1
+Aug-26,Zone 4,Acute Gastroentritis,GMC Hospital,M,2
+Aug-26,Zone 4,Typhoid IgM,Isolation Hospital,M,2
+Aug-26,Zone 5,Acute Gastroentritis,Isolation Hospital,F,4
+Aug-26,Zone 5,Acute Gastroentritis,Isolation Hospital,M,6
+Aug-26,Zone 6,Acute Diarrhoea,Isolation Hospital,F,2
+Aug-26,Zone 6,Acute Gastroentritis,Isolation Hospital,F,6
+Aug-26,Zone 6,Hepatitis A,IGGMC Nagpur,F,1
+Aug-26,Zone 6,Hepatitis A,"SAMARPAN HOSPITAL, Nagpur",F,1
+Aug-26,Zone 7,Acute Gastroentritis,Isolation Hospital,F,2
+Aug-26,Zone 8,Acute Gastroentritis,Isolation Hospital,F,4
+Aug-26,Zone 8,Acute Gastroentritis,Isolation Hospital,M,2
+Dec-25,Zone 1,Typhoid (Salmonella Typhi),Isolation Hospital,M,1
+Dec-25,Zone 2,Acute Gastroentritis,Isolation Hospital,F,1
+Dec-25,Zone 2,Typhoid (Salmonella Typhi),Care Hospital,F,1
+Dec-25,Zone 3,Acute Diarrhoea,Isolation Hospital,F,1
+Dec-25,Zone 3,Acute Gastroentritis,GMC Hospital,F,2
+Dec-25,Zone 3,Acute Gastroentritis,Isolation Hospital,F,1
+Dec-25,Zone 3,Acute Gastroentritis,Isolation Hospital,M,1
+Dec-25,Zone 4,Acute Diarrhoea,Isolation Hospital,F,1
+Dec-25,Zone 4,Acute Diarrhoea,Isolation Hospital,M,1
+Dec-25,Zone 4,Acute Gastroentritis,Isolation Hospital,F,3
+Dec-25,Zone 5,Acute Diarrhoea,Isolation Hospital,M,1
+Dec-26,Zone 4,Acute Gastroentritis,GMC Hospital,F,1
+Dec-26,Zone 6,Acute Gastroentritis,Isolation Hospital,M,1
+Feb-26,Other State,Hepatitis A positive,GMC Hospital,F,1
+Feb-26,Rural,Hepatitis A positive,GMC Hospital,M,1
+Feb-26,Zone 1,Acute Diarrhoea,Isolation Hospital,F,3
+Feb-26,Zone 1,Acute Gastroentritis,Isolation Hospital,F,4
+Feb-26,Zone 1,Acute Gastroentritis,Isolation Hospital,M,1
+Feb-26,Zone 10,Hepatitis A positive,Alexis Max Hospital,F,1
+Feb-26,Zone 10,Hepatitis A positive,Alexis Max Hospital,M,1
+Feb-26,Zone 10,Hepatitis A positive,"District Hospital, Nagpur",F,1
+Feb-26,Zone 10,Hepatitis A positive,KIMS-Kingsway Hospital,F,2
+Feb-26,Zone 10,Hepatitis A positive,Metro Hospital,M,1
+Feb-26,Zone 2,Acute Diarrhoea,Isolation Hospital,F,1
+Feb-26,Zone 2,Acute Gastroentritis,Isolation Hospital,F,1
+Feb-26,Zone 3,Acute Gastroentritis,GMC Hospital,F,1
+Feb-26,Zone 3,Acute Gastroentritis,GMC Hospital,M,1
+Feb-26,Zone 3,Acute Gastroentritis,Isolation Hospital,F,3
+Feb-26,Zone 3,Acute Gastroentritis,Isolation Hospital,M,1
+Feb-26,Zone 3,Dysentry,GMC Hospital,M,1
+Feb-26,Zone 4,Acute Diarrhoea,Isolation Hospital,F,3
+Feb-26,Zone 4,Acute Gastroentritis,GMC Hospital,F,1
+Feb-26,Zone 4,Acute Gastroentritis,GMC Hospital,M,1
+Feb-26,Zone 4,Acute Gastroentritis,Isolation Hospital,F,4
+Feb-26,Zone 4,Acute Gastroentritis,Isolation Hospital,M,1
+Feb-26,Zone 5,Acute Gastroentritis,GMC Hospital,F,1
+Feb-26,Zone 5,Acute Gastroentritis,Isolation Hospital,F,3
+Feb-26,Zone 5,Hepatitis A positive,Alexis Max Hospital,F,1
+Feb-26,Zone 6,Acute Gastroentritis,GMC Hospital,F,1
+Feb-26,Zone 7,Acute Gastroentritis,Isolation Hospital,F,1
+Feb-26,Zone 7,Dysentry,GMC Hospital,F,1
+Feb-26,Zone 8,Acute Gastroentritis,Isolation Hospital,F,1
+Feb-26,Zone 9,Acute Gastroentritis,Isolation Hospital,F,1
+Jan-26,Other State,Hepatitis A,Arihant Hospital,F,1
+Jan-26,Other State,Hepatitis A,Nelson Hospital,M,1
+Jan-26,Other State,Hepatitis A and E,KIMS-Kingsway Hospital,F,1
+Jan-26,Zone 1,Acute Gastroentritis,Isolation Hospital,F,1
+Jan-26,Zone 10,Acute Gastroentritis,GMC Hospital,M,1
+Jan-26,Zone 10,Typhoid,Isolation Hospital,M,1
+Jan-26,Zone 10,Typhoid,UHWC Mohan Nagar,F,1
+Jan-26,Zone 2,Acute Diarrhoea,Isolation Hospital,F,1
+Jan-26,Zone 2,Acute Gastroentritis,Isolation Hospital,F,1
+Jan-26,Zone 2,Typhoid,Suretech Hopsital Dhantoli,F,1
+Jan-26,Zone 3,Acute Gastroentritis,GMC Hospital,F,1
+Jan-26,Zone 3,Acute Gastroentritis,Isolation Hospital,F,2
+Jan-26,Zone 3,Hepatitis A,Nelson Hospital,F,1
+Jan-26,Zone 4,Acute Gastroentritis,GMC Hospital,M,2
+Jan-26,Zone 4,Enteric fever,Arihant Hospital,F,1
+Jan-26,Zone 6,Acute Gastroentritis,Isolation Hospital,F,1
+Jan-26,Zone 8,Acute Diarrhoea,Isolation Hospital,F,1
+Jan-26,Zone 8,Acute Gastroentritis,Isolation Hospital,M,1
+Jan-26,Zone 9,Acute Gastroentritis,Isolation Hospital,F,1
+Jan-26,Zone 9,Hepatitis A,Daga Hospital,F,1
+Jul-25,Other State,Cholera,GMC Hospital,M,2
+Jul-25,Rural,Acute Hepatitis A,LGI Hospital,M,2
+Jul-25,Zone 1,Acute Gastroentritis,Isolation Hospital,F,2
+Jul-25,Zone 1,Acute Hepatitis A,Care Hospital,F,1
+Jul-25,Zone 1,Typhoid,Isolation Hospital,M,1
+Jul-25,Zone 2,Acute Gastroentritis,Isolation Hospital,F,1
+Jul-25,Zone 2,Acute Gastroentritis,Isolation Hospital,M,1
+Jul-25,Zone 3,Acute Gastroentritis,Isolation Hospital,F,2
+Jul-25,Zone 3,Acute Gastroentritis,Isolation Hospital,M,2
+Jul-25,Zone 3,Typhoid,Isolation Hospital,F,1
+Jul-25,Zone 5,Acute Gastroentritis,Isolation Hospital,M,2
+Jul-25,Zone 6,Acute Diarrhoea,Isolation Hospital,M,1
+Jul-25,Zone 6,Acute Gastroentritis,Isolation Hospital,F,3
+Jul-25,Zone 6,Diarrhoea,Isolation Hospital,M,1
+Jul-25,Zone 7,Acute Hepatitis A,DAGA hospital,F,1
+Jul-25,Zone 8,Acute Gastroentritis,Isolation Hospital,M,1
+Jul-25,Zone 9,Diarrhoea,Isolation Hospital,F,1
+Jul-26,Rural,Acute Diarrhoea,Isolation Hospital,M,2
+Jul-26,Rural,Acute Gastroentritis,Isolation Hospital,F,2
+Jul-26,Zone 1,Acute Gastroentritis,GMC Hospital,M,1
+Jul-26,Zone 10,Acute Gastroentritis,GMC Hospital,M,1
+Jul-26,Zone 10,Acute Gastroentritis,Isolation Hospital,F,1
+Jul-26,Zone 2,Acute Gastroentritis,Isolation Hospital,M,2
+Jul-26,Zone 2,Dysentry,Isolation Hospital,M,1
+Jul-26,Zone 3,Acute Diarrhoea,Isolation Hospital,F,4
+Jul-26,Zone 3,Acute Diarrhoea,Isolation Hospital,M,1
+Jul-26,Zone 3,Acute Gastroentritis,GMC Hospital,F,3
+Jul-26,Zone 3,Acute Gastroentritis,Isolation Hospital,F,1
+Jul-26,Zone 3,Acute Gastroentritis,Isolation Hospital,M,2
+Jul-26,Zone 4,Acute Gastroentritis,GMC Hospital,F,1
+Jul-26,Zone 4,Acute Gastroentritis,GMC Hospital,M,1
+Jul-26,Zone 5,Acute Diarrhoea,Isolation Hospital,M,1
+Jul-26,Zone 5,Acute Gastroentritis,GMC Hospital,F,1
+Jul-26,Zone 5,Acute Gastroentritis,Isolation Hospital,F,2
+Jul-26,Zone 5,Acute Gastroentritis,Isolation Hospital,M,2
+Jul-26,Zone 6,Acute Diarrhoea,Isolation Hospital,F,4
+Jul-26,Zone 6,Acute Diarrhoea,Isolation Hospital,M,2
+Jul-26,Zone 6,Acute Gastroentritis,Isolation Hospital,F,3
+Jul-26,Zone 8,Acute Diarrhoea,Isolation Hospital,F,1
+Jul-26,Zone 8,Acute Gastroentritis,Isolation Hospital,F,1
+Jul-26,Zone 9,Acute Gastroentritis,GMC Hospital,F,1
+Jun-26,Rural,Acute Diarrhoea,Isolation Hospital,M,1
+Jun-26,Rural,Acute Gastroentritis,Isolation Hospital,F,1
+Jun-26,Zone 1,Acute Diarrhoea,Isolation Hospital,M,1
+Jun-26,Zone 1,Acute Gastroentritis,Isolation Hospital,F,2
+Jun-26,Zone 2,Acute Diarrhoea,Isolation Hospital,F,1
+Jun-26,Zone 2,Acute Gastroentritis,Isolation Hospital,F,2
+Jun-26,Zone 2,Acute Gastroentritis,Isolation Hospital,M,1
+Jun-26,Zone 3,Acute Diarrhoea,Isolation Hospital,F,1
+Jun-26,Zone 3,Acute Diarrhoea,Isolation Hospital,M,1
+Jun-26,Zone 3,Acute Gastroentritis,Isolation Hospital,F,9
+Jun-26,Zone 3,Acute Gastroentritis,Isolation Hospital,M,3
+Jun-26,Zone 4,Acute Gastroentritis,GMC Hospital,F,1
+Jun-26,Zone 4,Acute Gastroentritis,GMC Hospital,M,2
+Jun-26,Zone 5,Acute Diarrhoea,Isolation Hospital,F,2
+Jun-26,Zone 5,Acute Diarrhoea,Isolation Hospital,M,2
+Jun-26,Zone 5,Acute Gastroentritis,Isolation Hospital,F,3
+Jun-26,Zone 5,Acute Gastroentritis,Isolation Hospital,M,1
+Jun-26,Zone 6,Acute Diarrhoea,Isolation Hospital,F,1
+Jun-26,Zone 6,Acute Diarrhoea,Isolation Hospital,M,1
+Jun-26,Zone 6,Acute Gastroentritis,Isolation Hospital,F,6
+Jun-26,Zone 6,Acute Gastroentritis,Isolation Hospital,M,1
+Jun-26,Zone 6,Colitis,Isolation Hospital,M,1
+Jun-26,Zone 7,Acute Gastroentritis,Isolation Hospital,F,1
+Jun-26,Zone 8,Acute Gastroentritis,GMC Hospital,F,1
+Jun-26,Zone 8,Acute Gastroentritis,Isolation Hospital,M,1
+Mar-26,Rural,Acute Gastroentritis,Isolation Hospital,F,1
+Mar-26,Zone 1,Acute Diarrhoea,Isolation Hospital,F,2
+Mar-26,Zone 1,Acute Gastroentritis,Isolation Hospital,F,2
+Mar-26,Zone 1,Acute Gastroentritis,Isolation Hospital,M,1
+Mar-26,Zone 10,Acute Diarrhoea,Isolation Hospital,F,1
+Mar-26,Zone 10,Acute Gastroentritis,Isolation Hospital,M,1
+Mar-26,Zone 2,Acute Diarrhoea,Isolation Hospital,M,2
+Mar-26,Zone 3,Acute Gastroentritis,GMC Hospital,F,1
+Mar-26,Zone 3,Acute Gastroentritis,Isolation Hospital,F,6
+Mar-26,Zone 4,Acute Gastroentritis,GMC Hospital,F,2
+Mar-26,Zone 5,Acute Diarrhoea,Isolation Hospital,F,1
+Mar-26,Zone 5,Acute Gastroentritis,GMC Hospital,M,1
+Mar-26,Zone 5,Acute Gastroentritis,Isolation Hospital,F,1
+Mar-26,Zone 6,Acute Gastroentritis,Isolation Hospital,F,1
+Mar-26,Zone 6,Acute Gastroentritis,Isolation Hospital,M,1
+Mar-26,Zone 7,Acute Diarrhoea,Isolation Hospital,M,1
+Mar-26,Zone 7,Acute Gastroentritis,Isolation Hospital,M,1
+Mar-26,Zone 8,Acute Gastroentritis,Isolation Hospital,F,1
+May-26,Rural,Acute Diarrhoea,Isolation Hospital,F,1
+May-26,Rural,Acute Gastroentritis,Isolation Hospital,F,3
+May-26,Zone 1,Acute Diarrhoea,Isolation Hospital,F,1
+May-26,Zone 1,Acute Diarrhoea,Isolation Hospital,M,1
+May-26,Zone 1,Acute Gastroentritis,Isolation Hospital,F,3
+May-26,Zone 1,Acute Gastroentritis,Isolation Hospital,M,2
+May-26,Zone 10,Acute Gastroentritis,Isolation Hospital,M,1
+May-26,Zone 2,Acute Diarrhoea,Isolation Hospital,F,1
+May-26,Zone 2,Acute Gastroentritis,Isolation Hospital,F,2
+May-26,Zone 2,Dysentry,Isolation Hospital,M,1
+May-26,Zone 3,Acute Diarrhoea,Isolation Hospital,F,3
+May-26,Zone 3,Acute Diarrhoea,Isolation Hospital,M,2
+May-26,Zone 3,Acute Gastroentritis,Isolation Hospital,F,6
+May-26,Zone 3,Acute Gastroentritis,Isolation Hospital,M,1
+May-26,Zone 5,Acute Diarrhoea,Isolation Hospital,M,1
+May-26,Zone 5,Acute Gastroentritis,Isolation Hospital,F,4
+May-26,Zone 5,Acute Gastroentritis,Isolation Hospital,M,1
+May-26,Zone 5,Loose motion,Isolation Hospital,M,1
+May-26,Zone 6,Acute Gastroentritis,Isolation Hospital,F,4
+May-26,Zone 7,Acute Diarrhoea,Isolation Hospital,F,1
+May-26,Zone 9,Acute Gastroentritis,Isolation Hospital,M,1
+Nov-25,Zone 1,Acute Gastroentrtitis,GMC Hospital,F,1
+Nov-25,Zone 1,Acute Gastroentrtitis,Isolation Hospital,F,1
+Nov-25,Zone 2,Acute Gastroentritis,Isolation Hospital,F,1
+Nov-25,Zone 2,Acute Gastroentrtitis,Isolation Hospital,F,2
+Nov-25,Zone 3,Acute Diarrhoea,Isolation Hospital,F,1
+Nov-25,Zone 3,Acute Gastroentrtitis,GMC Hospital,F,1
+Nov-25,Zone 3,Acute Gastroentrtitis,Isolation Hospital,F,1
+Nov-25,Zone 3,Acute Gastroentrtitis,Isolation Hospital,M,2
+Nov-25,Zone 4,Acute Gastroentrtitis,GMC Hospital,F,1
+Nov-25,Zone 5,Acute Diarrhoea,Isolation Hospital,M,1
+Nov-25,Zone 5,Acute Gastroentrtitis,Isolation Hospital,M,1
+Nov-25,Zone 5,Hepatitis A,Seven Star Hospital,M,1
+Nov-25,Zone 5,Hepatits A,KIMS-Kingsway Hospital,M,1
+Nov-25,Zone 5,Typhoid,Care Hospital,M,1
+Nov-25,Zone 5,Typhoid,Isolation Hospital,M,1
+Nov-25,Zone 5,Typhoid,"SAMARPAN HOSPITAL, Nagpur",F,1
+Nov-25,Zone 6,Acute Diarrhoea,Isolation Hospital,M,1
+Nov-25,Zone 6,Acute Gastroentrtitis,GMC Hospital,F,1
+Nov-25,Zone 6,Fever,Isolation Hospital,M,1
+Nov-25,Zone 6,Hepatitis A,GMC Hospital,M,1
+Nov-25,Zone 8,Acute Diarrhoea,Isolation Hospital,M,1
+Nov-25,Zone 8,Acute Gastroentrtitis,GMC Hospital,F,1
+Nov-25,Zone 8,Acute Gastroentrtitis,Isolation Hospital,F,1
+Nov-25,Zone 9,Acute Gastroentrtitis,Isolation Hospital,M,1
+Nov-26,Zone 1,Acute Gastroentritis,GMC Hospital,F,1
+Nov-26,Zone 2,Acute Gastroentritis,Isolation Hospital,F,1
+Nov-26,Zone 3,Acute Gastroentritis,GMC Hospital,M,1
+Nov-26,Zone 3,Acute Gastroentritis,Isolation Hospital,M,1
+Nov-26,Zone 5,Acute Gastroentritis,Isolation Hospital,F,1
+Nov-26,Zone 5,Acute Gastroentritis,Isolation Hospital,U,1
+Nov-26,Zone 6,Acute Gastroentritis,GMC Hospital,F,1
+Nov-26,Zone 8,Acute Gastroentritis,Isolation Hospital,M,1
+Nov-26,Zone 9,Acute Gastroentritis,GMC Hospital,F,1
+Oct-25,Zone 1,Acute Gastroentrtitis,Isolation Hospital,F,1
+Oct-25,Zone 1,Cholera,GMC Hospital,M,1
+Oct-25,Zone 10,Acute Gastroentrtitis,GMC Hospital,M,1
+Oct-25,Zone 2,Acute Diarrhoea,Isolation Hospital,M,1
+Oct-25,Zone 3,Acute Diarrhoea,Isolation Hospital,F,2
+Oct-25,Zone 3,Acute Gastroentrtitis,GMC Hospital,F,1
+Oct-25,Zone 3,Acute Gastroentrtitis,GMC Hospital,M,1
+Oct-25,Zone 3,Acute Gastroentrtitis,Isolation Hospital,F,3
+Oct-25,Zone 3,Acute Gastroentrtitis,Isolation Hospital,M,4
+Oct-25,Zone 4,Acute Diarrhoea,Isolation Hospital,F,1
+Oct-25,Zone 4,Acute Gastroentrtitis,GMC Hospital,F,2
+Oct-25,Zone 5,Acute Diarrhoea,Isolation Hospital,F,1
+Oct-25,Zone 5,Acute Gastroentrtitis,GMC Hospital,F,1
+Oct-25,Zone 5,Acute Gastroentrtitis,GMC Hospital,M,2
+Oct-25,Zone 5,Acute Gastroentrtitis,Isolation Hospital,F,4
+Oct-25,Zone 5,Acute Gastroentrtitis,Isolation Hospital,M,2
+Oct-25,Zone 5,Weakness,Isolation Hospital,F,1
+Oct-25,Zone 6,Acute Diarrhoea,Isolation Hospital,F,1
+Oct-25,Zone 6,Acute Gastroentrtitis,GMC Hospital,M,1
+Oct-25,Zone 6,Acute Gastroentrtitis,Isolation Hospital,F,2
+Oct-25,Zone 7,Acute Diarrhoea,Isolation Hospital,F,1
+Oct-25,Zone 7,Acute Gastroentrtitis,Isolation Hospital,F,1
+Oct-25,Zone 8,Acute Gastroentrtitis,GMC Hospital,M,1
+Oct-25,Zone 8,Acute Gastroentrtitis,Isolation Hospital,F,1
+Oct-25,Zone 8,Acute Gastroentrtitis,Isolation Hospital,M,2
+Oct-25,Zone 8,Diarrhoea,Isolation Hospital,M,1
+Oct-25,Zone 9,Acute Gastroentrtitis,Isolation Hospital,M,1
+Oct-25,Zone 9,Cholera,IGGMC Nagpur,M,1
+Oct-26,Gramin,Acute Diarrhoea,Isolation Hospital,M,1
+Oct-26,Gramin,Acute Gastroentritis,Isolation Hospital,F,1
+Oct-26,Zone 1,Acute Diarrhoea,Isolation Hospital,M,1
+Oct-26,Zone 10,Acute Diarrhoea,Isolation Hospital,U,1
+Oct-26,Zone 3,Acute Gastroentritis,Isolation Hospital,F,2
+Oct-26,Zone 3,Typhoid,Isolation Hospital,M,1
+Oct-26,Zone 5,Acute Diarrhoea,Isolation Hospital,F,2
+Oct-26,Zone 5,Acute Diarrhoea,Isolation Hospital,M,1
+Oct-26,Zone 5,Acute Gastroentritis,Isolation Hospital,F,1
+Oct-26,Zone 5,Acute Gastroentritis,Isolation Hospital,M,1
+Oct-26,Zone 6,Acute Diarrhoea,Isolation Hospital,F,1
+Oct-26,Zone 6,Acute Gastroentritis,Isolation Hospital,F,2
+Oct-26,Zone 7,Acute Gastroentritis,Isolation Hospital,F,1
+Oct-26,Zone 8,Acute Diarrhoea,Isolation Hospital,F,1
+Oct-26,Zone 8,Acute Gastroentritis,Isolation Hospital,F,2
+Sep-25,Rural,Acute Gastroentritis,Isolation Hospital,M,1
+Sep-25,Zone 1,Acute Gastroentritis,GMC Hospital,M,1
+Sep-25,Zone 1,Acute Gastroentritis,Isolation Hospital,F,1
+Sep-25,Zone 1,Diarrhoea,Isolation Hospital,F,1
+Sep-25,Zone 10,Acute Gastroentritis,Isolation Hospital,F,1
+Sep-25,Zone 10,Diarrhoea,Isolation Hospital,F,1
+Sep-25,Zone 2,Acute Gastroentritis,GMC Hospital,F,1
+Sep-25,Zone 2,Acute Gastroentritis,Isolation Hospital,M,2
+Sep-25,Zone 3,Acute Gastroentritis,GMC Hospital,F,1
+Sep-25,Zone 3,Acute Gastroentritis,Isolation Hospital,F,3
+Sep-25,Zone 3,Acute Gastroentritis,Isolation Hospital,M,3
+Sep-25,Zone 3,Cholera,GMC Hospital,F,1
+Sep-25,Zone 4,Acute Gastroentritis,GMC Hospital,F,1
+Sep-25,Zone 4,Typhoid positive,Isolation Hospital,F,1
+Sep-25,Zone 5,Acute Diarrhoea,Isolation Hospital,F,1
+Sep-25,Zone 5,Acute Gastroentritis,GMC Hospital,F,1
+Sep-25,Zone 5,Acute Gastroentritis,GMC Hospital,M,1
+Sep-25,Zone 5,Acute Gastroentritis,Isolation Hospital,F,2
+Sep-25,Zone 5,Cholera,GMC Hospital,M,1
+Sep-25,Zone 6,Diarrhoea,Isolation Hospital,M,1
+Sep-25,Zone 8,Acute Gastroentritis,GMC Hospital,M,1
+Sep-25,Zone 8,Acute Gastroentritis,Isolation Hospital,F,1
+Sep-25,Zone 9,Acute Gastroentritis,Isolation Hospital,F,1
+Sep-25,Zone 9,Acute Gastroentritis,Isolation Hospital,M,1
+Sep-25,Zone 9,Tyhoid (IgM and IgG positive),Isolation Hospital,F,1
+Sep-26,Other State,Hepatitis A,"Swasthyam Superspeciality, Hospital",M,1
+Sep-26,Rural Case,Hepatitis A,New Era Hospital,F,1
+Sept-26,Rural,Acute Gastroentritis,Isolation Hospital,F,1
+Sept-26,Zone 1,Acute Gastroentritis,Isolation Hospital,F,2
+Sept-26,Zone 10,Acute Diarrhoea,Isolation Hospital,F,1
+Sept-26,Zone 10,Acute Gastroentritis,Isolation Hospital,F,1
+Sept-26,Zone 2,Acute Gastroentritis,Isolation Hospital,F,1
+Sept-26,Zone 3,Acute Diarrhoea,Isolation Hospital,F,2
+Sept-26,Zone 3,Acute Gastroentritis,GMC Hospital,F,1
+Sept-26,Zone 3,Acute Gastroentritis,Isolation Hospital,F,2
+Sept-26,Zone 5,Acute Diarrhoea,Isolation Hospital,F,2
+Sept-26,Zone 5,Acute Gastroentritis,Isolation Hospital,F,2
