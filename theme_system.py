@@ -101,9 +101,9 @@ MODULE_THEMES: dict[str, dict[str, Any]] = {
     "Reports & Data Centre": {
         "accent": "#38BDF8",
         "secondary": "#14B8A6",
-        "bg_file": "gis_map.webp",
+        "bg_file": "reports_centre.webp",
         "fallback_grad": "linear-gradient(155deg, #060D1B 0%, #0B1E35 55%, #060D1B 100%)",
-        "overlay": "rgba(6, 13, 27, 0.46)",
+        "overlay": "rgba(6, 13, 27, 0.44)",
         "card_bg": "rgba(12, 26, 46, 0.76)",
         "tagline_badge": "Reports & Reliability",
     },
