@@ -53,22 +53,26 @@ def _generate_pdf_bytes(title: str, period: str, summary_lines: list[str], table
     pdf.ln(4)
 
     pdf.set_font("Helvetica", "B", 11)
-    pdf.cell(0, 7, "Key Observations & Advisory Summary", new_x="LMARGIN", new_y="NEXT")
+    pdf.set_x(pdf.l_margin)
+    pdf.cell(pdf.epw, 7, "Key Observations & Advisory Summary", new_x="LMARGIN", new_y="NEXT")
     pdf.set_font("Helvetica", "", 10)
     for line in summary_lines:
         safe_line = line.encode("latin-1", "replace").decode("latin-1")
-        pdf.multi_cell(0, 6, f"- {safe_line}")
+        pdf.set_x(pdf.l_margin)
+        pdf.multi_cell(pdf.epw, 6, f"- {safe_line}", new_x="LMARGIN", new_y="NEXT")
     pdf.ln(4)
 
     if not table_df.empty:
+        pdf.set_x(pdf.l_margin)
         pdf.set_font("Helvetica", "B", 10)
         cols = list(table_df.columns)[:5]
-        col_w = 185 / max(1, len(cols))
+        col_w = pdf.epw / max(1, len(cols))
         for c in cols:
             pdf.cell(col_w, 7, str(c)[:18], border=1)
         pdf.ln()
         pdf.set_font("Helvetica", "", 8)
         for _, row in table_df.head(18).iterrows():
+            pdf.set_x(pdf.l_margin)
             for c in cols:
                 val = str(row[c]).encode("latin-1", "replace").decode("latin-1")[:20]
                 pdf.cell(col_w, 6, val, border=1)
