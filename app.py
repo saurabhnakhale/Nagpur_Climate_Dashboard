@@ -154,18 +154,7 @@ with st.sidebar:
         key="zone_selector_widget",
     )
     st.session_state["selected_zone"] = selected_zone
-
-    ward_list = list(NAGPUR_ZONES_WARDS[selected_zone].keys())
-    current_ward = st.session_state["selected_ward"]
-    ward_idx = ward_list.index(current_ward) if current_ward in ward_list else 0
-    selected_ward = st.selectbox(
-        "Ward / Station",
-        ward_list,
-        index=ward_idx,
-        label_visibility="collapsed",
-        key="ward_selector_widget",
-    )
-    st.session_state["selected_ward"] = selected_ward
+    st.session_state["selected_ward"] = next(iter(NAGPUR_ZONES_WARDS[selected_zone].keys()))
 
     time_options = ["24 Hours", "7 Days", "30 Days", "1 Year", "Custom Date Range"]
     selected_tr = st.selectbox(
