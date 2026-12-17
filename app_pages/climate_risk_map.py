@@ -704,10 +704,10 @@ if highlight_facility:
 
 folium.LayerControl(collapsed=True).add_to(m)
 
-# Render Folium Map in Left Column (sized for 16:9 single-screen view)
+# Render Folium Map in Left Column (sized for 16:9 single-screen frame)
 with col_left:
     with st.container(border=True):
-        st_folium(m, width=None, use_container_width=True, height=505, returned_objects=[])
+        st_folium(m, width=None, use_container_width=True, height=390, returned_objects=[])
 
 # ── Right Column: Compact 16:9 Visuals, Correlation, History & Exports ────────
 with col_right:
@@ -731,7 +731,7 @@ with col_right:
                 title="Top 10 Prabhags · Climate Risk Score",
                 hover_data=["Zone", "Temperature (°C)", "5D Rain (mm)"],
             )
-            fig_rank.update_layout(yaxis=dict(autorange="reversed"), height=240, margin=dict(l=8, r=8, t=34, b=8), showlegend=False)
+            fig_rank.update_layout(yaxis=dict(autorange="reversed"), height=205, margin=dict(l=8, r=8, t=30, b=6), showlegend=False)
             st.plotly_chart(fig_rank, width="stretch", alt="Top 10 ward risk ranking")
 
             if not vbd_df.empty:
@@ -746,7 +746,7 @@ with col_right:
                     hover_data=["Zone", "dengue_count", "chikungunya_count"],
                     title="Est. Temp vs VBD High-Risk Localities",
                 )
-                fig_vbd.update_layout(height=245, margin=dict(l=8, r=8, t=34, b=8), legend=dict(orientation="h", y=1.15, x=0))
+                fig_vbd.update_layout(height=205, margin=dict(l=8, r=8, t=30, b=6), legend=dict(orientation="h", y=1.15, x=0))
                 st.plotly_chart(fig_vbd, width="stretch", alt="Temperature vs VBD localities scatter plot")
 
         with tab_zone:
@@ -768,12 +768,12 @@ with col_right:
                 barmode="group",
                 title="10-Zone Risk Score vs NMC Facilities",
             )
-            fig_z.update_layout(height=235, margin=dict(l=8, r=8, t=34, b=8), legend=dict(orientation="h", y=1.15, x=0))
+            fig_z.update_layout(height=200, margin=dict(l=8, r=8, t=30, b=6), legend=dict(orientation="h", y=1.15, x=0))
             st.plotly_chart(fig_z, width="stretch", alt="Zone-wise risk and facility coverage")
             st.dataframe(
                 ward_gis_gdf[["Prabhag", "Zone", "vbd_risk_level", "dengue_areas", "chikungunya_areas"]],
                 hide_index=True,
-                height=240,
+                height=205,
                 width="stretch",
                 alt="Ward-wise VBD High Risk Areas",
             )
@@ -789,7 +789,7 @@ with col_right:
                     markers=True,
                     title="30-Day Observed vs IMD Normal (°C)",
                 )
-                fig_h.update_layout(height=225, margin=dict(l=8, r=8, t=34, b=8), legend=dict(orientation="h", y=1.15, x=0))
+                fig_h.update_layout(height=190, margin=dict(l=8, r=8, t=30, b=6), legend=dict(orientation="h", y=1.15, x=0))
                 st.plotly_chart(fig_h, width="stretch", alt="Historical temperature vs IMD normal")
             if not h_df.empty:
                 tl_rows = []
