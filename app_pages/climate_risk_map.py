@@ -156,14 +156,14 @@ if base_rain >= 30.0:
 if (cpcb.get("aqi") or 0) > 200:
     active_alerts += 1
 
-with st.grid(7, min_column_width=125, gap="small"):
-    st.metric("NMC Zones", f"{total_zones}", delta="EPSG:4326", delta_color="blue", icon=":material/account_balance:", border=True, height="stretch")
-    st.metric("Prabhags", f"{total_wards}", delta="Verified GIS", delta_color="green", icon=":material/map:", border=True, height="stretch")
-    st.metric("High-risk wards", f"{high_risk_wards}/{total_wards}", delta="Risk index", delta_color="red" if high_risk_wards > 8 else "orange", icon=":material/warning:", border=True, height="stretch")
-    st.metric("AQI stations", f"{active_stations}", delta=f"AQI {cpcb.get('aqi') or 'N/A'}", delta_color="blue", icon=":material/sensors:", border=True, height="stretch")
-    st.metric("Health facilities", f"{total_health_facilities}", delta="UPHC/UHWC/Hosp", delta_color="green", icon=":material/local_hospital:", border=True, height="stretch")
-    st.metric("VBD hotspots", f"{vbd_high_wards} wards" if not vbd_df.empty else "N/A", delta=f"{vbd_total_localities} areas" if not vbd_df.empty else "No CSV", delta_color="red" if vbd_high_wards > 0 else "off", icon=":material/coronavirus:", border=True, height="stretch")
-    st.metric("Alerts", f"{active_alerts}", delta=f"{base_temp:.1f}°C · {base_hum}%", delta_color="red" if active_alerts > 0 else "green", icon=":material/notifications_active:", border=True, height="stretch")
+k1, k2, k3, k4, k5, k6, k7 = st.columns(7, gap="small")
+k1.metric("Zones", f"{total_zones}", delta="EPSG:4326", delta_color="blue", border=True)
+k2.metric("Prabhags", f"{total_wards}", delta="GIS", delta_color="green", border=True)
+k3.metric("High Risk", f"{high_risk_wards}/{total_wards}", delta="Index", delta_color="red" if high_risk_wards > 8 else "orange", border=True)
+k4.metric("AQI Stns", f"{active_stations}", delta=f"AQI {cpcb.get('aqi') or 'N/A'}", delta_color="blue", border=True)
+k5.metric("Health", f"{total_health_facilities}", delta="UPHC/Hosp", delta_color="green", border=True)
+k6.metric("VBD Wards", f"{vbd_high_wards}" if not vbd_df.empty else "N/A", delta=f"{vbd_total_localities} areas" if not vbd_df.empty else "No CSV", delta_color="red" if vbd_high_wards > 0 else "off", border=True)
+k7.metric("Alerts", f"{active_alerts}", delta=f"{base_temp:.0f}°C·{base_hum}%", delta_color="red" if active_alerts > 0 else "green", border=True)
 
 # ── 16:9 Widescreen Split Command View (Left: Map & Controls | Right: All Visuals) ──
 col_left, col_right = st.columns([1.45, 1], gap="small")
@@ -707,7 +707,7 @@ folium.LayerControl(collapsed=True).add_to(m)
 # Render Folium Map in Left Column (sized for 16:9 single-screen frame)
 with col_left:
     with st.container(border=True):
-        st_folium(m, width=None, use_container_width=True, height=390, returned_objects=[])
+        st_folium(m, width=None, use_container_width=True, height=340, returned_objects=[])
 
 # ── Right Column: Compact 16:9 Visuals, Correlation, History & Exports ────────
 with col_right:
@@ -731,7 +731,7 @@ with col_right:
                 title="Top 10 Prabhags · Climate Risk Score",
                 hover_data=["Zone", "Temperature (°C)", "5D Rain (mm)"],
             )
-            fig_rank.update_layout(yaxis=dict(autorange="reversed"), height=205, margin=dict(l=8, r=8, t=30, b=6), showlegend=False)
+            fig_rank.update_layout(yaxis=dict(autorange="reversed"), height=185, margin=dict(l=6, r=6, t=28, b=4), showlegend=False)
             st.plotly_chart(fig_rank, width="stretch", alt="Top 10 ward risk ranking")
 
             if not vbd_df.empty:
@@ -746,7 +746,7 @@ with col_right:
                     hover_data=["Zone", "dengue_count", "chikungunya_count"],
                     title="Est. Temp vs VBD High-Risk Localities",
                 )
-                fig_vbd.update_layout(height=205, margin=dict(l=8, r=8, t=30, b=6), legend=dict(orientation="h", y=1.15, x=0))
+                fig_vbd.update_layout(height=185, margin=dict(l=6, r=6, t=28, b=4), legend=dict(orientation="h", y=1.15, x=0))
                 st.plotly_chart(fig_vbd, width="stretch", alt="Temperature vs VBD localities scatter plot")
 
         with tab_zone:
@@ -768,12 +768,12 @@ with col_right:
                 barmode="group",
                 title="10-Zone Risk Score vs NMC Facilities",
             )
-            fig_z.update_layout(height=200, margin=dict(l=8, r=8, t=30, b=6), legend=dict(orientation="h", y=1.15, x=0))
+            fig_z.update_layout(height=180, margin=dict(l=6, r=6, t=28, b=4), legend=dict(orientation="h", y=1.15, x=0))
             st.plotly_chart(fig_z, width="stretch", alt="Zone-wise risk and facility coverage")
             st.dataframe(
                 ward_gis_gdf[["Prabhag", "Zone", "vbd_risk_level", "dengue_areas", "chikungunya_areas"]],
                 hide_index=True,
-                height=205,
+                height=190,
                 width="stretch",
                 alt="Ward-wise VBD High Risk Areas",
             )

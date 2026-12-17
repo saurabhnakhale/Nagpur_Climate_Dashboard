@@ -274,31 +274,39 @@ def apply_module_theme(module_title: str, current_w: dict | None = None) -> dict
             font-size: 0.90rem !important;
           }}
 
-          /* Semi-Transparent Glassmorphism KPI Cards */
+          /* Glassmorphism KPI Cards — Compact Single-Screen Sizing */
           [data-testid="stMetric"] {{
             background: linear-gradient(145deg, {cfg['card_bg']}, rgba(6, 13, 27, 0.68)) !important;
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
             border: 1px solid rgba({accent_rgb}, 0.28) !important;
-            border-radius: 14px !important;
-            padding: 12px 14px !important;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+            border-radius: 11px !important;
+            padding: 7px 10px !important;
+            min-height: 0 !important;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
             transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease !important;
           }}
           [data-testid="stMetric"]:hover {{
             transform: translateY(-2px);
             border-color: rgba({accent_rgb}, 0.65) !important;
-            box-shadow: 0 12px 28px rgba({accent_rgb}, 0.18) !important;
+            box-shadow: 0 10px 22px rgba({accent_rgb}, 0.18) !important;
           }}
           [data-testid="stMetricLabel"] {{
             color: #CBD5E1 !important;
             font-weight: 600 !important;
-            font-size: 0.76rem !important;
+            font-size: 0.70rem !important;
+            line-height: 1.1 !important;
           }}
           [data-testid="stMetricValue"] {{
             color: #F8FAFC !important;
             font-family: 'Poppins', 'Inter', sans-serif !important;
             font-weight: 700 !important;
+            font-size: 1.25rem !important;
+            line-height: 1.15 !important;
+          }}
+          [data-testid="stMetricDelta"] {{
+            font-size: 0.68rem !important;
+            line-height: 1.1 !important;
           }}
 
           /* Dark Translucent Chart & Table Containers */
